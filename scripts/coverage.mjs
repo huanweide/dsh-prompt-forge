@@ -1,38 +1,47 @@
 /**
  * 表述覆盖率自测：数的是「用户给的语义种子，有多少真的落进了提示词」。
  *
- * 三个口径：
- * 1. 种子覆盖 —— 四条狂想线 + 术语翻译 + 结构化五块，是否各自命中对应档位；
- * 2. 档位阶梯 —— term ⊂ forge ⊂ wild 的强度是否递增（字符数与要求条数都递增）；
- * 3. 表述冗余 —— 同一句要求不得在档内重复三遍以上（防堆砌充数）。
+ * 两档口径（v0.2.0 起只有两档）：
+ * 1. 种子覆盖 —— 狂想四线 + 土豆姐方法论 + 术语翻译，是否各自命中对应档位；
+ * 2. 档位阶梯 —— term ⊂ wild：wild 必须覆盖 term 的语义种子，并明显更厚；
+ * 3. 表述冗余 —— 同一句要求不得在档内重复两次以上（防堆砌充数）。
  *
  * 跑：node scripts/coverage.mjs
  */
 import { __test__ } from '../lib/index.js'
 
-const { SYSTEMS } = __test__
+const { SYSTEMS, LEVELS } = __test__
+const TIERS = ['term', 'wild']
 
-/** 用户口述里必须被覆盖的语义种子。 */
+/** 用户口述与土豆姐方法论里必须被覆盖的语义种子。 */
 const SEEDS = [
+  { key: '术语翻译', re: /术语/, levels: ['term', 'wild'] },
+  { key: '术语白话括号', re: /括号白话解释/, levels: ['term', 'wild'] },
+  { key: '范围不变', re: /范围不变|保持原意/, levels: ['term'] },
+  { key: '融入 xAI 土豆姐', re: /xAI 土豆姐/, levels: ['wild'] },
+  { key: '先复述目标与问题', re: /先复述目标与问题/, levels: ['wild'] },
+  { key: '需求变选择题', re: /把说不清的变成选择题/, levels: ['wild'] },
+  { key: '写深不写大', re: /写深不写大/, levels: ['wild'] },
+  { key: '垂直切片', re: /垂直切片/, levels: ['wild'] },
+  { key: '验证先行', re: /验证先行/, levels: ['wild'] },
+  { key: '一句话版', re: /一句话版/, levels: ['wild'] },
+  { key: '目标', re: /目标/, levels: ['wild'] },
+  { key: '约束', re: /约束/, levels: ['term', 'wild'] },
+  { key: '假设逐条', re: /假设：/, levels: ['wild'] },
   { key: '快 100 倍', re: /快 100 倍/, levels: ['wild'] },
   { key: '删掉一半代码库', re: /删掉一半代码库/, levels: ['wild'] },
-  { key: 'bug → 属性测试', re: /bug 都变成属性测试/, levels: ['wild'] },
-  { key: '隐式不变量 / 反例', re: /隐式不变量[\s\S]{0,40}反例/, levels: ['wild'] },
-  { key: '术语翻译', re: /术语/, levels: ['term', 'forge', 'wild'] },
-  { key: '目标', re: /目标/, levels: ['forge', 'wild'] },
-  { key: '约束', re: /约束/, levels: ['term', 'forge', 'wild'] },
-  { key: '验收标准', re: /验收标准/, levels: ['forge', 'wild'] },
-  { key: '非目标', re: /非目标/, levels: ['forge', 'wild'] },
-  { key: '交付物', re: /交付物/, levels: ['forge', 'wild'] },
-  { key: '狂想一层', re: /狂想 \+1 层/, levels: ['forge', 'wild'] },
-  { key: '狂想二层', re: /狂想 \+2 层/, levels: ['wild'] },
+  { key: 'bug → 属性测试', re: /每一个 bug 都变成属性测试/, levels: ['wild'] },
+  { key: '隐式不变量 / 反例', re: /隐式不变量[\s\S]{0,80}反例/, levels: ['wild'] },
+  { key: '逐条可判定', re: /逐条可判定/, levels: ['wild'] },
+  { key: '字数预算', re: /不超过 1800 汉字/, levels: ['wild'] },
 ]
 
 let hit = 0
 let total = 0
-console.log('种子 × 档位 覆盖矩阵\n')
+console.log('种子 × 档位 覆盖矩阵（只有两档：术语 / 狂想）\n')
+console.log('  ' + '种子'.padEnd(18, ' ') + TIERS.map((t) => t.padEnd(8, ' ')).join(' '))
 for (const seed of SEEDS) {
-  const cells = ['term', 'forge', 'wild'].map((level) => {
+  const cells = TIERS.map((level) => {
     const should = seed.levels.includes(level)
     const has = seed.re.test(SYSTEMS[level])
     const good = should === has
@@ -40,17 +49,16 @@ for (const seed of SEEDS) {
     if (good) hit += 1
     return (has ? '●' : '○') + (good ? ' ' : '✗')
   })
-  console.log(`  ${seed.key.padEnd(18, ' ')} ${cells.join('  ')}`)
+  console.log(`  ${seed.key.padEnd(18, ' ')} ${cells.join('      ')}`)
 }
 console.log('\n  ● 命中  ○ 未含  ✗ 与预期不符')
 
-// 阶梯：强度必须递增
-const lens = { term: SYSTEMS.term.length, forge: SYSTEMS.forge.length, wild: SYSTEMS.wild.length }
-const ladder = lens.term < lens.forge && lens.forge < lens.wild
-const steps = ['term', 'forge', 'wild'].map((l) => (SYSTEMS[l].match(/狂想 \+[12] 层/g) ?? []).length)
-const stepsUp = (steps[0] ?? 0) <= (steps[1] ?? 0) && (steps[1] ?? 0) <= (steps[2] ?? 0)
+// 阶梯：wild 必须更厚，且两档都存在
+const lens = { term: SYSTEMS.term.length, wild: SYSTEMS.wild.length }
+const ladder = typeof SYSTEMS.term === 'string' && typeof SYSTEMS.wild === 'string' && lens.term < lens.wild
+const twoTiersOnly = LEVELS.length === 2 && LEVELS.join(',') === 'term,wild' && SYSTEMS.forge === undefined
 
-// 冗余：同一句话不得重复三次
+// 冗余：同一句话不得重复多次
 function maxRepeat(text) {
   const seen = new Map()
   for (const line of text.split('\n').map((l) => l.trim()).filter((l) => l.length > 12)) {
@@ -58,16 +66,16 @@ function maxRepeat(text) {
   }
   return Math.max(0, ...seen.values())
 }
-const repeats = { term: maxRepeat(SYSTEMS.term), forge: maxRepeat(SYSTEMS.forge), wild: maxRepeat(SYSTEMS.wild) }
+const repeats = { term: maxRepeat(SYSTEMS.term), wild: maxRepeat(SYSTEMS.wild) }
 const noPadding = Object.values(repeats).every((n) => n <= 1)
 
-console.log('\n档位阶梯')
-console.log(`  字符数  term ${lens.term} < forge ${lens.forge} < wild ${lens.wild}  → ${ladder ? '递增 ✓' : '不递增 ✗'}`)
-console.log(`  狂想层  ${steps.join(' → ')}  → ${stepsUp ? '不倒退 ✓' : '倒退 ✗'}`)
-console.log(`  句重复  term ${repeats.term} / forge ${repeats.forge} / wild ${repeats.wild}  → ${noPadding ? '无堆砌 ✓' : '有堆砌 ✗'}`)
+console.log('\n档位与冗余')
+console.log(`  字符数  term ${lens.term} < wild ${lens.wild}  → ${ladder ? '递增 ✓' : '不递增 ✗'}`)
+console.log(`  仅两档  ${LEVELS.join(' / ')}（旧 forge ${SYSTEMS.forge === undefined ? '已下线 ✓' : '仍在 ✗'}）`)
+console.log(`  句重复  term ${repeats.term} / wild ${repeats.wild}  → ${noPadding ? '无堆砌 ✓' : '有堆砌 ✗'}`)
 
 const pct = Math.round((hit / total) * 100)
 console.log(`\n种子覆盖率 ${hit}/${total} = ${pct}%`)
-const allGood = hit === total && ladder && stepsUp && noPadding
+const allGood = hit === total && ladder && twoTiersOnly && noPadding
 console.log(allGood ? '\nCOVERAGE OK' : '\nCOVERAGE FAILED')
 if (!allGood) process.exitCode = 1

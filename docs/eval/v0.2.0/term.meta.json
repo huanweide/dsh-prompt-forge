@@ -1,0 +1,32 @@
+{
+  "profile": "sf-flash",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "file": "term.txt",
+  "input": "帮我把这个登录页做快点",
+  "elapsedMs": 2597,
+  "chars": 32,
+  "cjk": 29,
+  "lines": 1,
+  "finish": "stop",
+  "usage": {
+    "promptTokens": 195,
+    "completionTokens": 269,
+    "totalTokens": 464,
+    "cacheHit": 0,
+    "cacheMiss": 195,
+    "reasoning": 251
+  },
+  "rawUsage": {
+    "prompt_tokens": 195,
+    "completion_tokens": 269,
+    "total_tokens": 464,
+    "completion_tokens_details": {
+      "reasoning_tokens": 251
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 195
+  }
+}
