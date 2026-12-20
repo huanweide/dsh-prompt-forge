@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>提示词锻炉 dsh-prompt-forge · 两档实测 · 狂想 + token 公开页</title>
-<meta name="description" content="提示词锻炉 v0.2.0 实测公开页：只有术语与狂想两档，狂想融入 xAI 土豆姐方法论；同一输入下真实 token 用量、耗时、输出原文与系统提示词全文全部公开。">
+<title>提示词锻炉 dsh-prompt-forge · 原提示词 / 术语 / 狂想 三档对比实测</title>
+<meta name="description" content="提示词锻炉 v0.2.0 实测公开页：同一句原提示词分别走术语档、狂想档的真实效果对比图表、token 用量、耗时和输出原文全部公开；狂想融入 xAI 土豆姐方法论。">
 <style>
 :root{--bg:#fbf7f1;--card:#fffdf9;--ink:#2b241d;--mute:#7a6e62;--line:#eadfd0;--accent:#e56a1f;--accent-soft:#fff0e2;--green:#1f8a5b;--red:#b23a22;--code:#2e2a26}
 *{box-sizing:border-box}
@@ -93,46 +93,88 @@ code.inline{background:#f1e8db;padding:1px 6px;border-radius:6px;font-size:13px}
 pre.cmd{background:var(--code);color:#f4ead9;border-radius:12px;padding:14px 16px;overflow:auto;font:13px/1.7 ui-monospace,Consolas,monospace}
 ul.plain{margin:8px 0;padding-left:20px}
 ul.plain li{margin:5px 0}
+.compare3{display:grid;grid-template-columns:0.86fr 0.9fr 1.24fr;gap:14px;align-items:stretch;margin-top:8px}
+.tier-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;min-width:0}
+.tier-card.raw{border-style:dashed;background:#faf6ef}
+.tier-card.term{border-top:4px solid #1f8a5b}
+.tier-card.wild{border-top:4px solid var(--accent);box-shadow:0 12px 34px -24px rgba(160,75,20,.55);background:#fffdf8}
+.tier-icon{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#f4ebdd}
+.tier-card.term .tier-icon{background:#e6f5ed}
+.tier-card.wild .tier-icon{background:var(--accent-soft)}
+.panel-head>div{min-width:0}
+.tier-card .tier-badge{font-size:19px;line-height:1.3}
+.tier-card .tier-tag{line-height:1.45;margin-top:2px}
+.best{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+.raw-quote{margin:14px 0 6px;padding:16px 15px;border-left:3px solid #b9aa96;background:#fff;border-radius:0 10px 10px 0;font-size:20px;line-height:1.55;font-weight:700;color:#342d26}
+.tier-note{font-size:13.5px;line-height:1.7;color:var(--mute);margin:8px 0 0}
+.tier-card .chips{margin-bottom:10px}
+.tier-card pre.doc{flex:1;max-height:440px;font-size:13.5px;padding:13px 14px;background:#fffdf9}
+.tier-card.raw .chips,.tier-card.term .chips{margin-top:10px}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-top:14px}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chart-head h3{margin:0;font-size:16px}
+.chart-head span{font-size:12px;color:var(--mute);white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:106px 1fr 118px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.bar-label{color:#4a3f35;white-space:nowrap}
+.bar-track{height:20px;border-radius:6px;background:#f3ebdf;overflow:hidden;display:block}
+.bar-fill{display:block;height:100%;border-radius:6px;background:#e56a1f}
+.bar-value{text-align:right;font-variant-numeric:tabular-nums;color:#4a3f35;white-space:nowrap}
+.bar-row.raw .bar-label,.bar-row.raw .bar-value{color:#9a8b79}
+.bar-row.raw .bar-track{background:repeating-linear-gradient(135deg,#f5efe6,#f5efe6 5px,#fbf7f1 5px,#fbf7f1 10px)}
+.bar-row.term .bar-fill{background:#2a9d6f}
+.bar-row.term .bar-value{color:#176b4a;font-weight:700}
+.bar-row.wild .bar-fill{background:linear-gradient(90deg,#e56a1f,#f09348)}
+.bar-row.wild .bar-label,.bar-row.wild .bar-value{font-weight:800;color:#8f3c0b}
+.bar-row.base .bar-fill{background:#c8bbaa}
+.bar-row.base .bar-label,.bar-row.base .bar-value{color:#8b7d6e}
+.poster{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;box-shadow:0 14px 40px -30px rgba(70,40,10,.4)}
 footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:680px){.wrap{padding:0 16px}header.hero{padding-top:40px}.tabs .tab{flex:1 1 140px}details.old summary span{float:none;display:block}}
+@media(max-width:900px){.compare3{grid-template-columns:1fr}.tier-card pre.doc{max-height:360px}}
+@media(max-width:680px){.wrap{padding:0 16px}header.hero{padding-top:40px}.tabs .tab{flex:1 1 140px}details.old summary span{float:none;display:block}.chart-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:88px 1fr 104px;font-size:12px}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#try">两档实测</a><a href="#data">token 数据</a><a href="#quality">质量清单</a><a href="#method">土豆姐方法论</a><a href="#judge">自我评判</a><a href="#prompts">提示词公开</a><a href="#students">学生怎么用</a><a href="#install">安装</a><a href="#code">代码数</a></div></nav>
+<nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#try">三档对比</a><a href="#charts">实测图表</a><a href="#data">token 明细</a><a href="#quality">质量清单</a><a href="#method">土豆姐方法论</a><a href="#judge">自我评判</a><a href="#prompts">提示词公开</a><a href="#students">学生怎么用</a><a href="#install">安装</a><a href="#code">代码数</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <span class="kicker">dsh-prompt-forge · v0.2.0 · 2026-12-20 真实 API 实测公开</span>
-  <h1>就两档：<em>术语</em>，或者<em>术语 + 狂想</em>。</h1>
-  <p class="lead">「帮我把这个登录页做快点」——同一句话、同一个真实模型，旧狂想 v0.1.3 与新狂想 v0.2.0 各跑一次。新狂想融入了 <strong>xAI 土豆姐（poteto）的 agent 方法论</strong>：先复述、把不确定变成选择题、术语化、写深不写大、垂直切片、验证先行、说人话。结果：<strong>质量清单 9/12 → 12/12，总 tokens −39%，耗时 2.11× 快</strong>。这一页把输出原文、token 用量、耗时、系统提示词全文和代码行数全部摊开。</p>
-  <div class="hero-actions"><a class="btn primary" href="#try">直接看两档效果</a><a class="btn" href="#data">看 token 实测</a><a class="btn" href="https://github.com/huanweide/dsh-prompt-forge" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
+  <h1>原提示词 <em>→</em> 术语 <em>→</em> 狂想：三档摊开对比。</h1>
+  <p class="lead">同一句原话「帮我把这个登录页做快点」，放进真实模型 <code class="inline">deepseek-ai/DeepSeek-V4.1-Flash</code> 分别走术语档与狂想档，旁边放回原提示词作基线，再拿旧狂想 v0.1.3 作对照。新狂想融入了 <strong>xAI 土豆姐（poteto）的 agent 方法论</strong>：先复述、把不确定变成选择题、术语化、写深不写大、垂直切片、验证先行、说人话。结果：<strong>质量清单 9/12 → 12/12，比旧狂想总 tokens −39%，耗时 2.11× 快</strong>。输出原文、真实 token、耗时、系统提示词全文和代码行数全部摊开。</p>
+  <div class="hero-actions"><a class="btn primary" href="#try">直接看三档效果</a><a class="btn" href="#charts">看实测图表</a><a class="btn" href="https://github.com/huanweide/dsh-prompt-forge" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
   <div class="facts">
-    <div class="fact"><b>2 档</b><span>术语 / 狂想（不再有中间的锻造档）</span></div>
+    <div class="fact"><b>3 档对照</b><span>原提示词基线 / 术语档 / 狂想档（插件里仍是 2 档可选）</span></div>
     <div class="fact"><b>−39%</b><span>登录任务总 tokens：4,436 → 2,686</span></div>
-    <div class="fact"><b>2.11× 快</b><span>同一任务耗时：25.0s → 12.0s</span></div>
-    <div class="fact"><b>1491</b><span>全部代码非空行数（含本页生成器）</span></div>
+    <div class="fact"><b>2.11× 快</b><span>同一任务耗时：25.4s → 12.0s</span></div>
+    <div class="fact"><b>1757</b><span>全部代码非空行数（含本页生成器）</span></div>
     <div class="fact"><b>55/55 · 38/38</b><span>自测通过 · 覆盖率种子通过</span></div>
   </div>
 </div></header>
 
 <section id="try"><div class="wrap">
-  <h2>两档实测<small>真实 API 返回 · 原文未删改</small></h2>
-  <p class="sub">模型：<code class="inline">deepseek-ai/DeepSeek-V4.1-Flash</code>（SiliconFlow，真实调用，不是估算）。测试参数：temperature 0.75、max_tokens 4096；系统提示词 = 该档提示词，用户消息 = 包装后的原始需求。所有输出 <code class="inline">finish_reason = stop</code>，没有被截断。默认展示主力档<strong>狂想</strong>；可切到<strong>术语</strong>看「只换词」的对照。</p>
-  <div class="ask"><span class="who">原始需求</span><q>帮我把这个登录页做快点</q></div>
-  <div class="tabs"><button class="tab" data-tab="term">🅰 术语<small>只换专业词，范围不变</small></button><button class="tab on" data-tab="wild">🐉 狂想<small>主力档 · 术语 + xAI 土豆姐方法论 + 四条可验证的狂想线</small></button></div>
-  <article class="panel" data-panel="term">
-  <header class="panel-head"><span class="tier-badge">🅰 术语</span><span class="tier-tag">只换专业词，范围不变</span></header>
+  <h2>三档实测对比<small>原提示词基线 · 术语档 · 狂想档</small></h2>
+  <p class="sub">模型：<code class="inline">deepseek-ai/DeepSeek-V4.1-Flash</code>（SiliconFlow，真实调用，不是估算）。测试参数：temperature 0.75、max_tokens 4096；系统提示词 = 该档提示词，用户消息 = 包装后的原始需求。所有输出 <code class="inline">finish_reason = stop</code>，没有被截断。<strong>原提示词</strong>是你直接打进输入框的那句话，不经过改写模型，因此额外 token 记为 0、改写耗时记为 0；<strong>术语</strong>与<strong>狂想</strong>各是一次完整真实调用。三列并排，不用切来切去。</p>
+  <div class="compare3">
+  <article class="tier-card raw">
+  <header class="panel-head"><span class="tier-icon">📝</span><div><div class="tier-badge">原提示词</div><div class="tier-tag">基线对照 · 你随手打的那句话</div></div></header>
+  <div class="raw-quote">「帮我把这个登录页做快点」</div>
+  <ul class="chips"><li><b>0</b> 额外 tokens</li><li><b>0s</b> 改写耗时</li><li><b>11</b> 字符 · 1 句话</li></ul>
+  <p class="tier-note">没有调用改写模型，原话直接可用；但只有结论式愿望：没有目标口径、术语、约束、分单和验收。</p>
+</article>
+<article class="tier-card term">
+  <header class="panel-head"><span class="tier-icon">🅰</span><div><div class="tier-badge">术语</div><div class="tier-tag">只换专业词，范围不变</div></div></header>
   <ul class="chips">
-    <li><b>32</b> 字符</li><li><b>29</b> 汉字</li><li><b>1</b> 行</li>
-    <li><b>464</b> tokens（总）</li><li><b>3.0s</b> 实测耗时</li><li>模型 <b>deepseek-ai/DeepSeek-V4.1-Flash</b></li>
+    <li><b>464</b> tokens（总）</li><li><b>2.6s</b> 实测耗时</li>
+    <li><b>32</b> 字符 / <b>29</b> 汉字 / <b>1</b> 行</li>
   </ul>
   
   <pre class="doc">对当前登录页面进行性能优化，缩短页面加载耗时，提升页面打开速度。</pre>
 </article>
-<article class="panel on" data-panel="wild">
-  <header class="panel-head"><span class="tier-badge">🐉 狂想</span><span class="tier-tag">主力档 · 术语 + xAI 土豆姐方法论 + 四条可验证的狂想线</span></header>
+<article class="tier-card wild">
+  <header class="panel-head"><span class="tier-icon">🐉</span><div><div class="tier-badge">狂想 <span class="best">推荐</span></div><div class="tier-tag">主力档 · 术语 + xAI 土豆姐方法论 + 四条可验证的狂想线</div></div></header>
   <ul class="chips">
-    <li><b>2,709</b> 字符</li><li><b>1,217</b> 汉字</li><li><b>63</b> 行</li>
-    <li><b>2,686</b> tokens（总）</li><li><b>12.0s</b> 实测耗时</li><li>模型 <b>deepseek-ai/DeepSeek-V4.1-Flash</b></li>
+    <li><b>2,686</b> tokens（总）</li><li><b>12.0s</b> 实测耗时</li>
+    <li><b>2,709</b> 字符 / <b>1,217</b> 汉字 / <b>63</b> 行</li>
   </ul>
   <p class="oneliner"><span>一句话版</span>让登录页在普通手机网络下两秒半就能用，登录不卡不重复提交，且改完能用测试证明没变坏。</p>
   <pre class="doc">## 复述与拷问
@@ -199,9 +241,11 @@ Q3 能否接入真实用户监控（RUM）采集数据？ A. 只能靠实验室�
 
 一句话版：让登录页在普通手机网络下两秒半就能用，登录不卡不重复提交，且改完能用测试证明没变坏。</pre>
 </article>
+  </div>
+  <p class="note" style="margin-top:12px">这里测的是「把同一句原话锻造成提示词」这个真实任务：原提示词是输入基线，不是第三档插件功能。插件仍只提供术语 / 狂想两档。</p>
   <h3>旧版狂想长什么样（v0.1.3 基线，同一模型、同一输入）</h3>
   <p class="note">旧版更厚，但更长、更慢、更贵，而且没有「先复述 / 选择题 / 垂直切片」。原文在下面，自己对比。</p>
-  <details class="old"><summary>v0.1.3 旧狂想 · 登录任务<span>3,920 字符 / 2,542 汉字 / 4,436 tokens / 25.0s</span></summary><pre class="doc small">## 任务
+  <details class="old"><summary>v0.1.3 旧狂想 · 登录任务<span>3,920 字符 / 2,542 汉字 / 4,436 tokens / 25.4s</span></summary><pre class="doc small">## 任务
 
 把「登录页做快点」形式化（把口语需求翻译成精确、可测量的工程目标）为一组可执行的性能与质量改造任务：以现有登录页为对象，沿四条改造主线推进——①关键渲染路径消融（把首屏必须串行做完的工作一项项削掉，并记录每项削掉后的收益）；②死代码削薄（删掉没人跑、没测试守的代码）；③历史缺陷属性化（把修过的每个 bug 变成一条自动生成输入的测试）；④隐式不变量形式化（把没人写下来的「必须永远成立」的规则写成可验证断言，或用反例脚本推翻）。每条改造都要落到一个可运行的判定命令与一个数字阈值上。
 
@@ -270,7 +314,7 @@ Q3 能否接入真实用户监控（RUM）采集数据？ A. 只能靠实验室�
 一句话版：把登录页改到秒开，并把每个老毛病变成自动测试，以后不再犯。</pre></details>
   <h3>第二个真实任务：写课程论文（防止只对代码有效）</h3>
   <div class="ask"><span class="who">原始需求</span><q>帮我写一篇关于人工智能对大学生学习影响的课程论文，3000 字</q></div>
-  <details class="old" open><summary>v0.2.0 新狂想 · 论文任务<span>2,217 字符 / 1,542 汉字 / 2,764 tokens / 14.0s</span></summary><pre class="doc small">## 复述与拷问
+  <details class="old" open><summary>v0.2.0 新狂想 · 论文任务<span>2,217 字符 / 1,542 汉字 / 2,764 tokens / 14.4s</span></summary><pre class="doc small">## 复述与拷问
 
 你要的其实是一篇能直接交的课程论文：中文、正文3000字上下（±10%内）、主题是人工智能对大学生学习的影响，并且每处论断都能追到真实可核验的文献或数据——不是一篇读着像论文的散文。
 
@@ -318,7 +362,7 @@ Q3 是否附AI使用声明？ A. 附，写明用途与人工复核范围（默�
 开工前先编写并跑通四个脚本：字数统计、DOI解析、段落引用映射、文献与引注双向比对；在交付前，四项结果都必须为“通过”并保存输出日志。外部检查：任意选取2条参考文献，人工打开原文，核对论断是否被该文献支持。证据形态：脚本输出日志、映射表、引用核对表、查重提示截图或文本。文档只保留提纲与AI使用声明两项，其余都靠测试来保证。
 
 一句话版：写一篇3000字、每条观点都能查到真实来源的课程论文。</pre></details>
-  <details class="old"><summary>v0.1.3 旧狂想 · 论文任务（基线）<span>3,601 字符 / 2,143 汉字 / 5,039 tokens / 28.0s</span></summary><pre class="doc small">## 任务
+  <details class="old"><summary>v0.1.3 旧狂想 · 论文任务（基线）<span>3,601 字符 / 2,143 汉字 / 5,039 tokens / 28.4s</span></summary><pre class="doc small">## 任务
 
 围绕「人工智能对大学生学习的影响」这一主题，写出一篇课程论文，正文约 3000 字。交付物不是一段生成出的文本，而是一套**可核查、可追溯、可回归检验**的论文包（论文本体 + 证据链 + 自检报告）。动作动词不是「写」，而是：**形式化**研究问题、**重构**论证骨架、**溯源**每条断言、**消融**每个段落、**收敛**到篇幅约束。
 
@@ -399,28 +443,40 @@ Q3 是否附AI使用声明？ A. 附，写明用途与人工复核范围（默�
 一句话版：把一篇三千字论文写成每句话都能查出处、每处删改都有记录、六条铁律可验证的稿子。</pre></details>
 </div></section>
 
+<section id="charts"><div class="wrap">
+  <h2>实测效果图表<small>同一任务 · 真实 usage 与计时</small></h2>
+  <p class="sub">条形长度按各自最大值归一化，数字才是实际值；所有数字来自 <code class="inline">docs/eval/v0.2.0/*.meta.json</code> 与输出原文。原提示词没有经过改写模型，所以它的改写消耗是 0——这不是说原提示词更省钱，而是说它没有做后面两档所做的锻造工作。</p>
+  <div class="chart-grid">
+  <div class="chart-card"><div class="chart-head"><h3>总 tokens（输入 + 输出，含思考）</h3><span>越低越省</span></div><div class="bar-row raw"><span class="bar-label">原提示词</span><span class="bar-track"><span class="bar-fill" style="width:0%"></span></span><span class="bar-value">0 · 不调用改写模型</span></div><div class="bar-row term"><span class="bar-label">术语档</span><span class="bar-track"><span class="bar-fill" style="width:10%"></span></span><span class="bar-value">464</span></div><div class="bar-row wild"><span class="bar-label">狂想档</span><span class="bar-track"><span class="bar-fill" style="width:61%"></span></span><span class="bar-value">2,686</span></div><div class="bar-row base"><span class="bar-label">旧狂想 v0.1.3</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-value">4,436</span></div></div>
+<div class="chart-card"><div class="chart-head"><h3>输出 tokens（含模型思考）</h3><span>狂想比旧版少 51%</span></div><div class="bar-row raw"><span class="bar-label">原提示词</span><span class="bar-track"><span class="bar-fill" style="width:0%"></span></span><span class="bar-value">0 · 不调用改写模型</span></div><div class="bar-row term"><span class="bar-label">术语档</span><span class="bar-track"><span class="bar-fill" style="width:7%"></span></span><span class="bar-value">269</span></div><div class="bar-row wild"><span class="bar-label">狂想档</span><span class="bar-track"><span class="bar-fill" style="width:49%"></span></span><span class="bar-value">1,890</span></div><div class="bar-row base"><span class="bar-label">旧狂想 v0.1.3</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-value">3,827</span></div></div>
+<div class="chart-card"><div class="chart-head"><h3>实测耗时</h3><span>单次调用端到端</span></div><div class="bar-row raw"><span class="bar-label">原提示词</span><span class="bar-track"><span class="bar-fill" style="width:0%"></span></span><span class="bar-value">0s · 无需改写</span></div><div class="bar-row term"><span class="bar-label">术语档</span><span class="bar-track"><span class="bar-fill" style="width:10%"></span></span><span class="bar-value">2.6s</span></div><div class="bar-row wild"><span class="bar-label">狂想档</span><span class="bar-track"><span class="bar-fill" style="width:47%"></span></span><span class="bar-value">12.0s</span></div><div class="bar-row base"><span class="bar-label">旧狂想 v0.1.3</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-value">25.4s</span></div></div>
+<div class="chart-card"><div class="chart-head"><h3>输出汉字数（读者要读多少）</h3><span>旧版 2,542 → 新版 1,217</span></div><div class="bar-row raw"><span class="bar-label">原提示词</span><span class="bar-track"><span class="bar-fill" style="width:2%"></span></span><span class="bar-value">11 字 · 原始需求</span></div><div class="bar-row term"><span class="bar-label">术语档</span><span class="bar-track"><span class="bar-fill" style="width:2%"></span></span><span class="bar-value">29</span></div><div class="bar-row wild"><span class="bar-label">狂想档</span><span class="bar-track"><span class="bar-fill" style="width:48%"></span></span><span class="bar-value">1,217</span></div><div class="bar-row base"><span class="bar-label">旧狂想 v0.1.3</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-value">2,542</span></div></div>
+  </div>
+  <p class="note">看结论：术语档最轻（464 tokens / 2.6s），只把词换准；狂想档做完整锻造（2,686 tokens / 12.0s），产出可执行可验收的强提示词，同时比旧狂想省 39% 总 tokens、快 2.11×，结构清单从 9/12 升到 12/12。第二个真实任务（课程论文）同样收敛：旧狂想 5,039 → 新狂想 2,764 tokens（−45%），28.4s → 14.4s。</p>
+</div></section>
+
 <section id="data"><div class="wrap">
   <h2>token 用量与耗时<small>同一次调用的真实 usage</small></h2>
   <p class="sub">数字直接来自模型 API 返回的 <code class="inline">usage</code> 与脚本记录的耗时；输出字符/汉字由 <code class="inline">scripts/build-docs.mjs</code> 从原文现场计算（<code class="inline">docs/eval/v0.2.0/*.meta.json</code> 可复核）。总 tokens = 输入 tokens + 输出 tokens（输出含模型思考 tokens）。</p>
-  <table class="cmp"><thead><tr><th>任务 / 模型</th><th>版本</th><th>输入 tokens</th><th>输出 tokens（含思考）</th><th>其中思考 tokens</th><th>总 tokens</th><th>耗时</th><th>输出字符 / 汉字</th></tr></thead><tbody><tr class="taskrow"><td colspan="8"><b>登录页 · 「帮我把这个登录页做快点」</b><br><small>SiliconFlow · deepseek-ai/DeepSeek-V4.1-Flash</small></td></tr>
-      <tr class="oldrow"><td>旧狂想 v0.1.3（基线）</td><td><b>609</b></td><td>3,827</td><td>1,453</td><td><b>4,436</b></td><td>25.0s</td><td>3,920 / 2,542</td></tr>
+  <div class="tablewrap"><table class="cmp"><thead><tr><th>任务 / 模型</th><th>版本</th><th>输入 tokens</th><th>输出 tokens（含思考）</th><th>其中思考 tokens</th><th>总 tokens</th><th>耗时</th><th>输出字符 / 汉字</th></tr></thead><tbody><tr class="taskrow"><td colspan="8"><b>登录页 · 「帮我把这个登录页做快点」</b><br><small>SiliconFlow · deepseek-ai/DeepSeek-V4.1-Flash</small></td></tr>
+      <tr class="oldrow"><td>旧狂想 v0.1.3（基线）</td><td><b>609</b></td><td>3,827</td><td>1,453</td><td><b>4,436</b></td><td>25.4s</td><td>3,920 / 2,542</td></tr>
       <tr class="newrow"><td>新狂想 v0.2.0</td><td><b>796</b></td><td>1,890</td><td>313</td><td><b>2,686</b></td><td>12.0s</td><td>2,709 / 1,217</td></tr>
       <tr class="deltarow"><td colspan="2">变化</td><td>187</td><td>−51%</td><td>−78%</td><td><b>−39%</b></td><td>2.11× 快</td><td>−31% / −52%</td></tr><tr class="taskrow"><td colspan="8"><b>课程论文 · 「帮我写一篇关于人工智能对大学生学习影响的课程论文，3000 字」</b><br><small>SiliconFlow · deepseek-ai/DeepSeek-V4.1-Flash</small></td></tr>
-      <tr class="oldrow"><td>旧狂想 v0.1.3（基线）</td><td><b>618</b></td><td>4,421</td><td>2,205</td><td><b>5,039</b></td><td>28.0s</td><td>3,601 / 2,143</td></tr>
-      <tr class="newrow"><td>新狂想 v0.2.0</td><td><b>805</b></td><td>1,959</td><td>540</td><td><b>2,764</b></td><td>14.0s</td><td>2,217 / 1,542</td></tr>
-      <tr class="deltarow"><td colspan="2">变化</td><td>187</td><td>−56%</td><td>−76%</td><td><b>−45%</b></td><td>1.97× 快</td><td>−38% / −28%</td></tr></tbody></table>
+      <tr class="oldrow"><td>旧狂想 v0.1.3（基线）</td><td><b>618</b></td><td>4,421</td><td>2,205</td><td><b>5,039</b></td><td>28.4s</td><td>3,601 / 2,143</td></tr>
+      <tr class="newrow"><td>新狂想 v0.2.0</td><td><b>805</b></td><td>1,959</td><td>540</td><td><b>2,764</b></td><td>14.4s</td><td>2,217 / 1,542</td></tr>
+      <tr class="deltarow"><td colspan="2">变化</td><td>187</td><td>−56%</td><td>−76%</td><td><b>−45%</b></td><td>1.97× 快</td><td>−38% / −28%</td></tr></tbody></table></div>
   <p class="note">怎么读：新狂想的系统提示词更长（输入 tokens 略增），但输出端的思考与正文都明显收敛——Flash 上登录任务总 tokens −39%、输出 tokens −51%、耗时 −53%；论文任务总 tokens −45%、耗时 1.97× 快。这就是我们找到的平衡点：<strong>把废话预算写进提示词（全文 ≤1800 汉字、先删形容词再删判定），而不是靠截断</strong>。</p>
   <h3>换更强的 Pro 模型再测一次（只测登录任务，作对照）</h3>
-  <table class="cmp"><thead><tr><th>任务 / 模型</th><th>版本</th><th>输入 tokens</th><th>输出 tokens（含思考）</th><th>其中思考 tokens</th><th>总 tokens</th><th>耗时</th><th>输出字符 / 汉字</th></tr></thead><tbody><tr class="taskrow"><td colspan="8"><b>登录页 · 「帮我把这个登录页做快点」</b><br><small>SiliconFlow · deepseek-ai/DeepSeek-V4-Pro</small></td></tr>
-      <tr class="oldrow"><td>旧狂想 v0.1.3（基线）</td><td><b>675</b></td><td>6,662</td><td>4,771</td><td><b>7,337</b></td><td>96.0s</td><td>3,178 / 1,865</td></tr>
-      <tr class="newrow"><td>新狂想 v0.2.0</td><td><b>862</b></td><td>5,705</td><td>4,268</td><td><b>6,567</b></td><td>97.0s</td><td>2,412 / 1,185</td></tr>
-      <tr class="deltarow"><td colspan="2">变化</td><td>187</td><td>−14%</td><td>−11%</td><td><b>−10%</b></td><td>0.99× 快</td><td>−24% / −36%</td></tr></tbody></table>
-  <p class="note">Pro 上总 tokens −10%、输出字符 −24%，但耗时基本持平（96.0s → 97.0s）：它的思考 tokens 占大头（4,268 / 5,705），提示词省掉了部分思考，但没让思考本身变快。我们把这点原样写出来，不把 Flash 的 2.11× 加速说成所有模型都成立。</p>
+  <div class="tablewrap"><table class="cmp"><thead><tr><th>任务 / 模型</th><th>版本</th><th>输入 tokens</th><th>输出 tokens（含思考）</th><th>其中思考 tokens</th><th>总 tokens</th><th>耗时</th><th>输出字符 / 汉字</th></tr></thead><tbody><tr class="taskrow"><td colspan="8"><b>登录页 · 「帮我把这个登录页做快点」</b><br><small>SiliconFlow · deepseek-ai/DeepSeek-V4-Pro</small></td></tr>
+      <tr class="oldrow"><td>旧狂想 v0.1.3（基线）</td><td><b>675</b></td><td>6,662</td><td>4,771</td><td><b>7,337</b></td><td>96.3s</td><td>3,178 / 1,865</td></tr>
+      <tr class="newrow"><td>新狂想 v0.2.0</td><td><b>862</b></td><td>5,705</td><td>4,268</td><td><b>6,567</b></td><td>97.2s</td><td>2,412 / 1,185</td></tr>
+      <tr class="deltarow"><td colspan="2">变化</td><td>187</td><td>−14%</td><td>−11%</td><td><b>−10%</b></td><td>0.99× 快</td><td>−24% / −36%</td></tr></tbody></table></div>
+  <p class="note">Pro 上总 tokens −10%、输出字符 −24%，但耗时基本持平（96.3s → 97.2s）：它的思考 tokens 占大头（4,268 / 5,705），提示词省掉了部分思考，但没让思考本身变快。我们把这点原样写出来，不把 Flash 的 2.11× 加速说成所有模型都成立。</p>
   <h3>提示词里的字数预算 vs 插件的输出上限</h3>
   <ul class="plain">
     <li><strong>狂想系统提示词</strong>：全文不超过 1800 汉字；超了先删形容词和重复句，不删判定与验收。实测新狂想：登录任务 1,217 汉字、论文任务 1,542 汉字，都在预算内；旧狂想登录 2,542 汉字、论文 2,143 汉字。</li>
     <li><strong>输出上限（安全阀）</strong>：术语 400 tokens，狂想 6,000 tokens。上限不是目标，正常输出远低于它；它只防失控与超时。狂想上限给到 6,000，是因为 Pro 这类会思考的模型单次思考就可能花 4000+ tokens（实测 5,705），给低了会被截断。</li>
-    <li><strong>实测单次输出</strong>：Flash 上新狂想 登录 1,890 / 论文 1,959 输出 tokens；术语档登录 269 输出 tokens（共 464 tokens，3.0s）。</li>
+    <li><strong>实测单次输出</strong>：Flash 上新狂想 登录 1,890 / 论文 1,959 输出 tokens；术语档登录 269 输出 tokens（共 464 tokens，2.6s）。</li>
     <li><strong>效率来自哪里</strong>：旧版基线在 Flash 上登录任务思考 1,453 tokens，新版 313；论文任务思考 2,205 → 540。结构更清楚后，模型少绕弯，正文也更短。</li>
   </ul>
   <p class="note">限制：每个组合只采样一次（temperature 0.75），token 与耗时随模型版本、服务端负载与采样波动；这里公开的是 2026-12-20 这一次真实调用的结果。插件运行时用的是你当前会话的模型，实际 token 与耗时看右下角提示。</p>
@@ -533,7 +589,7 @@ Q1 ……？ A. ……（默认，理由）／B. ……
 <section id="code"><div class="wrap">
   <h2>代码数<small>全部摊开</small></h2>
   <p class="sub">按非空行统计（不含纯空行，含注释与文档字符串）。可复核：<code class="inline">node scripts/build-docs.mjs</code> 重跑本页得到同样的数。</p>
-  <div class="tablewrap"><table><thead><tr><th>文件</th><th>非空行数</th><th>大小</th></tr></thead><tbody><tr><td><code>lib/index.js</code></td><td>483</td><td>22.1 KB</td></tr><tr><td><code>lib/client.js</code></td><td>421</td><td>21.2 KB</td></tr><tr><td><code>scripts/selftest.mjs</code></td><td>140</td><td>9.2 KB</td></tr><tr><td><code>scripts/coverage.mjs</code></td><td>74</td><td>4.1 KB</td></tr><tr><td><code>scripts/build-docs.mjs</code></td><td>373</td><td>38.1 KB</td></tr><tr><td><b>合计</b></td><td><b>1491</b></td><td><small>其中插件本体 lib/ = 904 行</small></td></tr></tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th>文件</th><th>非空行数</th><th>大小</th></tr></thead><tbody><tr><td><code>lib/index.js</code></td><td>483</td><td>22.1 KB</td></tr><tr><td><code>lib/client.js</code></td><td>421</td><td>21.2 KB</td></tr><tr><td><code>scripts/selftest.mjs</code></td><td>140</td><td>9.2 KB</td></tr><tr><td><code>scripts/coverage.mjs</code></td><td>74</td><td>4.1 KB</td></tr><tr><td><code>scripts/build-docs.mjs</code></td><td>467</td><td>45.8 KB</td></tr><tr><td><code>scripts/make-poster.mjs</code></td><td>172</td><td>15.5 KB</td></tr><tr><td><b>合计</b></td><td><b>1757</b></td><td><small>其中插件本体 lib/ = 904 行</small></td></tr></tbody></table></div>
   <p class="note">自测：<code class="inline">node scripts/selftest.mjs</code> → 55/55 通过（stub 模型与假时钟：两档选路、归一化、错误路径、用量白名单、后台任务完成/失败/取消/超时、前端脚本结构）；<code class="inline">node scripts/coverage.mjs</code> → 种子覆盖 38/38（术语档 + 狂想档）。依赖：仅宿主提供的 DSH 接口，无第三方运行时依赖。图标 dragon-head 来自 game-icons.net（Lorc，CC BY 3.0）。</p>
 </div></section>
 

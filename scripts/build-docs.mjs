@@ -25,7 +25,7 @@ const INPUT_WRITING = '帮我写一篇关于人工智能对大学生学习影响
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fmt = (n) => Number(n).toLocaleString('en-US');
-const secs = (ms) => (Math.round((ms / 100) / 10)).toFixed(1) + 's';
+const secs = (ms) => (Math.round(ms / 100) / 10).toFixed(1) + 's';
 const drop = (a, b) => Math.round((1 - b / a) * 100);
 const ratio = (a, b) => (a / b).toFixed(2);
 
@@ -84,7 +84,7 @@ const rubricHits = (text) => RUBRIC.map(([, re]) => re.test(text));
 const hitCount = (text) => rubricHits(text).filter(Boolean).length;
 const tick = (ok) => ok ? '<span class="yes">✓</span>' : '<span class="no">—</span>';
 
-const codeFiles = ['lib/index.js', 'lib/client.js', 'scripts/selftest.mjs', 'scripts/coverage.mjs', 'scripts/build-docs.mjs'];
+const codeFiles = ['lib/index.js', 'lib/client.js', 'scripts/selftest.mjs', 'scripts/coverage.mjs', 'scripts/build-docs.mjs', 'scripts/make-poster.mjs'];
 const code = codeFiles.map((f) => {
   const s = read(f);
   const lines = s.split(/\r?\n/).filter((l) => l.trim() !== '').length;
@@ -97,20 +97,71 @@ const TIERS = [
   { id: 'term', icon: '🅰', name: '术语', tag: '只换专业词，范围不变', value: term },
   { id: 'wild', icon: '🐉', name: '狂想', tag: '主力档 · 术语 + xAI 土豆姐方法论 + 四条可验证的狂想线', value: wild },
 ];
+const RAW_CHARS = [...INPUT].length;
 
 const statChips = (v) => `<ul class="chips">
-    <li><b>${fmt(v.m.chars)}</b> 字符</li><li><b>${fmt(v.m.cjk)}</b> 汉字</li><li><b>${v.m.lines}</b> 行</li>
-    <li><b>${fmt(v.meta.usage.totalTokens)}</b> tokens（总）</li><li><b>${secs(v.meta.elapsedMs)}</b> 实测耗时</li><li>模型 <b>${esc(v.meta.model)}</b></li>
+    <li><b>${fmt(v.meta.usage.totalTokens)}</b> tokens（总）</li><li><b>${secs(v.meta.elapsedMs)}</b> 实测耗时</li>
+    <li><b>${fmt(v.m.chars)}</b> 字符 / <b>${fmt(v.m.cjk)}</b> 汉字 / <b>${v.m.lines}</b> 行</li>
   </ul>`;
 
-const panel = (t) => `<article class="panel${t.id === 'wild' ? ' on' : ''}" data-panel="${t.id}">
-  <header class="panel-head"><span class="tier-badge">${t.icon} ${t.name}</span><span class="tier-tag">${t.tag}</span></header>
+const rawCard = `<article class="tier-card raw">
+  <header class="panel-head"><span class="tier-icon">📝</span><div><div class="tier-badge">原提示词</div><div class="tier-tag">基线对照 · 你随手打的那句话</div></div></header>
+  <div class="raw-quote">「${esc(INPUT)}」</div>
+  <ul class="chips"><li><b>0</b> 额外 tokens</li><li><b>0s</b> 改写耗时</li><li><b>${RAW_CHARS}</b> 字符 · 1 句话</li></ul>
+  <p class="tier-note">没有调用改写模型，原话直接可用；但只有结论式愿望：没有目标口径、术语、约束、分单和验收。</p>
+</article>`;
+
+const tierCard = (t) => `<article class="tier-card ${t.id}">
+  <header class="panel-head"><span class="tier-icon">${t.icon}</span><div><div class="tier-badge">${t.name}${t.id === 'wild' ? ' <span class="best">推荐</span>' : ''}</div><div class="tier-tag">${t.tag}</div></div></header>
   ${statChips(t.value)}
   ${t.value.oneLiner ? `<p class="oneliner"><span>一句话版</span>${esc(t.value.oneLiner)}</p>` : ''}
   <pre class="doc">${esc(t.value.text)}</pre>
 </article>`;
-const tabsHtml = TIERS.map((t) => `<button class="tab${t.id === 'wild' ? ' on' : ''}" data-tab="${t.id}">${t.icon} ${t.name}<small>${t.tag}</small></button>`).join('');
-const panelsHtml = TIERS.map(panel).join('\n');
+
+const compareCardsHtml = rawCard + '\n' + TIERS.map(tierCard).join('\n');
+
+const CHART_SETS = [
+  {
+    title: '总 tokens（输入 + 输出，含思考）', note: '越低越省',
+    rows: [
+      ['原提示词', 0, 'raw', '0 · 不调用改写模型'],
+      ['术语档', term.meta.usage.totalTokens, 'term', fmt(term.meta.usage.totalTokens)],
+      ['狂想档', wild.meta.usage.totalTokens, 'wild', fmt(wild.meta.usage.totalTokens)],
+      ['旧狂想 v0.1.3', baseWild.meta.usage.totalTokens, 'base', fmt(baseWild.meta.usage.totalTokens)],
+    ],
+  },
+  {
+    title: '输出 tokens（含模型思考）', note: '狂想比旧版少 51%',
+    rows: [
+      ['原提示词', 0, 'raw', '0 · 不调用改写模型'],
+      ['术语档', term.meta.usage.completionTokens, 'term', fmt(term.meta.usage.completionTokens)],
+      ['狂想档', wild.meta.usage.completionTokens, 'wild', fmt(wild.meta.usage.completionTokens)],
+      ['旧狂想 v0.1.3', baseWild.meta.usage.completionTokens, 'base', fmt(baseWild.meta.usage.completionTokens)],
+    ],
+  },
+  {
+    title: '实测耗时', note: '单次调用端到端',
+    rows: [
+      ['原提示词', 0, 'raw', '0s · 无需改写'],
+      ['术语档', term.meta.elapsedMs, 'term', secs(term.meta.elapsedMs)],
+      ['狂想档', wild.meta.elapsedMs, 'wild', secs(wild.meta.elapsedMs)],
+      ['旧狂想 v0.1.3', baseWild.meta.elapsedMs, 'base', secs(baseWild.meta.elapsedMs)],
+    ],
+  },
+  {
+    title: '输出汉字数（读者要读多少）', note: '旧版 2,542 → 新版 1,217',
+    rows: [
+      ['原提示词', RAW_CHARS, 'raw', RAW_CHARS + ' 字 · 原始需求'],
+      ['术语档', term.m.cjk, 'term', fmt(term.m.cjk)],
+      ['狂想档', wild.m.cjk, 'wild', fmt(wild.m.cjk)],
+      ['旧狂想 v0.1.3', baseWild.m.cjk, 'base', fmt(baseWild.m.cjk)],
+    ],
+  },
+];
+const chartHtml = CHART_SETS.map((set) => {
+  const max = Math.max(...set.rows.map((r) => r[1]));
+  return `<div class="chart-card"><div class="chart-head"><h3>${set.title}</h3><span>${set.note}</span></div>${set.rows.map(([label, value, cls, text]) => `<div class="bar-row ${cls}"><span class="bar-label">${label}</span><span class="bar-track"><span class="bar-fill" style="width:${value ? Math.max(2, Math.round(value / max * 100)) : 0}%"></span></span><span class="bar-value">${text}</span></div>`).join('')}</div>`;
+}).join('\n');
 
 function compareTable(pairs) {
   return `<table class="cmp"><thead><tr><th>任务 / 模型</th><th>版本</th><th>输入 tokens</th><th>输出 tokens（含思考）</th><th>其中思考 tokens</th><th>总 tokens</th><th>耗时</th><th>输出字符 / 汉字</th></tr></thead><tbody>${pairs.map((p) => {
@@ -174,8 +225,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>提示词锻炉 dsh-prompt-forge · 两档实测 · 狂想 + token 公开页</title>
-<meta name="description" content="提示词锻炉 v0.2.0 实测公开页：只有术语与狂想两档，狂想融入 xAI 土豆姐方法论；同一输入下真实 token 用量、耗时、输出原文与系统提示词全文全部公开。">
+<title>提示词锻炉 dsh-prompt-forge · 原提示词 / 术语 / 狂想 三档对比实测</title>
+<meta name="description" content="提示词锻炉 v0.2.0 实测公开页：同一句原提示词分别走术语档、狂想档的真实效果对比图表、token 用量、耗时和输出原文全部公开；狂想融入 xAI 土豆姐方法论。">
 <style>
 :root{--bg:#fbf7f1;--card:#fffdf9;--ink:#2b241d;--mute:#7a6e62;--line:#eadfd0;--accent:#e56a1f;--accent-soft:#fff0e2;--green:#1f8a5b;--red:#b23a22;--code:#2e2a26}
 *{box-sizing:border-box}
@@ -264,20 +315,57 @@ code.inline{background:#f1e8db;padding:1px 6px;border-radius:6px;font-size:13px}
 pre.cmd{background:var(--code);color:#f4ead9;border-radius:12px;padding:14px 16px;overflow:auto;font:13px/1.7 ui-monospace,Consolas,monospace}
 ul.plain{margin:8px 0;padding-left:20px}
 ul.plain li{margin:5px 0}
+.compare3{display:grid;grid-template-columns:0.86fr 0.9fr 1.24fr;gap:14px;align-items:stretch;margin-top:8px}
+.tier-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;min-width:0}
+.tier-card.raw{border-style:dashed;background:#faf6ef}
+.tier-card.term{border-top:4px solid #1f8a5b}
+.tier-card.wild{border-top:4px solid var(--accent);box-shadow:0 12px 34px -24px rgba(160,75,20,.55);background:#fffdf8}
+.tier-icon{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#f4ebdd}
+.tier-card.term .tier-icon{background:#e6f5ed}
+.tier-card.wild .tier-icon{background:var(--accent-soft)}
+.panel-head>div{min-width:0}
+.tier-card .tier-badge{font-size:19px;line-height:1.3}
+.tier-card .tier-tag{line-height:1.45;margin-top:2px}
+.best{display:inline-block;vertical-align:2px;margin-left:6px;padding:0 8px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+.raw-quote{margin:14px 0 6px;padding:16px 15px;border-left:3px solid #b9aa96;background:#fff;border-radius:0 10px 10px 0;font-size:20px;line-height:1.55;font-weight:700;color:#342d26}
+.tier-note{font-size:13.5px;line-height:1.7;color:var(--mute);margin:8px 0 0}
+.tier-card .chips{margin-bottom:10px}
+.tier-card pre.doc{flex:1;max-height:440px;font-size:13.5px;padding:13px 14px;background:#fffdf9}
+.tier-card.raw .chips,.tier-card.term .chips{margin-top:10px}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-top:14px}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chart-head h3{margin:0;font-size:16px}
+.chart-head span{font-size:12px;color:var(--mute);white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:106px 1fr 118px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.bar-label{color:#4a3f35;white-space:nowrap}
+.bar-track{height:20px;border-radius:6px;background:#f3ebdf;overflow:hidden;display:block}
+.bar-fill{display:block;height:100%;border-radius:6px;background:#e56a1f}
+.bar-value{text-align:right;font-variant-numeric:tabular-nums;color:#4a3f35;white-space:nowrap}
+.bar-row.raw .bar-label,.bar-row.raw .bar-value{color:#9a8b79}
+.bar-row.raw .bar-track{background:repeating-linear-gradient(135deg,#f5efe6,#f5efe6 5px,#fbf7f1 5px,#fbf7f1 10px)}
+.bar-row.term .bar-fill{background:#2a9d6f}
+.bar-row.term .bar-value{color:#176b4a;font-weight:700}
+.bar-row.wild .bar-fill{background:linear-gradient(90deg,#e56a1f,#f09348)}
+.bar-row.wild .bar-label,.bar-row.wild .bar-value{font-weight:800;color:#8f3c0b}
+.bar-row.base .bar-fill{background:#c8bbaa}
+.bar-row.base .bar-label,.bar-row.base .bar-value{color:#8b7d6e}
+.poster{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;margin:0 0 18px;box-shadow:0 14px 40px -30px rgba(70,40,10,.4)}
 footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:680px){.wrap{padding:0 16px}header.hero{padding-top:40px}.tabs .tab{flex:1 1 140px}details.old summary span{float:none;display:block}}
+@media(max-width:900px){.compare3{grid-template-columns:1fr}.tier-card pre.doc{max-height:360px}}
+@media(max-width:680px){.wrap{padding:0 16px}header.hero{padding-top:40px}.tabs .tab{flex:1 1 140px}details.old summary span{float:none;display:block}.chart-grid{grid-template-columns:1fr}.bar-row{grid-template-columns:88px 1fr 104px;font-size:12px}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#try">两档实测</a><a href="#data">token 数据</a><a href="#quality">质量清单</a><a href="#method">土豆姐方法论</a><a href="#judge">自我评判</a><a href="#prompts">提示词公开</a><a href="#students">学生怎么用</a><a href="#install">安装</a><a href="#code">代码数</a></div></nav>
+<nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#try">三档对比</a><a href="#charts">实测图表</a><a href="#data">token 明细</a><a href="#quality">质量清单</a><a href="#method">土豆姐方法论</a><a href="#judge">自我评判</a><a href="#prompts">提示词公开</a><a href="#students">学生怎么用</a><a href="#install">安装</a><a href="#code">代码数</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <span class="kicker">dsh-prompt-forge · v${VERSION} · 2026-12-20 真实 API 实测公开</span>
-  <h1>就两档：<em>术语</em>，或者<em>术语 + 狂想</em>。</h1>
-  <p class="lead">「${INPUT}」——同一句话、同一个真实模型，旧狂想 v0.1.3 与新狂想 v${VERSION} 各跑一次。新狂想融入了 <strong>xAI 土豆姐（poteto）的 agent 方法论</strong>：先复述、把不确定变成选择题、术语化、写深不写大、垂直切片、验证先行、说人话。结果：<strong>质量清单 ${oldScore}/12 → ${newScore}/12，总 tokens −${loginTotalDrop}%，耗时 ${ratio(baseWild.meta.elapsedMs, wild.meta.elapsedMs)}× 快</strong>。这一页把输出原文、token 用量、耗时、系统提示词全文和代码行数全部摊开。</p>
-  <div class="hero-actions"><a class="btn primary" href="#try">直接看两档效果</a><a class="btn" href="#data">看 token 实测</a><a class="btn" href="${REPO}" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
+  <h1>原提示词 <em>→</em> 术语 <em>→</em> 狂想：三档摊开对比。</h1>
+  <p class="lead">同一句原话「${INPUT}」，放进真实模型 <code class="inline">${esc(MODEL_FLASH)}</code> 分别走术语档与狂想档，旁边放回原提示词作基线，再拿旧狂想 v0.1.3 作对照。新狂想融入了 <strong>xAI 土豆姐（poteto）的 agent 方法论</strong>：先复述、把不确定变成选择题、术语化、写深不写大、垂直切片、验证先行、说人话。结果：<strong>质量清单 ${oldScore}/12 → ${newScore}/12，比旧狂想总 tokens −${loginTotalDrop}%，耗时 ${ratio(baseWild.meta.elapsedMs, wild.meta.elapsedMs)}× 快</strong>。输出原文、真实 token、耗时、系统提示词全文和代码行数全部摊开。</p>
+  <div class="hero-actions"><a class="btn primary" href="#try">直接看三档效果</a><a class="btn" href="#charts">看实测图表</a><a class="btn" href="${REPO}" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
   <div class="facts">
-    <div class="fact"><b>2 档</b><span>术语 / 狂想（不再有中间的锻造档）</span></div>
+    <div class="fact"><b>3 档对照</b><span>原提示词基线 / 术语档 / 狂想档（插件里仍是 2 档可选）</span></div>
     <div class="fact"><b>−${loginTotalDrop}%</b><span>登录任务总 tokens：${fmt(baseWild.meta.usage.totalTokens)} → ${fmt(wild.meta.usage.totalTokens)}</span></div>
     <div class="fact"><b>${loginSpeed}× 快</b><span>同一任务耗时：${secs(baseWild.meta.elapsedMs)} → ${secs(wild.meta.elapsedMs)}</span></div>
     <div class="fact"><b>${totalLines}</b><span>全部代码非空行数（含本页生成器）</span></div>
@@ -286,11 +374,12 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
 </div></header>
 
 <section id="try"><div class="wrap">
-  <h2>两档实测<small>真实 API 返回 · 原文未删改</small></h2>
-  <p class="sub">模型：<code class="inline">${esc(MODEL_FLASH)}</code>（SiliconFlow，真实调用，不是估算）。测试参数：temperature 0.75、max_tokens 4096；系统提示词 = 该档提示词，用户消息 = 包装后的原始需求。所有输出 <code class="inline">finish_reason = stop</code>，没有被截断。默认展示主力档<strong>狂想</strong>；可切到<strong>术语</strong>看「只换词」的对照。</p>
-  <div class="ask"><span class="who">原始需求</span><q>${INPUT}</q></div>
-  <div class="tabs">${tabsHtml}</div>
-  ${panelsHtml}
+  <h2>三档实测对比<small>原提示词基线 · 术语档 · 狂想档</small></h2>
+  <p class="sub">模型：<code class="inline">${esc(MODEL_FLASH)}</code>（SiliconFlow，真实调用，不是估算）。测试参数：temperature 0.75、max_tokens 4096；系统提示词 = 该档提示词，用户消息 = 包装后的原始需求。所有输出 <code class="inline">finish_reason = stop</code>，没有被截断。<strong>原提示词</strong>是你直接打进输入框的那句话，不经过改写模型，因此额外 token 记为 0、改写耗时记为 0；<strong>术语</strong>与<strong>狂想</strong>各是一次完整真实调用。三列并排，不用切来切去。</p>
+  <div class="compare3">
+  ${compareCardsHtml}
+  </div>
+  <p class="note" style="margin-top:12px">这里测的是「把同一句原话锻造成提示词」这个真实任务：原提示词是输入基线，不是第三档插件功能。插件仍只提供术语 / 狂想两档。</p>
   <h3>旧版狂想长什么样（v0.1.3 基线，同一模型、同一输入）</h3>
   <p class="note">旧版更厚，但更长、更慢、更贵，而且没有「先复述 / 选择题 / 垂直切片」。原文在下面，自己对比。</p>
   <details class="old"><summary>v0.1.3 旧狂想 · 登录任务<span>${fmt(baseWild.m.chars)} 字符 / ${fmt(baseWild.m.cjk)} 汉字 / ${fmt(baseWild.meta.usage.totalTokens)} tokens / ${secs(baseWild.meta.elapsedMs)}</span></summary><pre class="doc small">${esc(baseWild.text)}</pre></details>
@@ -300,13 +389,22 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
   <details class="old"><summary>v0.1.3 旧狂想 · 论文任务（基线）<span>${fmt(baseWriting.m.chars)} 字符 / ${fmt(baseWriting.m.cjk)} 汉字 / ${fmt(baseWriting.meta.usage.totalTokens)} tokens / ${secs(baseWriting.meta.elapsedMs)}</span></summary><pre class="doc small">${esc(baseWriting.text)}</pre></details>
 </div></section>
 
+<section id="charts"><div class="wrap">
+  <h2>实测效果图表<small>同一任务 · 真实 usage 与计时</small></h2>
+  <p class="sub">条形长度按各自最大值归一化，数字才是实际值；所有数字来自 <code class="inline">docs/eval/v0.2.0/*.meta.json</code> 与输出原文。原提示词没有经过改写模型，所以它的改写消耗是 0——这不是说原提示词更省钱，而是说它没有做后面两档所做的锻造工作。</p>
+  <div class="chart-grid">
+  ${chartHtml}
+  </div>
+  <p class="note">看结论：术语档最轻（${fmt(term.meta.usage.totalTokens)} tokens / ${secs(term.meta.elapsedMs)}），只把词换准；狂想档做完整锻造（${fmt(wild.meta.usage.totalTokens)} tokens / ${secs(wild.meta.elapsedMs)}），产出可执行可验收的强提示词，同时比旧狂想省 ${loginTotalDrop}% 总 tokens、快 ${ratio(baseWild.meta.elapsedMs, wild.meta.elapsedMs)}×，结构清单从 ${oldScore}/12 升到 ${newScore}/12。第二个真实任务（课程论文）同样收敛：旧狂想 ${fmt(baseWriting.meta.usage.totalTokens)} → 新狂想 ${fmt(wildWriting.meta.usage.totalTokens)} tokens（−${writingTotalDrop}%），${secs(baseWriting.meta.elapsedMs)} → ${secs(wildWriting.meta.elapsedMs)}。</p>
+</div></section>
+
 <section id="data"><div class="wrap">
   <h2>token 用量与耗时<small>同一次调用的真实 usage</small></h2>
   <p class="sub">数字直接来自模型 API 返回的 <code class="inline">usage</code> 与脚本记录的耗时；输出字符/汉字由 <code class="inline">scripts/build-docs.mjs</code> 从原文现场计算（<code class="inline">docs/eval/v0.2.0/*.meta.json</code> 可复核）。总 tokens = 输入 tokens + 输出 tokens（输出含模型思考 tokens）。</p>
-  ${cmpFlash}
+  <div class="tablewrap">${cmpFlash}</div>
   <p class="note">怎么读：新狂想的系统提示词更长（输入 tokens 略增），但输出端的思考与正文都明显收敛——Flash 上登录任务总 tokens −${loginTotalDrop}%、输出 tokens −${loginCompDrop}%、耗时 −${D(baseWild.meta.elapsedMs, wild.meta.elapsedMs)}%；论文任务总 tokens −${writingTotalDrop}%、耗时 ${writingSpeed}× 快。这就是我们找到的平衡点：<strong>把废话预算写进提示词（全文 ≤1800 汉字、先删形容词再删判定），而不是靠截断</strong>。</p>
   <h3>换更强的 Pro 模型再测一次（只测登录任务，作对照）</h3>
-  ${cmpPro}
+  <div class="tablewrap">${cmpPro}</div>
   <p class="note">Pro 上总 tokens −${proTotalDrop}%、输出字符 −${D(basePro.m.chars, wildPro.m.chars)}%，但耗时基本持平（${secs(basePro.meta.elapsedMs)} → ${secs(wildPro.meta.elapsedMs)}）：它的思考 tokens 占大头（${fmt(wildPro.meta.usage.reasoning ?? 0)} / ${fmt(wildPro.meta.usage.completionTokens)}），提示词省掉了部分思考，但没让思考本身变快。我们把这点原样写出来，不把 Flash 的 ${loginSpeed}× 加速说成所有模型都成立。</p>
   <h3>提示词里的字数预算 vs 插件的输出上限</h3>
   <ul class="plain">
