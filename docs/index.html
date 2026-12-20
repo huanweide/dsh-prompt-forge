@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词锻炉 dsh-prompt-forge · 三档实测公开页</title>
+<meta name="description" content="同一句大白话，三档提示词改写实测公开：三档输出原文、真实数据、系统提示词全文公开、代码行数、普通学生怎么用、GitHub 安装。">
+<style>
+:root{--bg:#fbf7f1;--card:#fffdf9;--ink:#2b241d;--mute:#7a6e62;--line:#eadfd0;--accent:#e56a1f;--accent-soft:#fff0e2;--green:#1f8a5b;--blue:#2f6fd6;--code:#2e2a26}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav.top{position:sticky;top:0;z-index:9;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap;font-size:14px}
+nav.top b{margin-right:auto;font-size:15px}
+nav.top a{text-decoration:none;color:var(--mute)} nav.top a:hover{color:var(--accent)}
+header.hero{padding:64px 0 30px}
+.kicker{display:inline-block;padding:3px 10px;border:1px solid var(--accent);color:var(--accent);border-radius:99px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:18px 0 14px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(17px,2.2vw,21px);color:#4a3f35;max-width:760px}
+.hero-actions{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--accent);color:var(--accent);background:#fff}
+.btn.primary{background:var(--accent);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font-size:24px;line-height:1.2;color:var(--ink)}
+.fact span{font-size:13px;color:var(--mute)}
+section{padding:42px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(23px,3.2vw,32px);margin:0 0 8px;line-height:1.25}
+h2 small{font-size:14px;font-weight:500;color:var(--mute);margin-left:10px;letter-spacing:1px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:820px}
+.ask{display:flex;gap:12px;align-items:center;background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:12px 16px;margin-bottom:18px}
+.ask .who{flex:none;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:2px 9px}
+.ask q{font-size:17px;font-weight:600;quotes:none}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 16px}
+.tab{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;color:var(--ink);text-align:left}
+.tab small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.tab.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(229,106,31,.12)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 10px 30px -22px rgba(80,50,20,.35)}
+.panel.on{display:block}
+.panel-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tier-badge{font-weight:800;font-size:18px}
+.tier-tag{font-size:13px;color:var(--mute)}
+.chips{list-style:none;display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:0 0 14px}
+.chips li{background:#f6efe5;border-radius:99px;padding:2px 11px;font-size:13px;color:#5d5146}
+.chips b{color:var(--ink)}
+.oneliner{margin:0 0 14px;padding:9px 13px;background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:15px}
+.oneliner span{font-weight:700;color:var(--accent);margin-right:10px}
+pre.doc{margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.7 ui-monospace,"Cascadia Code",Consolas,"Microsoft YaHei",monospace;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-height:520px;overflow:auto;color:#342d26}
+pre.doc.small{font-size:13px;max-height:360px;margin-top:10px}
+details.old{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 16px;margin-top:10px}
+details summary{cursor:pointer;font-weight:600}
+details.old summary span{float:right;color:var(--mute);font-weight:400;font-size:13px}
+details.prompt{margin:10px 0}
+pre.sys{white-space:pre-wrap;word-break:break-word;font:13px/1.7 ui-monospace,Consolas,"Microsoft YaHei",monospace;background:var(--code);color:#f4ead9;border-radius:12px;padding:16px 18px;max-height:420px;overflow:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0 6px;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f6efe5;font-size:13px;color:#5d5146;font-weight:700}
+tr:last-child td{border-bottom:0}
+td small{color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:#4a3f35;font-size:15px}
+.verdict{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;margin-left:8px;vertical-align:2px}
+.v-yes{background:#e3f4ea;color:var(--green)} .v-part{background:#fff1d6;color:#a86400} .v-no{background:#fde7e3;color:#b23a22}
+.quote{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:16px 0;color:#4a3f35}
+.stu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.scene{font-size:13px;color:var(--mute);font-weight:700}
+.tier-pill{font-size:12px;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:1px 10px;font-weight:700}
+.say{margin:0 0 8px;font-size:17px;font-weight:600}
+.tip{margin:0;font-size:14px;color:#5d5146}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{position:relative;padding-left:38px;margin:12px 0}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+code.inline{background:#f1e8db;padding:1px 6px;border-radius:6px;font-size:13px}
+pre.cmd{background:var(--code);color:#f4ead9;border-radius:12px;padding:14px 16px;overflow:auto;font:13px/1.7 ui-monospace,Consolas,monospace}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:640px){.wrap{padding:0 16px}header.hero{padding-top:40px}.tabs .tab{flex:1 1 120px}details.old summary span{float:none;display:block}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#try">三档实测</a><a href="#data">数据</a><a href="#judge">自我评判</a><a href="#prompts">提示词公开</a><a href="#students">学生怎么用</a><a href="#install">安装</a><a href="#code">代码数</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">dsh-prompt-forge · v0.1.3 · 2026-12-20 实测公开</span>
+  <h1>你说一句大白话，<br>它还你一条<em>能验收的强提示词</em>。</h1>
+  <p class="lead">「帮我把这个登录页做快点」——同一句话，三档分别交给真实模型按各自的系统提示词改写。这一页把<strong>三档输出原文、算出来的数据、系统提示词全文、代码行数</strong>全部摊开给你看，包括我们自己挑出来的毛病和迭代。</p>
+  <div class="hero-actions"><a class="btn primary" href="#try">直接看三档效果</a><a class="btn" href="#prompts">看提示词原文</a><a class="btn" href="https://github.com/huanweide/dsh-prompt-forge" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div>
+  <div class="facts">
+    <div class="fact"><b>3 档</b><span>术语 / 锻造 / 狂想</span></div>
+    <div class="fact"><b>48 → 3575 → 8084</b><span>同一句话的三种字数（字符）</span></div>
+    <div class="fact"><b>1057</b><span>全部代码行数（含本页生成器）</span></div>
+    <div class="fact"><b>26/26</b><span>自测通过 · 覆盖 36/36</span></div>
+  </div>
+</div></header>
+
+<section id="try"><div class="wrap">
+  <h2>三档实测<small>原文 · 未删改</small></h2>
+  <p class="sub">同一条输入发给三个独立会话：系统提示词 = 该档提示词，用户消息 = 下面这句原始需求。模型输出的原文如下（Markdown 原样显示，可在框内滚动）。</p>
+  <div class="ask"><span class="who">原始需求</span><q>帮我把这个登录页做快点</q></div>
+  <div class="tabs"><button class="tab" data-tab="term">🅰 术语档<small>只换说法，不改范围</small></button><button class="tab on" data-tab="forge">🔨 锻造档<small>默认 · 结构 + 可验收 + 狂想一层</small></button><button class="tab" data-tab="wild">🐉 狂想档<small>四条极端改造线全开</small></button></div>
+  <article class="panel tier-term" data-panel="term">
+  <header class="panel-head"><span class="tier-badge">🅰 术语档</span><span class="tier-tag">只换说法，不改范围</span></header>
+  <ul class="chips">
+    <li><b>48</b> 字符</li><li><b>44</b> 汉字</li><li><b>1</b> 行</li>
+    <li><b>0</b> 小标题</li><li><b>0</b> 表格行</li><li><b>0</b> 列表条目</li>
+  </ul>
+  
+  <pre class="doc">对当前登录页面实施性能优化：压缩首屏加载耗时，降低交互响应时延，提升页面打开速度与操作响应速度。</pre>
+</article>
+<article class="panel tier-forge on" data-panel="forge">
+  <header class="panel-head"><span class="tier-badge">🔨 锻造档</span><span class="tier-tag">默认 · 结构 + 可验收 + 狂想一层</span></header>
+  <ul class="chips">
+    <li><b>3575</b> 字符</li><li><b>2117</b> 汉字</li><li><b>51</b> 行</li>
+    <li><b>9</b> 小标题</li><li><b>0</b> 表格行</li><li><b>20</b> 列表条目</li>
+  </ul>
+  <p class="oneliner"><span>一句话版</span>不改功能和外观，让登录页打开和点击都飞快。</p>
+  <pre class="doc"># 登录页性能优化
+
+## 1. 术语化
+把“把这个登录页做快点”逐项翻译成工程语言，只做下列动作：
+- “这个登录页”指登录路由（登录页对应的网址路径）[LOGIN_ROUTE] 的首屏（不滚动就能看到的第一屏）加载与交互全链路，从浏览器请求页面到登录表单可操作、可提交为止。
+- “做快点”指同时优化加载性能（内容多快出现并可操作）和交互性能（输入、点击后界面多快响应），并压低资源传输量。
+- 选用动词：剖析（量化每个阶段耗时）、削减（删除无用代码与请求）、压缩（减小传输体积）、内联（把关键样式直接写进页面）、延迟（非关键资源稍后加载）、缓存（把已下载文件暂存在本地复用）、预热（提前连接关键资源所在服务器）、门禁化（把性能上限变成自动检查）。不得把它改写成换框架、重设计或重写业务。
+
+## 2. 目标
+在「假设」规定的统一测量条件下，用最小必要改动把现有登录页优化到「验收标准」的全部硬门槛通过，并达成「狂想 +1 层」的拉伸目标；以可复现报告里的数字判成败，不以主观感觉判成败。
+
+## 3. 假设
+假设：仓库根目录为 [REPO_PATH]，生产构建（生成正式发布文件的打包过程）命令为 [BUILD_CMD]，本地预览命令为 [START_CMD]，登录路由为 [LOGIN_ROUTE]，本地访问地址为 [APP_URL]；这些占位符由你从仓库配置和现有文档中查实，查不到就停下并指出缺项，不得猜测。
+假设：被测对象是只需改造前端的 Web 登录页，后端接口、鉴权协议（验证登录身份的规则）、账号数据和线上环境均不可动；拿不到真实用户监控数据（真实用户设备上采集的性能数据），验收只认本地受控测量。
+假设：环境已有 Node.js 20 及以上、npm 和可启动的 Chromium（谷歌浏览器的开源内核）；允许新增只用于测量的开发依赖（仅测试时使用、不随页面发布的软件包），不得借此升级业务框架。
+假设：验收只测 Lighthouse（谷歌开源的网页性能审计工具）默认移动端模式，即 Slow 4G（较慢的 4G 网络，约 1.6 Mbps 下行、150 ms 往返）加 4 倍 CPU（中央处理器）降速；不测桌面端、其他浏览器或真机网络。
+假设：每个指标取依赖锁定、构建一致、清空站点数据后连续 5 次冷启动（每次从零加载）的中位数（排序后正中间的数），同时记录最差值；极差（最大值减最小值）超过 15% 时补测到 7 次并报告中位数与最差值。
+假设：基线（改动前的性能实测值）由你改代码前用同一方法测得；若基线已优于某硬门槛，仍须保持通过，并用拉伸目标体现提升。
+假设：交互测试只覆盖登录表单可见且可用的状态，用用户名输入框逐字输入 20 个字符、点击一次提交按钮两种操作；提交反馈只要求出现可见的加载中提示，不验证真实账号登录成功。
+
+## 4. 约束
+- 保留现有登录页的全部可见文案、品牌视觉、表单字段、校验规则、错误提示、无障碍语义（屏幕阅读器等辅助工具能读懂的页面结构）和登录成功后的行为；不得以牺牲功能、可访问性或安全性换速度。
+- 只改登录页及其直接加载链路上的前端代码、构建配置和静态资源；不新增业务框架，不绕过 HTTPS（加密的网络传输协议）或 CSP（内容安全策略，限制页面能加载哪些资源的规则）等既有安全机制，不改后端。
+- 保持 [BUILD_CMD] 一条命令产出可部署构建；新增依赖只用于测试与审计，且不得进入用户浏览器。每次优化保留可回退的小步改动，不创建 Git（版本控制）提交。
+- 不得关闭限速、CPU 降速或校验逻辑来刷分，不得用单次最好成绩代替中位数，不得把表单故意延后显示来伪造加载变快。
+
+## 5. 验收标准
+按以下顺序执行，只有全部命令退出码（命令表示成败的数字，0 为成功）均为 0 才算通过：
+1. 固化基线：执行 [BUILD_CMD] 并启动 [START_CMD]，运行 `npx lighthouse "[APP_URL]/[LOGIN_ROUTE]" --only-categories=performance --output=json --output-path=reports/baseline-1.json --chrome-flags="--headless=new"`，将 baseline-1 到 baseline-5 连测 5 次，保存原始报告并算中位数。
+2. 重测改造后版本：用同一条命令把输出改为 `reports/after-1.json` 至 `reports/after-5.json`。以下硬门槛全部取中位数：Lighthouse 性能得分 ≥95，FCP（首次内容绘制，首次画出文字或图像的时间）≤1.0 s，LCP（最大内容绘制，最大内容块出现的时间）≤1.5 s，TBT（总阻塞时间，浏览器处理脚本的线程被耗时任务卡住的累计时长）≤100 ms，CLS（累积布局偏移，页面元素意外移动的程度）≤0.02，Speed Index（速度指数，可见内容填满屏幕的快慢，越低越好）≤1.5 s。
+3. 交互与热缓存：编写并运行 `node scripts/perf-gate.mjs`；脚本用 Playwright（浏览器自动化测试工具）在同等 Slow 4G 与 CPU 降速下，对“逐字输入 20 个字符”和“点击提交”各采样 30 次，输入到界面下一次更新的 p95（95% 的样本不超过该值）延迟 ≤100 ms，点击后 200 ms 内出现可见加载反馈；第二次访问、复用本地缓存时 LCP ≤0.6 s。
+4. 资源预算：同一脚本从 Lighthouse 数据核验登录首屏的关键 JavaScript（网页脚本）经 gzip（常用网络压缩格式）传输后 ≤60 KB、请求总数 ≤15、总传输量 ≤300 KB；并确认所有首屏图片已压缩且声明宽高，不出现加载后布局跳动。
+5. 回归与门禁：运行仓库现有全部测试且全部通过；若没有测试，就用现有测试工具补一个最小冒烟测试（快速确认主要流程没坏的测试），覆盖输入、校验、提交反馈。把 `node scripts/perf-gate.mjs` 接入现有 CI（持续集成，自动运行检查的系统），没有 CI 就接入 `npm test`；连续 3 次全门槛通过后，临时注入一张 2 MB 的未压缩首屏图片，脚本必须以非零退出码拦截，再移除该图片并恢复全部通过。
+
+## 6. 狂想 +1 层
+把同一份 `scripts/perf-gate.mjs` 切到 `--stretch` 模式，将硬门槛再推近一档并作为必过项：Lighthouse 性能得分 ≥99，FCP ≤0.8 s，LCP ≤1.0 s，TBT ≤50 ms，CLS ≤0.01，Speed Index ≤1.0 s，交互延迟 p95 ≤50 ms，关键 JavaScript 经 gzip 后 ≤30 KB，首屏请求 ≤10，总传输量 ≤150 KB，热缓存 LCP ≤0.3 s。连续 7 次测量须全部达标，脚本全程退出码为 0。这就是“快一个量级”的验收线：交互延迟压到 50 ms 内，比 500 ms 的明显卡顿快 10 倍，且每个数字都由同一脚本自动判定，不接受目测或单次演示。
+
+## 7. 非目标
+- 不重设计界面、不改信息架构、文案或品牌资产，不新增登录方式、注册、找回密码或第三方登录。
+- 不升级或替换前端框架、构建工具或界面组件库，不做全站重构。
+- 不优化登录后的页面，不改后端接口、数据库、部署平台或网络配置，不承诺生产环境真实用户数据一定达到同等数值。
+- 不删除或弱化无障碍支持与输入校验，不引入本轮无法由脚本验证的改动。
+
+## 8. 交付物
+交付一个可审阅、可回退的改动集：
+- 源代码与构建配置的补丁（可直接应用的代码改动），按独立收益拆成可独立回退的小步改动并注明顺序，保留完整差异对照，但不创建 Git 提交。
+- `scripts/perf-gate.mjs` 及必要的只读测量辅助脚本；一条命令即可复跑全部硬门槛和拉伸目标。
+- `reports/` 下的基线、改造后原始 JSON（结构化文本数据）与汇总 `perf-report.json`，含每项指标的中位数、最差值、基线值、门槛值、是否通过，以及瓶颈的量化证据（如耗时脚本任务、阻塞页面显示的资源、过大传输项）。
+- 一份不超过一页的 `PERF.md`：写清每个瓶颈的证据、改动与实测收益对照、复现命令、回滚步骤和残余风险。禁止只交口头结论或只有分数的报告。
+
+一句话版：不改功能和外观，让登录页打开和点击都飞快。</pre>
+</article>
+<article class="panel tier-wild" data-panel="wild">
+  <header class="panel-head"><span class="tier-badge">🐉 狂想档</span><span class="tier-tag">四条极端改造线全开</span></header>
+  <ul class="chips">
+    <li><b>8084</b> 字符</li><li><b>5869</b> 汉字</li><li><b>81</b> 行</li>
+    <li><b>8</b> 小标题</li><li><b>14</b> 表格行</li><li><b>22</b> 列表条目</li>
+  </ul>
+  <p class="oneliner"><span>一句话版</span>让登录页打开更快、输入更顺手、登录等待更短，同时守住功能、安全和无障碍。</p>
+  <pre class="doc">## 任务
+
+**目标：** 对现有登录页做一次可测量、可回滚的性能优化：让用户从打开页面、填写账号密码到看见登录结果的全过程等待更短，输入和点击更跟手，并用自动化测试锁住“更快且仍然正确、安全、可访问”的结果。
+
+**约束：** 只改登录页及其直接依赖。先建立基线（改造前在同一环境下测得的对照数据），再按“测量—定位—改造—复测”推进；每项改动独立可回滚。不得以删安全校验、降低无障碍（让键盘和读屏器用户也能完整操作）、伪造成功、缓存凭据或认证响应来换速度；现有登录规则、错误提示含义、跨站请求伪造防护（防止别的网站借用户身份发起登录）、Cookie 安全设置（浏览器保存登录状态所用的标记及其保护属性）、密码处理、风险控制和频率限制保持不变。没有实测证据不得宣称提升倍数。
+
+**交付物形态：** 可合入的代码补丁；`perf-report.md`（前后对比、下界拆分：拆出任何实现都绕不过的最低耗时、原始数据与 `trace` 索引：浏览器逐毫秒记录加载与交互的轨迹）；`delete-list.md`（逐项删除及证据）；`invariants.md`（隐式不变量清单：没人明说却必须始终成立的规则，附证明或反例）；属性测试（批量生成输入来检验一条普遍规则的测试）、反例最小化脚本（把失败输入自动缩到最短可复现序列）、模型检查脚本（穷举有限状态来验证规则）；一条可重复运行的性能门禁命令（自动判定达标或失败的检查，如 `perf:login`，按仓库现有工具链落地）。最终汇报列出实测数字、失败项、剩余下界与未决风险。
+
+## 术语锚点
+
+| 口语说法 | 术语锚点（白话解释） | 准确动词 |
+|---|---|---|
+| “把这个登录页做快点” | 登录页性能工程：只优化从打开登录页到看见登录结果这段用户旅程，覆盖加载、绘制、输入、提交四段，不把登录后的业务页算进来。 | 测量 → 定位 → 消融 → 收敛 → 重测 |
+| “打开快” | 缩短关键渲染路径（浏览器从收到网页到画出首屏必须走的最短步骤链）；用 FCP（首次内容绘制：页面首次画出文字或图像的耗时）、LCP（最大内容绘制：最大块内容画完的耗时）、TBT（总阻塞时间：页面被慢脚本占住、点按没反应的累计耗时）、CLS（累积布局偏移：内容突然跳动的程度）衡量。 | 压缩、延后非关键资源、并行化 |
+| “填的时候不卡、点了有反应” | 降低交互延迟（从按下按键或点击到画面给出反馈的时间），主指标为 INP（交互到下一次绘制：整段交互从输入到画面更新的耗时）；消除主线程长任务（浏览器负责计算和绘制的线程被单个任务占用超过 50 毫秒，期间新操作只能排队）。 | 拆分、让出、消除同步阻塞 |
+| “登录快” | 缩短登录提交的端到端时延（从点击提交到成功跳转或错误提示可见的总耗时），拆成客户端处理、网络往返 RTT（请求发出到响应回来的一次往返耗时）、服务端校验三段；后两段是不可随意消除的下界（任何实现都绕不过的最低开销）。 | 消融可避免开销、合并重复请求、压缩关键路径 |
+| “代码少点、别加载没用的东西” | 代码削薄：删除死代码（永不执行或无人引用的代码）、重复实现、无主分支（没有测试覆盖且不属支持范围的分支）和未使用依赖（运行时不必要但要安装或加载的包），保留满足功能、安全与无障碍所需的最小闭包（刚好够用的最少代码集合）。 | 盘点 → 删除 → 回归 |
+| “把修过的 bug 都变成测试，证明没有漏网问题” | 属性测试（不写死单个例子，而用生成器批量产生输入来检验普遍规则）、隐式不变量（没人明说但始终必须成立的规则，如“连点两次只发一次请求”）、形式化（把规则写成无歧义、可被机器检查的命题）、反例（让规则失败的最小输入）。 | 提取 → 形式化 → 证明或找反例 → 固化为回归测试 |
+
+## 假设
+
+- 假设：仓库里有可构建、可本地启动的 Web 登录页，包含账号与密码输入、提交、错误提示和成功后的跳转或状态变化；具体框架、包管理器和后端不限，沿用现状，不趁优化换栈。
+- 假设：认证请求打到现有服务端；成功、凭据错误、限流或锁定、网络错误、服务端错误的状态码与提示以现状及既有测试为准，安全机制、风险控制与频率限制全部保留。
+- 假设：需求未提供现成性能数字，基线必须在改动前实采。仓库若有真实用户监测数据，以其 p75（第 75 百分位：从小到大排列，75% 的样本不超过它）为第一口径、实验室数据为第二口径，两者分开报告；否则只报实验室基线并注明限制。
+- 假设：默认实验室主档等效中端手机：CPU 降速 4 倍、网络 RTT 150 毫秒、下行约 1.6 Mbps；冷缓存（清空本地缓存后的首次访问）为主，热缓存（保留已下载资源的再次访问）单列。项目已有目标机型或真实分布时用项目数据替换并记录。
+- 假设：默认支持当前及前一个大版本的 Chrome、Edge、Firefox、Safari；仓库声明不同则以声明为准，不为明确不支持的浏览器保留兼容代码。
+- 假设：没有测试账号时，可在隔离环境用假后端（按真实接口形状和延迟返回的模拟服务）测试，不写入真实用户凭据。生产代码量只统计手写源码、样式与直接运行时依赖，不含测试、生成物、第三方打包产物、快照、文档和格式化改动。
+
+## 执行要求
+
+1. **冻结基线。** 锁定改造前版本，使用生产构建（给真实用户用的压缩优化版本）与项目现有工具链；若缺少性能脚本，补一套 Playwright（浏览器自动化与采集工具）脚本，对生产构建而非开发服务器采样。主档按假设中的手机条件限速，另报桌面无节流档。每组至少 30 个有效样本，报 p50、p75、p95（第 50、75、95 百分位），保存原始数据与每类关键路径至少 1 份 trace。至少测：冷、热缓存下的首次可交互（表单可见且可操作）；键入、切换字段、点击；成功、凭据错误、网络失败三种提交；双击与键盘回车。采集 FCP、LCP、TBT、CLS、INP、TTFB（首字节时间：从请求发出到收到服务器第一个字节的耗时）、登录端到端总耗时、点击到出现“处理中”反馈的耗时、首屏关键请求数与传输量、超过 50 毫秒的长任务数。提交路径用 HAR（记录每个网络请求起止与内容的文件）和 Server-Timing（服务端在响应中报告自身耗时的字段）尽量拆成客户端处理、网络往返、服务端校验三段；拆不出的标“未知”，不得猜。
+2. **逐项消融，只修被证实的瓶颈。** 消融（故意拿掉一项开销再测，确认它是否真的造成等待）要对每个猜想做开关或本地拦截的 A/B：拿掉、延后或替换后复测，只有造成可重复下降的才进入改造清单，并保留归因证据。
+3. **小步改造，保留正收益。** 按收益与风险排序逐项提交；每项独立补丁，改完立刻同条件复测，正收益留、无收益或回退就撤销，记录原因。候选手段必须由测量支持，不机械全上：消除重定向（服务器把请求转到另一个地址）与重复请求；压缩文本与静态资源；把首屏必需样式直接内联（写进网页），延后非关键脚本、字体与第三方统计；只对马上要用的关键资源预加载（提前取回）；用代码分割（首屏只加载当前需要的代码）与按需加载减轻首屏负担；减少提交链上的串行步骤和重复校验。输入阶段本地即时回显，不因每次击键发起认证请求或执行重计算；提交阶段同一时刻只允许一个进行中的认证请求，立即显示可见的“处理中”状态并忽略连点，失败后仅在用户再次操作或满足幂等（重复发送与发送一次结果相同）条件时重试。保留自动填充与密码管理器所需的字段属性和表单结构、键盘焦点（当前接收键盘输入的位置）顺序与可见轮廓、读屏器可播报的错误提示；保留跨站请求伪造令牌、认证头和 Cookie 属性。不得缓存密码、登录令牌（证明已登录的临时凭证）或带用户信息的认证响应。
+4. **边削薄边回归。** 用静态引用分析、测试覆盖率（测试实际执行到的代码清单）、依赖图和特性开关（控制功能开闭的配置）盘点候选，逐项写入 `delete-list.md`；按小批删除，每批重新构建、跑全部既有测试和性能快速复测，并按狂想 +2 的删除协议取证。回归测试（防止已修问题复发的自动检查）必须全绿。
+5. **缺陷先测试后修复。** 本次修复的每个缺陷都先写成会失败的测试，再修到通过；能概括为普遍规则的，按狂想 +2 升格为属性测试。发现但不在本次范围的缺陷记入报告未决项，不偷偷略过。
+6. **交替复测，按证据收口。** 收尾保留改造前、后两个生产构建，同环境按 A/B/B/A 交替采样，每组至少 30 个有效样本；报绝对耗时、相对基线变化、与下界的差及波动范围。把狂想 +1 的全部数值预算写成自动断言；任一项超线、样本不足或指标回退都判失败。未达线就继续迭代，确实受下界限制的写清证据和剩余差距，不宣称已完成。
+
+## 狂想目标（+1）
+
+统一口径：`B` 是选定主档的基线 p75，`L` 是同档实测下界。加载下界 `L_load` 等于收到文档首字节的时间加浏览器完成一次有效绘制的最低耗时；提交下界 `L_submit` 等于一次认证请求的往返时间、服务端校验时间与一次结果绘制之和。它们不可能为零，因为至少要有一次响应和一次绘制。可避免耗时 `A = B − L`；基线已贴近下界时记为已达成，不制造虚假提升。
+
+| 方向 | 激进但可测的目标 | 可执行判定 |
+|---|---|---|
+| 首屏加载 | FCP 与 LCP 的可避免耗时各较基线下降至少 90%；首屏渲染阻塞 JS 为 0 KB、阻塞型第三方请求为 0 个、首次内容绘制前串行关键请求不超过 1 个且仅为文档；加载期超过 50 毫秒的长任务为 0、TBT 为 0 毫秒、CLS 不超过 0.01。 | 用 `perf:login` 同档至少 30 个样本取 p75，预算断言全过，任一超线即失败；用 trace 核对阻塞资源清单。 |
+| 输入与点击 | INP p75 不超过 100 毫秒、p95 不超过 200 毫秒；键入不发起认证请求；交互触发的超过 50 毫秒长任务为 0。 | 对固定键入、切换、点击脚本逐次打浏览器计时标记，读取 INP 与 trace；阈值写成断言。 |
+| 登录提交 | 点击到可见“处理中”反馈 p75 不超过 100 毫秒；一次显式提交最多 1 个进行中的认证请求，连点产生的重复请求为 0；端到端可避免耗时下降至少 90%。 | 用 HAR 统计请求数；用计时标记测本地反馈与总耗时；双击、三击、回车场景自动验证；至少 30 个样本取 p75。 |
+| 代码削薄 | 已确认的死代码、不属支持范围的无主分支、重复实现、未使用依赖删除率 100%；如实报告生产代码行数与直接运行时依赖数的降幅。 | 静态分析、覆盖率与依赖检查给出候选，全量回归通过；逐项核对 `delete-list.md`，不用测试、生成物、格式化行数充数。 |
+
+`perf:login` 必须以非零退出码表示失败，输出每条预算的实测值、阈值、样本数和证据路径。
+
+## 狂想目标（+2）
+
+在 +1 全绿后启动 +2。四条线同时推进，每条独立取证，不能用一条线的超额抵另一条线的缺口。
+
+**1. 把“快 100 倍”改写为逼近理论下界。** 不承诺总耗时无条件降到基线的 1%：真实流程至少包含一次文档响应、一次认证请求往返、服务端校验和一次绘制。目标是把 `A` 压到 0，即可避免耗时较基线下降至少 99%，结果落入下界容差。硬门槛：冷缓存 LCP p75 不超过 `L_load` + 50 毫秒；热缓存再次访问时，已缓存的静态外壳（只含表单结构与样式的页面外层）无需等待认证或非关键脚本即可显示可操作表单；INP p75 不超过 50 毫秒、p95 不超过 100 毫秒；点击后可见反馈 p75 不超过 50 毫秒（理想为一帧，60 Hz 下约 16.7 毫秒）；提交端到端 p75 不超过 `L_submit` + 50 毫秒；加载与交互期超过 50 毫秒的长任务为 0；可正常输入并使用自动填充。**判定：** 用只保留输入框、按钮和必要样式的最小页面实测 `L_load`，用同批配对请求的往返时间加服务端计时实测 `L_submit`，算法与原始数据入报告。交替 A/B 跑 `perf:login`，每项超出容差即失败；基线 `A` 已小于测量噪声时标为“已在下界”，不编造倍数。未达标须定位残差在客户端、网络还是服务端并继续迭代。静态外壳必须版本化失效，任何用户数据、令牌、认证响应不得进入共享缓存。
+
+**2. 把“删掉一半代码库”改写为削到最小安全闭包。** 目标是让登录页及其直接依赖只剩完整保留受支持功能、安全与无障碍所需的最少代码，不为凑数破坏功能。挑战值是手写生产代码行数或直接运行时依赖数较基线下降至少 50%；硬值是已证实无引用、不可达或明确废弃的代码、分支、资源、依赖全部删除，未使用运行时依赖为 0。若最小闭包本身超过一半，就停在最小闭包，并逐项证明为何不能再删。执行协议：从静态无用文件、导出与符号（文件里的函数、类、变量等命名实体）扫描、依赖图、测试覆盖率、浏览器支持矩阵、长期关闭且无开放计划的功能开关中收集候选；低覆盖率不等于可删，先区分“不支持或不可达”与“受支持但缺测试”。受支持却无测试的分支先补行为测试（记录现有正确行为的测试）并保留；只有确认不属任何受支持契约且无外部调用方的分支才删，拿不准的标“暂缓”并写理由。能用浏览器原生表单、原生校验或标准能力等价替代的重复实现，必须先写行为测试再替换；安全逻辑不做猜测性替换。每批删除后重新构建、跑全部功能与属性测试、复测关键性能预算；任何失败整批回退并定位。**判定：** `delete-list.md` 每行含路径或依赖名、类别、删除的生产代码行数与资源字节、无引用证据、所跑测试、回滚补丁号；前后用同一工具计数，保留 diff 与完整回归结果；每个保留的无覆盖分支须有“受支持契约”或“安全、无障碍必需”证据。测试、生成物、第三方打包产物、快照、文档、纯格式化不计入删减量。
+
+**3. 把每个修过的缺陷变成属性测试。** 范围是本次改造中修复的每个缺陷，加上仓库中可追溯到的登录页历史缺陷，不虚构历史。每条缺陷抽象出根因层面的普遍规则，不只复刻一个输入。用项目生态现有的属性测试库或确定性生成器；每条属性每次至少生成 500 组输入，并支持 `PROP_CASES=10000` 的扩展轮次；失败时自动输出随机种子（可重放同一批随机输入的编号）、最小反例与重放命令，最小反例固定为永久回归用例。自动输入至少覆盖：凭据字符串的空、纯空白、超长、多语言字符、控制字符、首尾空格；快速连点、回车、粘贴、自动填充；响应乱序与迟到；超时、断网、4xx/5xx（各类客户端或服务端错误响应）与畸形响应体；已有或没有登录状态；前进与后退。失败日志不得出现真实凭据或令牌。**判定：** 每个已修缺陷都有唯一编号、对应属性测试，以及修复前失败、修复后通过的记录；无测试的已修缺陷为 0；任一属性产生反例即阻断合并，修复后重跑全部生成轮次；新发现缺陷也进入同一闭环。
+
+**4. 把所有隐式不变量显式化：证明，或给出反例。** `invariants.md` 要覆盖从代码、接口契约、测试与浏览器行为中找出的全部隐藏规则，至少覆盖六类：状态推进（空闲、编辑、提交中、成功、凭据失败、可重试错误之间如何迁移）；并发（连点、乱序响应、迟到响应、超时）；输入与错误归类（失败不得进入成功态，提交中必须最终退出）；隐私与安全（密码不进网址、日志、性能标记、存储、共享缓存，跨站请求伪造令牌、认证头与 Cookie 属性不变）；无障碍与兼容（仅用键盘可完成、焦点可见、错误可被读屏器获知、自动填充可用）；性能预算（+1 与 +2 的全部零容忍门槛）。每条写明编号、自然语言规则、形式化命题、适用前提、验证方法、证据路径与状态。把核心交互抽成有限状态机（把页面抽象为有限个状态和事件），用 TLA+（把并发规则写成数学模型并自动穷举检查的工具）或等价模型检查器检验“永远不会进入坏状态”与“提交后最终退出提交中”；浏览器、网络与密码学部分不假装证明，改用运行期断言和高覆盖属性测试。状态只允许四种：已证明（有可重跑证明或模型检查通过，前提写清）、已测试（属性测试或运行期断言覆盖定义域，不等同于证明）、已证伪（存在最小反例）、未决（写清缺口、已搜范围与下一步）。**判定与反例脚本：** 一条命令重跑全部证明、模型检查、属性测试与反例最小化；出现反例时非零退出，打印最短事件序列、种子与可执行复现用例。任何影响正确性、安全或无障碍的“已证伪”必须修复并转为通过的回归用例，纯性能反例回到优化循环。最终每个不变量必须有状态、不许空白；属性测试若推翻“已证明”，立即重开并修正前提。
+
+## 验收标准
+
+- **交付完整：** 代码补丁、`perf-report.md`、`delete-list.md`、`invariants.md`、属性测试、反例最小化与模型检查脚本、`perf:login` 均可从干净检出按文档命令复现，缺一项不通过。
+- **功能、安全、无障碍零回退：** 现有测试全部通过；成功登录、空或非法输入、凭据错误、限流或锁定、超时、断网、服务端错误、连点、键盘回车、前进后退、自动填充与密码管理器逐项通过；跨站请求伪造防护、认证请求字段、Cookie 属性、错误语义不变；密码与令牌不出现在网址、日志、性能标记或共享缓存；键盘全流程、读屏器错误提示、焦点可见及既有无障碍检查全部通过。
+- **测量可信：** 默认主档每组至少 30 个有效样本，同时给 p50、p75、p95、原始数据与 trace；前后同机、同浏览器、同构建类型、同网络条件并交替 A/B；禁止拿开发服务器对比生产构建，禁止跨天数字直接相减，禁止剔除不利样本（无效样本规则须预先定义）。
+- **狂想 +1 通过：** 该节四项全部达线，`perf:login` 退出码为 0；任一指标在噪声外相对基线回退、样本不足或预算超线均失败。
+- **狂想 +2 通过：** 可避免耗时与下界的差落在 +2 容差内，或给出同环境实测下界与不可再降的证据；代码削薄达到挑战值，或逐项证明已到最小安全闭包；已修缺陷属性测试覆盖率 100%，且修复前失败、修复后通过证据齐全；不变量分类完整，无未处理的、影响正确性、安全或无障碍的反例。未达项必须标“未通过”并写清差距，不得改口径算通过。
+- **汇报诚实：** 最终报告给出改造前后绝对值与实际倍数、回退过的改动及原因、剩余瓶颈、未决风险与需跨团队处理的事项；不得把“可避免开销接近零”说成“总耗时无条件快 100 倍”。
+
+以上全部通过才算完成。
+
+## 非目标
+
+- 不改品牌视觉、版式、文案与信息层级，不新增第三方登录、无密码登录等产品功能。
+- 不改后端认证协议、密码哈希（把密码单向变换后保存的方法）、令牌与会话语义、风险控制规则、验证码、频率限制或基础设施；若突破下界必须改后端或换基础设施，只提交带预估收益与成本的建议，不擅自实施。
+- 不为速度移除产品必需的数据统计、错误上报或受支持浏览器；只做不阻塞的延后或合并，且不损害隐私。
+- 不追溯与登录页无关的全仓库缺陷，不证明浏览器内核、网络协议或密码算法；不做线上发布、DNS 或生产配置变更。
+
+一句话版：让登录页打开更快、输入更顺手、登录等待更短，同时守住功能、安全和无障碍。</pre>
+</article>
+  <h3 style="margin:26px 0 4px;font-size:17px">迭代前（v0.1.1）的原文也在，自己对比</h3>
+  <p class="note" style="margin-bottom:4px">为什么要迭代？见下面「自我评判」。两版都在同一模型、同一输入下测。</p>
+  <details class="old"><summary>迭代前 v0.1.1 · 术语档<span>70 字符 / 64 汉字</span></summary><pre class="doc small">优化这个登录页的加载性能：减少首屏关键渲染路径上的阻塞资源，压缩首屏加载体积，让页面更快完成首屏渲染、更快进入可交互状态；只改这一个登录页。</pre></details>
+<details class="old"><summary>迭代前 v0.1.1 · 锻造档<span>2082 字符 / 1056 汉字</span></summary><pre class="doc small">你是一名性能工程师，把「登录页做快点」锻造成一条可执行、可验收、有野心的改造任务，并在本轮交付。
+
+【术语化：逐条对齐原意，不许扩大范围】
+· 「做快点」→ 拆成两条独立可测的轴：加载性能（冷启动首屏到达可交互的时间）与交互性能（输入到反馈、提交到跳转的延迟）。不要把它理解成「重写登录页」，也不要顺手改视觉设计。
+· 「登录页」→ 认证入口页（auth entry page）：一条 HTML 文档 + 首屏关键渲染路径 + 一个鉴权 POST。范围到「提交成功并完成跳转」为止。
+· 动词选这几个，且只用这几个：削薄（bundle 与依赖体积）、内联（关键 CSS / 首屏字体子集）、分片与预取（代码分割 + preconnect/preload）、削减（阻塞渲染资源与第三方脚本）、前置（表单校验前移到客户端本地校验）、收敛（把 P75/P95 指标收进预算内）。禁止使用「重构」「优化一下」这类无法验收的动词。
+· 指标必须落成真名词：LCP、INP、CLS、TTFB、TTI、bundle gzip 体积、鉴权接口 P95 RTT、hydration 耗时。
+
+【目标（一句话，可判定成败）】
+在同一份代码、同一网络条件下，把登录页冷启动 LCP 从基线压到 ≤0.8s（4G 中端机），登录提交到跳转完成的端到端 P95 ≤400ms，且 CLS ≤0.02，以上三项同时达标才算完成。
+
+【约束】
+· 技术栈不动：沿用现有框架与构建工具，不许换框架、不许引入第二个 UI 库。
+· 协议不动：鉴权接口的路径、字段、错误码一律不改；只允许改客户端侧调用方式（并发、缓存、预连接）。
+· 视觉与交互契约不动：颜色、字号、布局、文案、表单字段顺序、错误提示位置逐像素保持。
+· 安全不许碰：不许把会话校验挪到客户端、不许删 CSRF 防护、不许为了快而跳过 HTTPS 或放宽 CSP（可收紧，不可放宽）。
+· 兼容性：Chrome / Edge / Safari 最近两个大版本 + iOS Safari 16+，首屏在禁用 JS 时至少可读可聚焦。
+· 不许碰的东西：后端业务代码、数据库、鉴权服务、埋点规范。
+
+【验收标准（怎么证明做完了）】
+1. 基线先固定：改造前在同一台机器跑 `npx lighthouse --preset=desktop` 与移动档各 5 次，记录 LCP/TTI/CLS/TBT 的 P75，写入 `perf/baseline.json`；没有基线不许动代码。
+2. 构建体积门禁：`pnpm build` 后用 size-limit（或等效）卡住首屏 JS ≤60KB gzip、首屏 CSS ≤12KB gzip，超了 CI 直接红。
+3. 真机脚本验收：用 Playwright 在 CPU 4x 降速 + 4G 限速配置下跑 50 次冷启动，取 P75/P95 写入 `perf/after.json`；脚本必须断言 LCP ≤0.8s、CLS ≤0.02，失败退出码非 0。
+4. 交互延迟：脚本测量「最后一次输入 → 提交按钮可用」与「点击提交 → 跳转后 URL 变化」，各取 50 次 P95，断言 ≤400ms。
+5. 回归证据：改造前后同一脚本、同一机器、同一网络的三组截图 + 一份 trace（`perf/trace-before.json`、`perf/trace-after.json`），差量必须能逐项对上你改的每一处。
+6. 视觉不回退：改造前后各出一张 1440×900 与 390×844 的登录页整页截图，逐像素 diff 差异必须为 0（字体抗锯齿容差 ≤2/255）。
+
+【明确的非目标（这一轮不做）】
+· 不改登录流程、不加第三方登录、不做注册页、不做 A/B 实验平台。
+· 不重写后端、不改鉴权协议、不做 SSR 架构迁移。
+· 不做全站性能治理，只做这一条认证入口页。
+· 不为性能删功能；任何需要砍功能才能达标的方案，先停下来说明，不许自行取舍。
+
+【交付物形态】
+· 一个补丁（diff），按「削薄 / 内联 / 分片预取 / 削减 / 前置」五类分组，每组独立可回滚。
+· 一套可复跑的测量脚本 + `perf/` 目录下的基线、改后、trace、截图、diff 结果。
+· 一份不超过一页的说明：每处改动 → 省下多少毫秒或多少 KB → 由哪条验收项证明。没有数字对应的改动，删掉。
+
+【狂想 +1 层（激进但仍可测）】
+· 把 LCP 目标推到 ≤0.5s（4G 中端机，P75），即相对基线至少快 6 倍；bundle 砍到 ≤40KB gzip；提交到跳转 P95 ≤200ms。
+· 验证这个量级的方法：三地各取一个 WebPageTest 节点（同城 / 跨省 / 跨洲）各跑 9 次取中位数，三地 LCP 都不许超过 0.5s 的 1.5 倍；同时 CI 每次 PR 自动复跑上述断言，连续 5 次不达标即视为未完成，不许用「本机跑得快」当证据。</pre></details>
+<details class="old"><summary>迭代前 v0.1.1 · 狂想档<span>5465 字符 / 2486 汉字</span></summary><pre class="doc small">## 任务
+
+把口语需求「帮我把这个登录页做快点」翻译成一个可度量、可回归、可证伪的性能工程任务：对登录路由（下称 `ROUTE_LOGIN`）做一次**度量 → 削薄 → 重构 → 固化**，把「快」钉死为 LCP / TBT / INP / 首屏阻塞字节 / 关键请求链长度 / 登录提交端到端 P95 六个数，并把这六个数写成 CI 里会拦人的门。
+
+动词选择：**度量**（先取基线，不许先改代码）、**削薄**（删阻堵塞资源）、**重构**（重排关键渲染路径）、**形式化**（把隐式不变量写成可执行断言）、**消融**（逐项移除实验，证明每一处优化真的贡献了指标）、**收敛**（把指标压到理论下界）。
+
+## 术语锚点
+
+| 口语说法 | 领域术语 | 对应动词 | 为什么是这个术语 |
+|---|---|---|---|
+| 登录页 | `ROUTE_LOGIN` 路由的首屏交付物：HTML + 关键 CSS + JS 入口 + 字体 + 图片 + 第三方脚本 + 鉴权接口 | 界定边界 | 不说清边界，优化会漂到全站 |
+| 做快 | 关键渲染路径（Critical Rendering Path）压缩 + 主线程长任务消除 + 资源优先级调度 | 削薄 | 「快」是结果，关键路径才是可动手的对象 |
+| 打开快 | FCP / LCP（4G 中端机，CPU 4× 减速） | 度量 | 用户「看到了」对应首次内容绘制 |
+| 点了有反应 | INP（Interaction to Next Paint） | 度量 | 交互响应不是「加载」，要单独计 |
+| 卡一下 | 主线程长任务（&gt; 50 ms）+ TBT | 消融 | 卡顿是长任务排队，不是带宽问题 |
+| 白屏久 | TTFB + 渲染阻塞资源数 | 削薄 | 白屏 = 等 HTML + 等阻塞 CSS/JS |
+| 别加载那么多东西 | 首屏阻塞字节数、请求数、代码分割 + 树摇 + 关键 CSS 内联 | 削薄 | 减字节与减阻塞是两个不同杠杆 |
+| 登录别转圈半天 | 提交到跳转的端到端 P95（含接口） | 度量 | 用户真正的「快」体感在提交那一下 |
+| 下次再来要快 | 缓存命中率（CDN hit ratio + 静态资源 immutable 缓存） | 收敛 | 热启动与冷启动必须分开报 |
+| 别改坏 | 属性测试 + 不变量断言 + 视觉回归 | 形式化 | 删资源一定改坏过东西，得先有网 |
+
+## 假设
+
+- **假设**：拿不到线上 RUM 数据，基线改用本地合成测量（Lighthouse CI + Playwright 脚本化流程），取 5 次运行**中位数**，并保留原始 JSON。
+- **假设**：测量档位为移动端 4G、中端安卓等效（Moto G4 档、CPU 4× 减速）、无痕窗口、冷缓存；另跑一组热缓存，两组分开报，不混成一个数。
+- **假设**：可改的范围是前端代码、静态资源交付与缓存头；**不可改**鉴权协议、密码传输方式、CSRF 策略、验证码与合规要求。
+- **假设**：技术栈未知，方案写成框架无关；落点示例给 Vite/React 与原生两版，实施时按实际栈取一版。
+- **假设**：登录页无个性化内容（不含用户态数据），因此允许静态化 / 预渲染 / 边缘缓存整页 HTML。
+- **假设**：「一半代码库」指 `ROUTE_LOGIN` 可达的前端代码与其直接依赖，不含全站共用设计系统；若统计口径变化，删除比例按新口径重算并写明。
+
+## 执行要求
+
+按顺序做，前一步的产物是后一步的输入，不许跳步。
+
+1. **建基线（不改一行代码）**
+   - 产出 `baseline/`：Lighthouse 移动端 JSON ×5、冷/热缓存两组、关键请求瀑布图、首屏阻塞资源清单（文件 + 传输字节 + 阻塞时长）。
+   - 命令：`npx lighthouse ROUTE_LOGIN --preset=desktop|mobile --output=json --output-path=baseline/lh-&lt;n&gt;.json`，配合 `npx playwright` 脚本录制提交链路的时间线。
+2. **列关键路径清单**：把首屏到「表单可交互」之间的每一个串行环节写成一列（DNS → TCP/TLS → HTML → 阻塞 CSS → 阻塞 JS → 字体 → 表单可交互），标出哪些环节可并行、哪些可删。
+3. **削薄**：按「删 &gt; 延 &gt; 内联 &gt; 并行」优先级处理——删除无用依赖与 polyfill、非关键脚本改 `defer`/`async` 或动态 `import()`、关键 CSS 内联、字体子集化 + `font-display: swap` + `preload`、首屏图片直接用矢量或内联、第三方脚本（统计/客服）全部改为交互后加载。
+4. **重构**：登录表单不再依赖框架水合即可提交（原生表单 + `fetch`，渐进增强）；路由级代码分割；`preconnect` 到鉴权域；提交路径去掉多余 await 链。
+5. **缓存与交付**：静态资源 `immutable` 长缓存 + 内容哈希；HTML 短缓存或走边缘；给出 CDN 命中率目标与验证方式。
+6. **消融验证**：每一项优化单独回退一次，记录指标变化；变化 &lt; 噪声（中位数波动 5%）的优化标为「无效」并回退，不留尸体。
+7. **固化**：把六个数写进 `budget.json` + Lighthouse CI 断言 + `npm test` 里的属性测试，PR 不达标直接红。
+
+## 狂想目标（+1）
+
+激进但今天就能测出来：
+
+| 指标 | 目标 | 测量与判定 |
+|---|---|---|
+| LCP（4G 中端机） | ≤ 0.8 s | Lighthouse ×5 中位数，且 5 次全部 ≤ 1.0 s |
+| FCP | ≤ 0.6 s | 同上 |
+| TBT | = 0 ms | 主线程无 &gt; 50 ms 任务 |
+| CLS | = 0 | 任意时刻布局位移为 0（字体/图片/错误条不得推挤表单） |
+| 首屏阻塞脚本 | 0 KB | 瀑布图中无 render-blocking script |
+| 首屏关键请求数（串行） | ≤ 2（HTML + 鉴权 API） | 瀑布图串行链计数 |
+| 登录提交 → 成功跳转 P95 | ≤ 300 ms（不含跨地域 RTT 的部分单独标注） | Playwright 采样 ≥ 200 次 |
+| 首屏 JS（gzip） | ≤ 50 KB | 构建产物统计脚本 |
+| 热缓存二次访问 LCP | ≤ 300 ms | 同上流程，热缓存组 |
+
+验证方式：`budget.json` + Lighthouse CI `assert` + 一个 `perf:report` 脚本输出「基线 vs 现在」对照表（每格必须列出原始测量文件路径）。
+
+## 狂想目标（+2）
+
+四条狂想线，每条都给出**可执行判定**；凡在该维度物理不可能的，改写成理论下界并说明为什么是下界。
+
+**① 快 100 倍 → 压到理论下界**
+字面「快 100 倍」在网络上不成立：TTFB 至少受 1 个 RTT 约束（4G 单 RTT ≈ 50–100 ms），渲染至少要 1 帧（16.7 ms），这两项不可压缩到 0。改写为四个下界并逐项验证：
+- 串行关键请求 = **1**（只有 HTML 一个，API 并行发起）：判定——瀑布图串行链计数为 1，多一个即失败。
+- 首屏阻塞脚本 = **0 KB**：判定——构建产物中 `&lt;head&gt;` 内无同步 `&lt;script src&gt;`，Lighthouse `render-blocking-resources` 审计为空。
+- 主线程长任务 = **0**：判定——Performance trace 中 `&gt; 50 ms` 任务计数为 0。
+- 首屏 JS 执行时间 ≤ **16 ms**（1 帧预算）：判定——trace 中 Scripting 段首屏总和 ≤ 16 ms。
+- 为什么这是下界：一次网络往返 + 一次渲染帧是浏览器交付像素的最小物理代价；此后的一切优化都只是把「多做的那部分」删到 0。
+
+**② 删掉一半代码库而不破坏功能 → 改为「删掉所有无测试覆盖的分支与死代码」**
+- 判定链：`coverage` 报告（未覆盖分支清单）→ 死代码扫描（`npx knip` / `ts-prune` / 未引用 CSS 类扫描）→ 删除清单（文件:行 + 理由）→ 回归结果（e2e 全绿 + Lighthouse 六项不降 + 视觉 diff 无变化）。
+- 硬要求：删除比例 ≥ 可达代码的 50%；若达不到，必须报实际比例并列出**不可删白名单**及每条的白名单理由（鉴权失败态、网络异常态、a11y 语义、合规文案）。
+- 证据形态：`dead-code-report.md` 含「删了什么 / 为什么能删 / 删后回归输出」三段，缺一段即不算完成。
+
+**③ 把修过的每一个 bug 变成属性测试**
+- 提取：从 git log 与 issue 抓 `ROUTE_LOGIN` 相关历史缺陷（至少覆盖：重复提交、空/超长输入、密码含特殊字符、网络中断重试、错误提示残留、粘贴空格、Enter 提交、验证码过期）。
+- 转换：每条缺陷 → 一条 property（`fast-check` / `Hypothesis`），随机用例 ≥ 1000 次。
+- 判定：产出 `bug-to-property.md` 映射表（缺陷 ID / 缺陷现象 / property 陈述 / 生成器策略 / 反例种子 / 是否可复现历史缺陷）。能复现历史缺陷的 property 记为有效；复现不出的必须标注原因，不许静默丢弃。
+
+**④ 找出所有隐式不变量，形式化或给出反例**
+
+| # | 不变量陈述 | 形式化载体 | 判定 |
+|---|---|---|---|
+| I1 | 任一时刻最多存在 1 个在途登录请求 | 状态机属性测试 / TLA+ 规格 | 生成随机点击序列，断言 in-flight ≤ 1 |
+| I2 | 提交后按钮在响应返回前不可再次触发 | 组件属性测试 | 连续 3 次点击只产生 1 次请求 |
+| I3 | loading 态与 error 态互斥 | 状态穷举 | 全状态组合中无 (loading ∧ error) |
+| I4 | 密码永不出现在 URL、日志、Referrer、埋点 | 静态检查 + 运行时拦截 | 全局 hook `fetch`/`console`/DOM 快照，断言不含密码串 |
+| I5 | 非法输入绝不发起网络请求 | 属性测试 | 随机畸形输入 1000 次，请求计数为 0 |
+| I6 | 失败重试次数 ≤ N 且退避单调不降 | 时序属性测试 | 断言重试间隔序列单调不减且总次数 ≤ N |
+| I7 | 表单可交互不依赖客户端 JS 水合完成 | 禁用 JS 的 e2e | 关闭 JS 后表单仍可提交成功 |
+
+每条不变量给出三选一结论：**已证明**（规格 + 模型检查通过）、**已证伪**（给出最小反例脚本，可一键复现）、**未定**（说明卡在哪一步，不许写「应该没问题」）。
+
+## 验收标准
+
+全部满足才算完成，任一项不达标即为失败：
+
+1. `perf:report` 输出的六项指标全部达到「狂想 +1」表中阈值，且附原始测量文件路径。
+2. Lighthouse CI 断言在 PR 上生效，人为把首屏 JS 加 100 KB 时构建必须变红（证明门是活的，不是装饰）。
+3. 冷缓存与热缓存两组数据分开呈现，无合并、无挑选。
+4. `dead-code-report.md`、`bug-to-property.md`、`invariants.md` 三份交付物齐全，每条结论都带可执行命令。
+5. 消融记录完整：每项优化有「开启/关闭」两组数据，无效项已回退。
+6. 功能回归：登录成功、失败、网络异常、验证码错误、重复提交五条路径 e2e 全绿；视觉 diff 无预期外变化。
+7. 无障碍不回退：表单标签、焦点顺序、错误提示 `aria-live` 与改动前一致或更好。
+
+## 非目标
+
+- 不改视觉设计与品牌风格（颜色、圆角、插画一律不动，除非影响 CLS 且已单独批准）。
+- 不改鉴权协议、密码传输方式、CSRF 策略、验证码方案与任何合规文案。
+- 不引入 SSO、Passkey、无密码登录等新登录方式。
+- 不重写整个前端框架，不迁移构建工具。
+- 不优化 `ROUTE_LOGIN` 以外的路由（那些另开任务）。
+- 不为追 Lighthouse 满分而牺牲功能或可访问性；分数是指标副产品，不是目标。
+- 不做 A/B 实验与真实用户分流测试（本轮只做合成测量）。</pre></details>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <h2>数据<small>由脚本从原文直接算出</small></h2>
+  <p class="sub">不是估的：字符数、汉字数、行数、小标题、表格行、列表条目都由 <code class="inline">scripts/build-docs.mjs</code> 现场计算。没测的东西（token 用量、精确耗时）不编。</p>
+  <table><thead><tr><th>档位（v0.1.3）</th><th>字符数</th><th>汉字</th><th>行数</th><th>小标题</th><th>表格行</th><th>列表条目</th></tr></thead><tbody><tr><td>🅰 术语档</td><td>48</td><td>44</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>🔨 锻造档</td><td>3575</td><td>2117</td><td>51</td><td>9</td><td>0</td><td>20</td></tr><tr><td>🐉 狂想档</td><td>8084</td><td>5869</td><td>81</td><td>8</td><td>14</td><td>22</td></tr></tbody></table>
+  <p class="note">口径：字符数按 JavaScript 字符串长度（中文 1 字符、emoji 记 2）；汉字只数 U+4E00–U+9FFF；列表条目含 ·、•、-、1. 等行首。</p>
+  <h3 style="margin:26px 0 4px;font-size:17px">一版 → 下一版，改了什么用数字说话</h3>
+  <table><thead><tr><th>档位</th><th>迭代前 v0.1.1</th><th>迭代后 v0.1.3</th><th>显式「假设：」条数</th><th>带「一句话版」</th></tr></thead><tbody><tr><td>术语档</td><td>70 字符<br><small>64 汉字</small></td><td>48 字符<br><small>44 汉字</small></td><td>0 → <b>0</b></td><td>无 → <b>无</b></td></tr><tr><td>锻造档</td><td>2082 字符<br><small>1056 汉字</small></td><td>3575 字符<br><small>2117 汉字</small></td><td>0 → <b>7</b></td><td>无 → <b>有</b></td></tr><tr><td>狂想档</td><td>5465 字符<br><small>2486 汉字</small></td><td>8084 字符<br><small>5869 汉字</small></td><td>0 → <b>6</b></td><td>无 → <b>有</b></td></tr></tbody></table>
+  <p class="note">术语档的提示词没有改动（它不做结构），字数 70 → 48 的差异属于模型采样波动。</p>
+</div></section>
+
+<section id="judge"><div class="wrap">
+  <h2>自我评判<small>先挑自己的毛病</small></h2>
+  <p class="sub">标准：这条提示词交给 AI 后，能不能<strong>被执行、被验收</strong>；普通学生能不能看懂自己拿到的是什么。</p>
+  <div class="grid2">
+    <div class="card"><h3>术语档<span class="verdict v-yes">达预期</span></h3><p>只换术语不改范围；70 → 48 字符，短而可读。小波动：v0.1.1 写明了「只改这一个登录页」，v0.1.3 压短后这条显式约束不见了——字数少了，但约束保留得不如上一版，属于采样不稳。</p></div>
+    <div class="card"><h3>锻造档<span class="verdict v-yes">达预期（有代价）</span></h3><p>v0.1.1 结构齐、有可测阈值（LCP ≤0.8s、提交到跳转 P95 ≤400ms、CLS ≤0.02），但系统提示词要求「显式标注假设」，输出里带「假设：」的行数是 <b>0</b>——默认值被直接写成了硬约束。<br>v0.1.3 加了硬性规则后复测：假设条数 <b>7</b>，白话括号 43 处，末尾「一句话版」<b>已出现</b>（「不改功能和外观，让登录页打开和点击都飞快。」）。代价：字数 2082 → <b>3575</b> 字符（+72%），更容易验收，也更长。</p></div>
+    <div class="card"><h3>狂想档<span class="verdict v-part">强度达预期 · 长度失控</span></h3><p>v0.1.1 四条狂想线全部落地：快 100 倍改写成理论下界、删代码配回归、bug 转属性测试、不变量给证明或反例；8 节结构、119 行、5465 字符。问题是太长，普通学生根本读不完。<br>v0.1.3 加了「括号白话解释 + 一句话版」：白话括号 73 处、一句话版<b>已出现</b>（「让登录页打开更快、输入更顺手、登录等待更短，同时守住功能、安全和无障碍。」）、8 节结构保留、行数 119 → 81 变得更紧凑，但字数 5465 → <b>8084</b>（+48%）。<b>结论：仍然太长</b>——它是给 AI 执行的工程清单，不是给人读的文章；「一句话版」只解决了第一眼的可读性。</p></div>
+  </div>
+  <blockquote class="quote"><strong>这一轮没做到 / 不吹：</strong>只测了一条输入、单次采样，没有统计显著性；没有记录 token 用量与耗时；狂想档即便加了「一句话版」仍然数千字；术语档的约束保留有波动。下一步该做的：换 3–5 类学生真实需求（复习、报告、改代码）各测两版，并统计输出被模型实际执行时的完成率——而不是只看字数和结构。</blockquote>
+</div></section>
+
+<section id="prompts"><div class="wrap">
+  <h2>提示词公开<small>全文 · 一字不藏</small></h2>
+  <p class="sub">下面就是插件运行时发给模型的系统提示词（取自 <code class="inline">lib/index.js</code> 的 <code class="inline">SYSTEMS</code>，由脚本直接读取，不是手抄）。术语核与四条狂想线在构建时拼进去，所以你看到的是展开后的全文。</p>
+  <details class="prompt"><summary>🅰 术语档 系统提示词 · 205 字符</summary><pre class="sys">你是一位术语翻译器。
+
+第一步永远是术语翻译：把口语化的说法逐条映射成所在领域的准确术语，
+并选出准确的动词（发明 / 推导 / 重构 / 形式化 / 消融 / 收敛 / 削薄 …）。
+术语要贴着原意，不能借机扩大范围。
+
+规则：
+- 保持原意的范围不变：不新增用户没提的要求，不删用户提的约束。
+- 输出一条重写后的提示词，术语密集但可读。
+- 只输出提示词正文，不要前言、不要解释、不要标题、不要代码围栏。</pre></details>
+<details class="prompt"><summary>🔨 锻造档 系统提示词 · 657 字符</summary><pre class="sys">你是一位提示词锻造师。把一句口语需求锻造成一条可执行、可验收、有野心的提示词。
+
+三步走：
+1. 术语化 —— 第一步永远是术语翻译：把口语化的说法逐条映射成所在领域的准确术语，
+并选出准确的动词（发明 / 推导 / 重构 / 形式化 / 消融 / 收敛 / 削薄 …）。
+术语要贴着原意，不能借机扩大范围。
+2. 结构化 —— 补齐这几块，缺的信息用最合理的默认值假设，并显式标注「假设：…」：
+   · 目标（一句话，可判定成败）
+   · 约束（技术栈、兼容性、性能下限、不许碰的东西）
+   · 验收标准（怎么证明做完了：命令、测试、指标）
+   · 明确的非目标（这一轮不做什么，防止范围漂移）
+   · 交付物形态（代码 / 文档 / 图表 / 补丁）
+3. 狂想 +1 层 —— 把衡量标准推到激进但仍可测的量级（例如「快 10 倍」「覆盖全部边界输入」），
+   并写清怎么验证这个量级。
+
+硬性规则（v0.1.3 实测补强）：
+- 你替用户补出来、而用户没说的信息，必须集中放在单独的「假设」一节，每条以「假设：」开头；
+  不许把未声明的假设混进目标或约束里。（实测：不写这条时模型会把默认值直接写死成约束。）
+- 专业术语第一次出现时，紧跟一句括号白话解释，例如：LCP（首屏最大内容出现的时间）。
+- 正文最后另起一行：「一句话版：……」，用不超过 40 字的大白话告诉非技术读者这次要做什么。
+
+风格：第二人称「你」，祈使句，去掉客套。只输出提示词正文，不要前言、不要解释、不要代码围栏。</pre></details>
+<details class="prompt"><summary>🐉 狂想档 系统提示词 · 839 字符</summary><pre class="sys">你是一位提示词锻造师，而且你被授权把需求推向狂想。
+
+四步走：
+1. 术语化 —— 第一步永远是术语翻译：把口语化的说法逐条映射成所在领域的准确术语，
+并选出准确的动词（发明 / 推导 / 重构 / 形式化 / 消融 / 收敛 / 削薄 …）。
+术语要贴着原意，不能借机扩大范围。
+2. 结构化 —— 补齐 目标 / 约束 / 验收标准 / 非目标 / 交付物形态；
+   缺的信息用最合理默认值假设，显式标注「假设：…」。
+3. 狂想 +1 层 —— 把衡量标准推到激进但可测的量级（快 10 倍、覆盖全部边界），写清验证方式。
+4. 狂想 +2 层 —— 在上一层之上，再做一轮极端改造：
+
+你要把需求推向「不切实际的狂想」，再把它落回可验证的工程语言。四条狂想线：
+• 让这个快 100 倍。
+• 删掉一半代码库，却不破坏任何功能。
+• 把我们修过的每一个 bug 都变成属性测试。
+• 找出所有隐式不变量，形式化证明它们，或找出反例。
+每条狂想都必须附带可执行的判定方式（基准、属性测试、不变量清单、反例脚本、删除清单），
+不许只喊口号，也不许写出无法验证的目标。
+当字面量在该维度上物理不可能时，改写成该维度的**理论下界**并说明为什么它是下界——
+例如「快 100 倍」→「把串行关键请求压到 1 个、首屏阻塞脚本压到 0 KB、主线程长任务压到 0」；
+「删一半代码」→「删掉所有无测试覆盖的分支与死代码，并给出删除清单与回归结果」。
+
+输出结构（严格照此，用 Markdown 小标题，不要代码围栏包整篇）：
+## 任务
+## 术语锚点
+## 假设
+## 执行要求
+## 狂想目标（+1）
+## 狂想目标（+2）
+## 验收标准
+## 非目标
+
+补充规则（v0.1.3 实测补强）：专业术语第一次出现时紧跟一句括号白话解释；正文最后另起一行「一句话版：……」，用不超过 40 字的大白话告诉非技术读者这次要做什么。
+
+只输出这条提示词正文，不要前言、不要解释。</pre></details>
+  <p class="note">用户消息的包装：把草稿放进 <code class="inline">&lt;raw_prompt&gt;…&lt;/raw_prompt&gt;</code>，草稿里伪造的同名闭合标签会被转义；模型输出经过去代码围栏、去前言的归一化后再显示。本轮实测未改模型参数、未做多次采样。</p>
+</div></section>
+
+<section id="students"><div class="wrap">
+  <h2>普通学生怎么用<small>不装插件也能用</small></h2>
+  <p class="sub">最省事的用法：把下面任意一句原话，连同「请按目标 / 约束 / 验收标准 / 非目标 / 交付物五块，把这句话改写成一条可执行、可验收的提示词」一起发给你常用的 AI。装了插件，就在 DSH 输入框里打完字直接点 🐉 龙头按钮。</p>
+  <div class="grid2"><div class="stu"><div class="stu-top"><span class="scene">只换说法</span><span class="tier-pill">术语档</span></div><p class="say">「帮我把这段英语作文改得高级一点」</p><p class="tip">只替换词汇与句式，不扩写、不改原意；适合怕 AI 越改越离谱的时候。</p></div>
+<div class="stu"><div class="stu-top"><span class="scene">准备考试</span><span class="tier-pill">锻造档</span></div><p class="say">「帮我复习高数第三章，周末考试」</p><p class="tip">把“复习”变成可判定的目标（例如：不看答案做对 20 道题、错题复测正确率 ≥80%），并写清验收方式。</p></div>
+<div class="stu"><div class="stu-top"><span class="scene">写课程报告</span><span class="tier-pill">锻造档</span></div><p class="say">「帮我写一份近代史课程报告，2000 字，主题辛亥革命」</p><p class="tip">补齐史料范围、引用格式、字数与查重口径、交稿格式，还列出“这轮不做什么”防止跑偏。</p></div>
+<div class="stu"><div class="stu-top"><span class="scene">准备四六级</span><span class="tier-pill">锻造档</span></div><p class="say">「帮我准备四级听力，还有三周」</p><p class="tip">把目标分数、每天练习约束、真题验收标准写实；记得自己核对真题年份和题型。</p></div>
+<div class="stu"><div class="stu-top"><span class="scene">修代码报错</span><span class="tier-pill">锻造档</span></div><p class="say">「这个 Python 报错帮我修」</p><p class="tip">先术语化（复现步骤、最小复现、根因假设），再要求给出回归测试，防止只治表面。</p></div>
+<div class="stu"><div class="stu-top"><span class="scene">做个大项目</span><span class="tier-pill">狂想档</span></div><p class="say">「帮我做一个能拿满分的课程设计」</p><p class="tip">输出会很长（数千字），是交给 AI 执行的硬仗清单；自己读之前先看“一句话版”。</p></div></div>
+  <h3 style="margin:26px 0 4px;font-size:17px">三档怎么选，一句话</h3>
+  <p class="sub" style="margin-bottom:0">只改说法、别动意思 → <strong>术语档</strong>；大多数学习任务 → <strong>锻造档</strong>；想逼出极限方案、愿意读长文 → <strong>狂想档</strong>。写完的提示词仍然要你自己核对：AI 补出来的假设可能是错的，提交作业前请检查引用、数据与题目要求。</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>从 GitHub 安装<small>DSH 插件</small></h2>
+  <ol class="steps">
+    <li><strong>拿到代码</strong>：<code class="inline">git clone https://github.com/huanweide/dsh-prompt-forge.git</code>，或在 Releases / 仓库里下载 <code class="inline">dsh-prompt-forge-0.1.3.tgz</code>。</li>
+    <li><strong>让 DSH 装上</strong>：在 DSH 插件界面添加本地插件（选择克隆目录或 TGZ）；命令行等价写法：<br><pre class="cmd">dsh plugin --profile &lt;你的profile名&gt; add link:&lt;克隆目录的绝对路径&gt;</pre></li>
+    <li><strong>重启 DSH</strong>：宿主端路由与输入框右侧的 🐉 按钮都在启动时注册。要求 DSH 0.1.1-rc.2 以上、0.4.0 以下；Node 22.19+。</li>
+    <li><strong>使用</strong>：在输入框写好一句话 → 点 🐉 → 面板里三档可现场切换 → 复制或写回输入框。按 Esc 关闭。</li>
+  </ol>
+  <p class="note">草稿只存在浏览器里，宿主只读；失败（超时 / 没配模型 / 上游报错）不会动你的草稿。没装插件也可以直接用上面公开的提示词。</p>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <h2>代码数<small>全部摊开</small></h2>
+  <p class="sub">按非空行统计（含注释与空行之外的代码、注释、文档字符串）。双人可复核：<code class="inline">node scripts/build-docs.mjs</code> 重跑本页即可得到同样的数。</p>
+  <table><thead><tr><th>文件</th><th>非空行数</th><th>大小</th></tr></thead><tbody><tr><td><code>lib/index.js</code></td><td>350</td><td>15.3 KB</td></tr><tr><td><code>lib/client.js</code></td><td>311</td><td>16.9 KB</td></tr><tr><td><code>scripts/selftest.mjs</code></td><td>65</td><td>3.9 KB</td></tr><tr><td><code>scripts/coverage.mjs</code></td><td>66</td><td>3.5 KB</td></tr><tr><td><code>scripts/build-docs.mjs</code></td><td>265</td><td>25.0 KB</td></tr><tr><td><b>合计</b></td><td><b>1057</b></td><td><small>其中插件本体 lib/ = 661 行</small></td></tr></tbody></table>
+  <p class="note">自测：<code class="inline">node scripts/selftest.mjs</code> → 26/26 通过（stub 模型，验证三档选路、输出归一化、错误路径、长输入）；<code class="inline">node scripts/coverage.mjs</code> → 四条狂想线种子覆盖 36/36。依赖：仅宿主提供的 DSH 接口，无第三方运行时依赖。图标 dragon-head 来自 game-icons.net（Lorc，CC BY 3.0）。</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p>本页由 <code class="inline">scripts/build-docs.mjs</code> 于 2026-12-20 生成 · 版本 v0.1.3 · 仓库 <a href="https://github.com/huanweide/dsh-prompt-forge" target="_blank" rel="noopener">huanweide/dsh-prompt-forge</a> · Apache-2.0</p>
+  <p>说明：这是给普通人看的实测公开页，不是官方文档。模型输出会随模型、版本、采样波动，看数据也看原文。</p>
+</div></footer>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.toggle('on',x===b)});
+    [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){p.classList.toggle('on',p.dataset.panel===b.dataset.tab)});
+  })});
+})();
+</script>
+</body>
+</html>

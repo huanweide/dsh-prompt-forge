@@ -1,0 +1,13 @@
+# dsh-prompt-forge bundle patch: inserts the prompt-forge plugin row into the
+# profile roster. Applied as a profile bundle layer (the `dsh.bundle.patch`
+# manifest field).
+#
+# One package, both halves:
+# - node half (`exports "."`) runs in the host process and registers
+#   POST /prompt-forge/run, which calls the harness LLM service;
+# - browser half (`dsh.client`, served from lib/client.js) adds the dragon
+#   button next to the composer (conversation.input.right, order 65, i.e. to
+#   the right of the ✨ prompt-enhance button) plus its result panel.
+- insert:
+    - id: prompt-forge
+      name: dsh-prompt-forge
