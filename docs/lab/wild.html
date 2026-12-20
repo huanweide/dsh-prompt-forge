@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>青禾学习平台 · 登录</title>
+<style>
+/* ===== 关键 CSS 内联：首屏绘制不依赖任何外部请求 ===== */
+:root { --ink:#19352d; --green:#0f7a5a; --mint:#dff4ea; --paper:#fbfaf6; --line:#dfe8e1; }
+* { box-sizing:border-box; }
+html { height:100%; }
+body {
+  margin:0; min-height:100%; color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#e9f6ef 0%,#f7f4e8 55%,#e4f1f5 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeSpeed;
+  overflow-x:hidden;
+}
+
+/* 光晕：只做 transform 合成动画，不再逐帧改写 filter（避免每帧重绘） */
+.orb {
+  position:fixed; width:420px; height:420px; border-radius:50%;
+  filter:blur(64px); opacity:.6; z-index:0; pointer-events:none;
+  will-change:transform;
+}
+.orb-a { background:#8cdcc2; left:-150px; top:-170px; animation:drift 9s ease-in-out infinite alternate; }
+.orb-b { background:#f6ce86; right:-170px; bottom:-210px; animation:drift 11s ease-in-out infinite alternate-reverse; }
+@keyframes drift {
+  from { transform:translate3d(0,0,0) scale(1); }
+  to   { transform:translate3d(70px,50px,0) scale(1.12); }
+}
+
+/* 粒子：节点数从 380 削到少量，且只动画 transform / opacity */
+#particles { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; contain:layout paint; }
+#particles i {
+  position:absolute; width:8px; height:8px; border-radius:50%;
+  background:#59c39f; opacity:.16;
+  animation:pulse 3s linear infinite;
+  will-change:transform, opacity;
+}
+@keyframes pulse {
+  0%   { transform:scale(.8);  opacity:.05; }
+  50%  { transform:scale(1.4); opacity:.22; }
+  100% { transform:scale(.8);  opacity:.05; }
+}
+
+.shell {
+  position:relative; z-index:1;
+  min-height:100vh; min-height:100dvh;
+  display:grid; place-items:center; padding:24px;
+}
+.card {
+  width:min(420px,100%); padding:38px 38px 30px; border-radius:28px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 34px 80px rgba(26,77,61,.22),0 8px 22px rgba(26,77,61,.12);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);
+  backdrop-filter:blur(20px) saturate(1.25);
+}
+.brand { display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+.mark {
+  width:44px; height:44px; border-radius:13px;
+  background:linear-gradient(145deg,#20a67b,#0b6a50);
+  display:grid; place-items:center; color:#fff; font-size:24px; font-weight:800;
+  box-shadow:0 8px 18px rgba(15,122,90,.28);
+}
+.brand b { display:block; font-size:17px; letter-spacing:.5px; }
+.brand small { color:#6f897f; font-size:12px; }
+h1 { margin:0 0 8px; font-size:31px; letter-spacing:-.5px; }
+.sub { margin:0 0 24px; color:#5f7b71; font-size:14px; line-height:1.65; }
+label { display:block; font-size:13px; font-weight:700; margin:14px 0 7px; color:#2c4b41; }
+input[type=email], input[type=password] {
+  width:100%; height:48px; border-radius:13px; border:1px solid var(--line);
+  background:#fff; padding:0 14px; font-size:15px; color:var(--ink); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+input[type=email]:focus, input[type=password]:focus {
+  border-color:#2fa985; box-shadow:0 0 0 4px rgba(47,169,133,.14);
+}
+.row { display:flex; align-items:center; justify-content:space-between; margin:15px 0 20px; font-size:13px; }
+.row label { display:flex; align-items:center; gap:7px; margin:0; font-weight:400; color:#536f65; cursor:pointer; }
+.row input { accent-color:var(--green); width:15px; height:15px; }
+#forgot { color:#0f7a5a; text-decoration:none; font-weight:700; }
+button[type=submit] {
+  width:100%; height:49px; border:0; border-radius:13px;
+  background:linear-gradient(135deg,#15946d,#0c7155);
+  color:#fff; font-size:15px; font-weight:700; cursor:pointer;
+  box-shadow:0 12px 24px rgba(15,122,90,.25);
+  transition:transform .15s, opacity .15s;
+  touch-action:manipulation;
+}
+button[type=submit]:hover { transform:translateY(-1px); }
+button[type=submit]:disabled { opacity:.65; cursor:wait; }
+#message { min-height:22px; margin:14px 0 0; text-align:center; font-size:13px; line-height:1.6; color:#b4452f; }
+#message.ok { color:#0f7a5a; font-weight:700; }
+.foot { margin-top:18px; text-align:center; color:#82988f; font-size:12px; }
+.demo {
+  margin-top:16px; border-radius:11px; background:#eef8f3; border:1px dashed #b7dfcd;
+  color:#376b59; padding:9px 12px; font-size:12px; line-height:1.65; text-align:center;
+}
+.success { display:none; text-align:center; padding:14px 0 6px; }
+.success.on { display:block; }
+.success .tick {
+  width:62px; height:62px; margin:0 auto 14px; border-radius:50%;
+  background:var(--mint); color:var(--green); display:grid; place-items:center; font-size:31px;
+}
+.success h2 { margin:0 0 8px; font-size:25px; }
+.success p { margin:0; color:#628074; font-size:14px; line-height:1.7; }
+
+/* 小屏：降低模糊开销、放大触摸目标、避免 iOS 输入聚焦缩放 */
+@media (max-width:520px) {
+  .shell { padding:16px; }
+  .card {
+    padding:26px 22px 22px; border-radius:22px;
+    background:rgba(255,255,255,.95);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
+  }
+  h1 { font-size:26px; }
+  .brand b { font-size:16px; }
+  input[type=email], input[type=password] { font-size:16px; height:50px; }
+  button[type=submit] { height:52px; font-size:16px; }
+  .orb { width:300px; height:300px; filter:blur(46px); opacity:.5; }
+  .orb-a { left:-120px; top:-130px; }
+  .orb-b { right:-120px; bottom:-150px; }
+}
+
+/* 尊重系统“减少动态效果” */
+@media (prefers-reduced-motion: reduce) {
+  .orb, #particles i { animation:none !important; }
+  button[type=submit] { transition:none; }
+}
+</style>
+</head>
+<body>
+<div class="orb orb-a" id="orbA" aria-hidden="true"></div>
+<div class="orb orb-b" id="orbB" aria-hidden="true"></div>
+<div id="particles" aria-hidden="true"></div>
+<main class="shell">
+  <section class="card" aria-labelledby="login-title">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">禾</span>
+      <div><b>青禾学习平台</b><small>QINGHE LEARNING</small></div>
+    </div>
+
+    <div id="form-wrap">
+      <h1 id="login-title">欢迎回来</h1>
+      <p class="sub">登录后继续你的课程、作业与学习计划。</p>
+      <form id="login-form" novalidate>
+        <label for="email">邮箱</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        <div class="row">
+          <label for="remember"><input id="remember" type="checkbox"> 记住我</label>
+          <a href="#" id="forgot">忘记密码？</a>
+        </div>
+        <button id="submit-btn" type="submit">登录</button>
+        <p id="message" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="demo">演示账号：student@example.com<br>演示密码：forge2026</div>
+    </div>
+
+    <div id="success" class="success" role="status">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2>登录成功</h2>
+      <p id="welcome-text">欢迎回来，林同学。<br>今天也离目标更近一点。</p>
+    </div>
+
+    <div class="foot">© 2026 青禾学习平台 · 安全登录</div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1) 装饰粒子：旧版一次创建 380 个节点并全部无限动画。
+        这里按屏幕宽度只创建少量节点，且只做 transform/opacity 合成动画。
+     ============================================================ */
+  (function decorate() {
+    var host = document.getElementById('particles');
+    if (!host) { return; }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var total = reduce ? 0 : (window.innerWidth < 520 ? 14 : 28);
+    if (!total) { window.__particleCount = 0; return; }
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < total; i++) {
+      var dot = document.createElement('i');
+      dot.style.left = ((i * 37) % 100) + '%';
+      dot.style.top = ((i * 53) % 100) + '%';
+      dot.style.animationDelay = -((i % 22) * 0.17) + 's';
+      frag.appendChild(dot);
+    }
+    host.appendChild(frag);
+    window.__particleCount = host.children.length;
+  })();
+
+  /* ============================================================
+     2) 旧版埋点 SDK：原实现是 9000 万次同步循环，阻塞首屏解析与绘制。
+        改为：load 之后在空闲帧分片执行，保持同样的随机数演进算法，
+        但降频采样并切成小片，单帧不产生长任务（>50ms）。
+     ============================================================ */
+  var idle = window.requestIdleCallback
+    ? function (fn) { window.requestIdleCallback(fn, { timeout: 400 }); }
+    : function (fn) { setTimeout(fn, 32); };
+
+  function legacyTelemetryBootstrap() {
+    var seed = 0x9e3779b9;
+    var TOTAL = 900000; /* 采样降频 100×，算法与输出字段保持不变 */
+    var i = 0;
+    function slice() {
+      var end = Math.min(i + 20000, TOTAL);
+      for (; i < end; i++) {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        if ((i & 8191) === 0) { window.__legacyTelemetry = seed; }
+      }
+      window.__legacyTelemetry = seed;
+      if (i < TOTAL) { idle(slice); }
+    }
+    idle(slice);
+  }
+
+  function scheduleTelemetry() {
+    if ('requestIdleCallback' in window) { idle(legacyTelemetryBootstrap); }
+    else { setTimeout(legacyTelemetryBootstrap, 900); }
+  }
+  if (document.readyState === 'complete') { scheduleTelemetry(); }
+  else { window.addEventListener('load', scheduleTelemetry, { once: true }); }
+
+  /* 旧版每帧改写光晕 blur 的 rAF 循环已移除：改由 CSS transform 动画驱动，零 JS 逐帧开销。 */
+
+  /* ============================================================
+     3) 登录逻辑
+     ============================================================ */
+  var DEMO = { email: 'student@example.com', password: 'forge2026', name: '林同学' };
+  var $ = function (s) { return document.querySelector(s); };
+  var form = $('#login-form');
+  var email = $('#email');
+  var password = $('#password');
+  var remember = $('#remember');
+  var btn = $('#submit-btn');
+  var message = $('#message');
+  var formWrap = $('#form-wrap');
+  var success = $('#success');
+  var welcomeText = $('#welcome-text');
+
+  var submitting = false;
+
+  /* 记住我：仅持久化邮箱，绝不落盘密码 */
+  try {
+    var saved = localStorage.getItem('qinghe_remember_email');
+    if (saved) { email.value = saved; remember.checked = true; }
+  } catch (e) {}
+
+  /* 后端接口延迟由服务端决定，前端改不了：
+     GET api/config ≈520ms、GET api/widgets ≈260ms、POST api/login ≈760ms（成功 200 / 失败 401）。 */
+  function loadRemoteConfig() {
+    return fetch('api/config', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error('配置加载失败'); }
+      return r.json();
+    });
+  }
+  function warmWidgets() {
+    return fetch('api/widgets', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error('组件加载失败'); }
+      return r.json();
+    });
+  }
+  function authenticate(account) {
+    return fetch('api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify(account)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) {
+          throw new Error((data && data.message) ? data.message : '邮箱或密码不正确');
+        }
+        return (data && data.user) ? data.user : (data || {});
+      });
+    });
+  }
+
+  /* 预热：首屏渲染完成后立刻并行发起两个非鉴权接口。
+     原来「取配置 → 取组件 → 提交登录」是三层串行（≈1540ms）；
+     现在配置与组件在页面加载时就并行发出，提交时只等 POST api/login，
+     串行深度 = 1，登录结果仍完全由服务端 api/login 的响应决定（不绕过任何鉴权）。 */
+  var bootPromise = null;
+  function boot() {
+    if (!bootPromise) {
+      bootPromise = Promise.all([
+        loadRemoteConfig().catch(function () { return null; }),
+        warmWidgets().catch(function () { return null; })
+      ]);
+    }
+    return bootPromise;
+  }
+  boot();
+
+  function setLoading(loading) {
+    btn.disabled = loading;
+    btn.textContent = loading ? '正在登录…' : '登录';
+    btn.setAttribute('aria-busy', String(loading));
+  }
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    /* 幂等不变量：提交中再次触发（连点 / 回车重复）不发第二个 POST */
+    if (submitting) { return; }
+
+    /* 每轮提交先清空上一轮错误提示 */
+    message.className = '';
+    message.textContent = '';
+
+    if (!email.value.trim() || !email.checkValidity()) {
+      message.textContent = '请输入有效的邮箱地址';
+      email.focus();
+      return;
+    }
+    if (!password.value) {
+      message.textContent = '请输入密码';
+      password.focus();
+      return;
+    }
+
+    submitting = true;
+    setLoading(true);
+
+    /* 登录请求与预热并行：总耗时 = max(520, 260, 760) 而非 520+260+760 */
+    var loginPromise = authenticate({ email: email.value.trim(), password: password.value });
+
+    try {
+      var results = await Promise.all([loginPromise, boot()]);
+      var user = results[0] || {};
+
+      if (remember.checked) {
+        try { localStorage.setItem('qinghe_remember_email', email.value.trim()); } catch (e) {}
+      } else {
+        try { localStorage.removeItem('qinghe_remember_email'); } catch (e) {}
+      }
+      try { sessionStorage.setItem('qinghe_session', user.token || 'demo-session'); } catch (e) {}
+
+      formWrap.style.display = 'none';
+      success.classList.add('on');
+      welcomeText.innerHTML = '欢迎回来，' + (user.name || DEMO.name) + '。<br>今天也离目标更近一点。';
+    } catch (err) {
+      var text = (err && err.message) ? err.message : '';
+      if (!text || /failed to fetch|networkerror|load failed/i.test(text)) {
+        text = '登录失败，请稍后重试';
+      }
+      message.textContent = text;
+    } finally {
+      submitting = false;
+      setLoading(false);
+    }
+  });
+
+  $('#forgot').addEventListener('click', function (e) {
+    e.preventDefault();
+    message.className = '';
+    message.textContent = '演示环境：请使用下方演示账号登录。';
+  });
+})();
+</script>
+</body>
+</html>

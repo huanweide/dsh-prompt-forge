@@ -1,0 +1,19 @@
+{
+  "id": "wild",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "elapsedMs": 118766,
+  "finish": "stop",
+  "usage": {
+    "promptTokens": 5100,
+    "completionTokens": 13000,
+    "totalTokens": 18100,
+    "completionTokensDetails": {
+      "reasoning_tokens": 8582
+    }
+  },
+  "htmlChars": 13672,
+  "bytes": 14998,
+  "promptChars": 2709,
+  "temperature": 0.3,
+  "maxTokens": 12000
+}

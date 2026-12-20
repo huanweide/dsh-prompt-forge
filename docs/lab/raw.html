@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>青禾学习平台 · 登录</title>
+<style>
+:root { --ink:#19352d; --green:#0f7a5a; --mint:#dff4ea; --paper:#fbfaf6; --line:#dfe8e1; }
+* { box-sizing:border-box; }
+html,body { height:100%; }
+body { margin:0; font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif; color:var(--ink);
+  background:linear-gradient(135deg,#e9f6ef 0%,#f7f4e8 55%,#e4f1f5 100%) fixed;
+  overflow-x:hidden; overflow-y:auto; -webkit-font-smoothing:antialiased; }
+
+/* 光晕：用径向渐变替代超大模糊滤镜，只做 transform 合成动画 */
+.orb { position:fixed; width:460px; height:460px; border-radius:50%; z-index:0; pointer-events:none; will-change:transform; }
+.orb-a { background:radial-gradient(circle at 42% 42%, rgba(140,220,194,.85) 0%, rgba(140,220,194,.45) 38%, rgba(140,220,194,0) 72%);
+  left:-170px; top:-190px; animation:drift 9s ease-in-out infinite alternate; }
+.orb-b { background:radial-gradient(circle at 52% 52%, rgba(246,206,134,.8) 0%, rgba(246,206,134,.4) 40%, rgba(246,206,134,0) 74%);
+  right:-190px; bottom:-230px; animation:drift 11s ease-in-out infinite alternate-reverse; }
+@keyframes drift { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(80px,54px,0) scale(1.12); } }
+
+/* 装饰粒子：少量节点，仅动 transform / opacity */
+#particles { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; contain:strict; }
+#particles i { position:absolute; width:8px; height:8px; border-radius:50%; background:#59c39f; opacity:.18;
+  animation:pulse 3s linear infinite; will-change:transform,opacity; }
+@keyframes pulse { 0% { transform:scale(.6); opacity:.05; } 45% { opacity:.22; } 100% { transform:scale(1.7); opacity:0; } }
+
+.shell { position:relative; z-index:1; min-height:100%; display:grid; place-items:center; padding:24px; }
+.card { width:min(420px,100%); padding:38px 38px 30px; border-radius:28px; background:rgba(255,255,255,.92);
+  border:1px solid rgba(255,255,255,.9); box-shadow:0 30px 70px rgba(26,77,61,.2),0 8px 22px rgba(26,77,61,.1);
+  contain:layout paint; }
+.brand { display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+.mark { width:44px; height:44px; border-radius:13px; background:linear-gradient(145deg,#20a67b,#0b6a50); display:grid; place-items:center; color:#fff; font-size:24px; font-weight:800; box-shadow:0 8px 18px rgba(15,122,90,.28); flex:0 0 auto; }
+.brand b { display:block; font-size:17px; letter-spacing:.5px; }
+.brand small { color:#6f897f; font-size:12px; }
+h1 { margin:0 0 8px; font-size:31px; letter-spacing:-.5px; }
+.sub { margin:0 0 24px; color:#5f7b71; font-size:14px; line-height:1.65; }
+label { display:block; font-size:13px; font-weight:700; margin:14px 0 7px; color:#2c4b41; }
+input[type=email],input[type=password] { width:100%; height:48px; border-radius:13px; border:1px solid var(--line); background:#fff; padding:0 14px; font-size:15px; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s; }
+input[type=email]:focus,input[type=password]:focus { border-color:#2fa985; box-shadow:0 0 0 4px rgba(47,169,133,.14); }
+.row { display:flex; align-items:center; justify-content:space-between; margin:15px 0 20px; font-size:13px; }
+.row label { display:flex; align-items:center; gap:7px; margin:0; font-weight:400; color:#536f65; cursor:pointer; }
+.row input { accent-color:var(--green); width:15px; height:15px; }
+#forgot { color:#0f7a5a; text-decoration:none; font-weight:700; }
+#forgot:hover { text-decoration:underline; }
+button[type=submit] { width:100%; height:49px; border:0; border-radius:13px; background:linear-gradient(135deg,#15946d,#0c7155); color:#fff; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 12px 24px rgba(15,122,90,.25); transition:transform .15s, opacity .15s; }
+button[type=submit]:hover { transform:translateY(-1px); }
+button[type=submit]:disabled { opacity:.65; cursor:wait; transform:none; }
+#message { min-height:22px; margin:14px 0 0; text-align:center; font-size:13px; line-height:1.6; color:#b4452f; }
+#message.ok { color:#0f7a5a; font-weight:700; }
+.foot { margin-top:18px; text-align:center; color:#82988f; font-size:12px; }
+.demo { margin-top:16px; border-radius:11px; background:#eef8f3; border:1px dashed #b7dfcd; color:#376b59; padding:9px 12px; font-size:12px; line-height:1.65; text-align:center; }
+.success { display:none; text-align:center; padding:14px 0 6px; }
+.success.on { display:block; }
+.success .tick { width:62px; height:62px; margin:0 auto 14px; border-radius:50%; background:var(--mint); color:var(--green); display:grid; place-items:center; font-size:31px; }
+.success h2 { margin:0 0 8px; font-size:25px; }
+.success p { margin:0; color:#628074; font-size:14px; line-height:1.7; }
+
+@media (max-width:480px) {
+  .shell { padding:16px; }
+  .card { padding:26px 20px 22px; border-radius:22px; }
+  .brand { margin-bottom:20px; }
+  h1 { font-size:26px; }
+  .sub { margin-bottom:18px; font-size:13.5px; }
+  input[type=email],input[type=password] { height:46px; font-size:16px; }
+  button[type=submit] { height:48px; }
+  .orb { width:340px; height:340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="orb orb-a" id="orbA"></div>
+<div class="orb orb-b" id="orbB"></div>
+<div id="particles" aria-hidden="true"></div>
+<main class="shell">
+  <section class="card" aria-labelledby="login-title">
+    <div class="brand"><span class="mark" aria-hidden="true">禾</span><div><b>青禾学习平台</b><small>QINGHE LEARNING</small></div></div>
+    <div id="form-wrap">
+      <h1 id="login-title">欢迎回来</h1>
+      <p class="sub">登录后继续你的课程、作业与学习计划。</p>
+      <form id="login-form" novalidate>
+        <label for="email">邮箱</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        <div class="row"><label for="remember"><input id="remember" type="checkbox"> 记住我</label><a href="#" id="forgot">忘记密码？</a></div>
+        <button id="submit-btn" type="submit">登录</button>
+        <p id="message" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="demo">演示账号：student@example.com<br>演示密码：forge2026</div>
+    </div>
+    <div id="success" class="success" role="status"><div class="tick">✓</div><h2>登录成功</h2><p id="welcome-text">欢迎回来，林同学。<br>今天也离目标更近一点。</p></div>
+    <div class="foot">© 2026 青禾学习平台 · 安全登录</div>
+  </section>
+</main>
+<script>
+/* 装饰粒子：只创建少量节点，动画完全交给 CSS，主线程不再逐帧计算 */
+(function decorate() {
+  const host = document.getElementById('particles');
+  if (!host) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total = reduce ? 0 : 26;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('i');
+    dot.style.left = ((i * 37) % 100) + '%';
+    dot.style.top = ((i * 53) % 100) + '%';
+    dot.style.animationDelay = -(i % 18) * 0.16 + 's';
+    frag.appendChild(dot);
+  }
+  host.appendChild(frag);
+  window.__particleCount = host.children.length;
+})();
+
+const $ = (s) => document.querySelector(s);
+const form = $('#login-form');
+const email = $('#email');
+const password = $('#password');
+const remember = $('#remember');
+const btn = $('#submit-btn');
+const message = $('#message');
+
+try {
+  const saved = localStorage.getItem('qinghe_remember_email');
+  if (saved) { email.value = saved; remember.checked = true; }
+} catch (e) {}
+
+/* 后端接口延迟由服务端决定，前端改不了：
+   GET api/config ≈520ms、GET api/widgets ≈260ms、POST api/login ≈760ms。
+   这里把配置/组件请求提前到页面加载时就并行发出，登录时三者并行等待，
+   总耗时从「串行相加」降为「最慢的那个」。 */
+let bootstrapPromise = null;
+
+function loadRemoteConfig() {
+  return fetch('api/config', { cache: 'no-store' }).then((r) => {
+    if (!r.ok) throw new Error('配置加载失败');
+    return r.json();
+  });
+}
+
+function warmWidgets() {
+  /* 第三方组件预热：与配置并行发出，失败不阻断登录流程 */
+  return fetch('api/widgets', { cache: 'no-store' })
+    .then((r) => r.json())
+    .catch(() => null);
+}
+
+function startBootstrap() {
+  if (bootstrapPromise) return bootstrapPromise;
+  const configPromise = loadRemoteConfig();
+  const widgetsPromise = warmWidgets();
+  bootstrapPromise = Promise.all([configPromise, widgetsPromise]).then(([cfg]) => cfg);
+  bootstrapPromise.catch(() => { bootstrapPromise = null; });
+  return bootstrapPromise;
+}
+
+function authenticate(account) {
+  return fetch('api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    cache: 'no-store',
+    body: JSON.stringify(account)
+  }).then(async (r) => {
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.message || '邮箱或密码不正确');
+    return data.user || data;
+  });
+}
+
+function setLoading(loading) {
+  btn.disabled = loading;
+  btn.textContent = loading ? '正在登录…' : '登录';
+  btn.setAttribute('aria-busy', String(loading));
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (btn.disabled) return;
+
+  message.className = '';
+  message.textContent = '';
+
+  if (!email.value.trim() || !email.checkValidity()) {
+    message.textContent = '请输入有效的邮箱地址';
+    email.focus();
+    return;
+  }
+  if (!password.value) {
+    message.textContent = '请输入密码';
+    password.focus();
+    return;
+  }
+
+  setLoading(true);
+  try {
+    /* 三个请求并行：配置/组件（页面加载时已发出）+ 登录鉴权 */
+    const bootPromise = startBootstrap();
+    const authPromise = authenticate({ email: email.value.trim(), password: password.value });
+    const [bootRes, authRes] = await Promise.allSettled([bootPromise, authPromise]);
+
+    if (authRes.status === 'rejected') {
+      message.textContent = (authRes.reason && authRes.reason.message) || '邮箱或密码不正确';
+      message.className = '';
+      return;
+    }
+    if (bootRes.status === 'rejected') {
+      message.textContent = (bootRes.reason && bootRes.reason.message) || '登录失败，请稍后重试';
+      message.className = '';
+      return;
+    }
+
+    const user = authRes.value || {};
+    const name = user.name || '林同学';
+
+    if (remember.checked) {
+      try { localStorage.setItem('qinghe_remember_email', email.value.trim()); } catch (e) {}
+    } else {
+      try { localStorage.removeItem('qinghe_remember_email'); } catch (e) {}
+    }
+    try { sessionStorage.setItem('qinghe_session', user.token); } catch (e) {}
+
+    $('#form-wrap').style.display = 'none';
+    $('#success').classList.add('on');
+    $('#welcome-text').innerHTML = '欢迎回来，' + name + '。<br>今天也离目标更近一点。';
+  } catch (err) {
+    message.className = '';
+    message.textContent = (err && err.message) || '登录失败，请稍后重试';
+  } finally {
+    setLoading(false);
+  }
+});
+
+$('#forgot').addEventListener('click', (e) => {
+  e.preventDefault();
+  message.className = '';
+  message.textContent = '演示环境：请使用下方演示账号登录。';
+});
+
+/* 页面加载后立刻预热配置与组件请求，用户输入期间接口已在路上 */
+startBootstrap();
+</script>
+</body>
+</html>

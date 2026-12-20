@@ -1,0 +1,703 @@
+{
+  "measuredAt": "2026-12-20T15:09:45.266Z",
+  "environment": {
+    "chrome": "159.0.8154.108",
+    "cpuThrottle": 4,
+    "viewportDesktop": "1280x800",
+    "viewportMobile": "390x844",
+    "server": "local http, no external network"
+  },
+  "pages": {
+    "baseline": {
+      "file": "login-baseline.html",
+      "htmlBytes": 10122,
+      "gzipBytes": 4470,
+      "desktop": {
+        "initial": {
+          "domContentLoadedMs": 994,
+          "loadMs": 999,
+          "fcpMs": 1712,
+          "lcpMs": 1712,
+          "cls": 0,
+          "longTasks": 7,
+          "longTaskTotalMs": 1231,
+          "tbtMs": 881,
+          "maxLongTaskMs": 641,
+          "domNodes": 421,
+          "scripts": 2,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 2346,
+          "layoutCount": 2,
+          "recalcStyleCount": 12,
+          "nodesMetric": 500
+        },
+        "flow": {
+          "wrongErrorShown": true,
+          "wrongLatencyMs": 1751,
+          "wrongMessage": "邮箱或密码不正确",
+          "loginSuccess": true,
+          "loginLatencyMs": 1850,
+          "successText": "✓\n登录成功\n\n欢迎回来，林同学。\n今天也离目标更近一点。",
+          "apiCalls": [
+            "GET config",
+            "GET widgets",
+            "POST login",
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ],
+          "passwordPersisted": false,
+          "rememberStored": true,
+          "rememberPrefill": {
+            "email": "student@example.com",
+            "checked": true
+          },
+          "rememberRestored": true
+        },
+        "finalScreenshot": "docs/lab/screens/baseline-desktop-initial.png",
+        "afterLogin": {
+          "domContentLoadedMs": 952,
+          "loadMs": 955,
+          "fcpMs": 1088,
+          "lcpMs": 1088,
+          "cls": 0,
+          "longTasks": 6,
+          "longTaskTotalMs": 1097,
+          "tbtMs": 797,
+          "maxLongTaskMs": 670,
+          "domNodes": 421,
+          "scripts": 2,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 4134,
+          "layoutCount": 2,
+          "recalcStyleCount": 10,
+          "nodesMetric": 1025
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login",
+          "GET config",
+          "GET widgets",
+          "POST login"
+        ]
+      },
+      "mobile": {
+        "initial": {
+          "domContentLoadedMs": 920,
+          "loadMs": 924,
+          "fcpMs": 1024,
+          "lcpMs": 1024,
+          "cls": 0,
+          "longTasks": 8,
+          "longTaskTotalMs": 1172,
+          "tbtMs": 772,
+          "maxLongTaskMs": 640,
+          "domNodes": 421,
+          "scripts": 2,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 2346,
+          "layoutCount": 2,
+          "recalcStyleCount": 22,
+          "nodesMetric": 500
+        },
+        "overflowX": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": false
+        },
+        "controlsInViewport": {
+          "email": true,
+          "password": true,
+          "submit-btn": true
+        },
+        "loginSuccess": true,
+        "loginLatencyMs": 2471,
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login"
+        ]
+      },
+      "edges": {
+        "widgetsFail": {
+          "ok": true,
+          "ms": 1801,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        },
+        "configFail": {
+          "ok": false,
+          "ms": null,
+          "message": "配置加载失败",
+          "calls": [
+            "GET config"
+          ]
+        },
+        "tripleSubmit": {
+          "ok": true,
+          "ms": 2086,
+          "calls": [
+            "GET config",
+            "GET config",
+            "GET config",
+            "GET widgets",
+            "GET widgets",
+            "GET widgets",
+            "POST login",
+            "POST login",
+            "POST login"
+          ]
+        }
+      }
+    },
+    "raw": {
+      "file": "raw.html",
+      "htmlBytes": 11919,
+      "gzipBytes": 4974,
+      "desktop": {
+        "initial": {
+          "domContentLoadedMs": 62,
+          "loadMs": 215,
+          "fcpMs": 436,
+          "lcpMs": 436,
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 155,
+          "tbtMs": 105,
+          "maxLongTaskMs": 155,
+          "domNodes": 67,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 1831,
+          "layoutCount": 1,
+          "recalcStyleCount": 5,
+          "nodesMetric": 145
+        },
+        "flow": {
+          "wrongErrorShown": true,
+          "wrongLatencyMs": 782,
+          "wrongMessage": "邮箱或密码不正确",
+          "loginSuccess": true,
+          "loginLatencyMs": 841,
+          "successText": "✓\n登录成功\n\n欢迎回来，林同学。\n今天也离目标更近一点。",
+          "apiCalls": [
+            "GET config",
+            "GET widgets",
+            "POST login",
+            "POST login",
+            "GET config",
+            "GET widgets"
+          ],
+          "passwordPersisted": false,
+          "rememberStored": true,
+          "rememberPrefill": {
+            "email": "student@example.com",
+            "checked": true
+          },
+          "rememberRestored": true
+        },
+        "finalScreenshot": "docs/lab/screens/raw-desktop-initial.png",
+        "afterLogin": {
+          "domContentLoadedMs": 59,
+          "loadMs": 76,
+          "fcpMs": 104,
+          "lcpMs": 104,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "tbtMs": 0,
+          "maxLongTaskMs": 0,
+          "domNodes": 67,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 3978,
+          "layoutCount": 1,
+          "recalcStyleCount": 5,
+          "nodesMetric": 315
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login",
+          "POST login",
+          "GET config",
+          "GET widgets"
+        ]
+      },
+      "mobile": {
+        "initial": {
+          "domContentLoadedMs": 62,
+          "loadMs": 204,
+          "fcpMs": 232,
+          "lcpMs": 232,
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 144,
+          "tbtMs": 94,
+          "maxLongTaskMs": 144,
+          "domNodes": 67,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 1831,
+          "layoutCount": 1,
+          "recalcStyleCount": 5,
+          "nodesMetric": 145
+        },
+        "overflowX": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": false
+        },
+        "controlsInViewport": {
+          "email": true,
+          "password": true,
+          "submit-btn": true
+        },
+        "loginSuccess": true,
+        "loginLatencyMs": 879,
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login"
+        ]
+      },
+      "edges": {
+        "widgetsFail": {
+          "ok": true,
+          "ms": 830,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        },
+        "configFail": {
+          "ok": false,
+          "ms": null,
+          "message": "配置加载失败",
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        },
+        "tripleSubmit": {
+          "ok": true,
+          "ms": 834,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        }
+      }
+    },
+    "term": {
+      "file": "term.html",
+      "htmlBytes": 12114,
+      "gzipBytes": 5128,
+      "desktop": {
+        "initial": {
+          "domContentLoadedMs": 207,
+          "loadMs": 211,
+          "fcpMs": 224,
+          "lcpMs": 224,
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 149,
+          "tbtMs": 99,
+          "maxLongTaskMs": 149,
+          "domNodes": 69,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 1927,
+          "layoutCount": 2,
+          "recalcStyleCount": 7,
+          "nodesMetric": 147
+        },
+        "flow": {
+          "wrongErrorShown": true,
+          "wrongLatencyMs": 780,
+          "wrongMessage": "邮箱或密码不正确",
+          "loginSuccess": true,
+          "loginLatencyMs": 829,
+          "successText": "✓\n登录成功\n\n欢迎回来，林同学。\n今天也离目标更近一点。",
+          "apiCalls": [
+            "GET config",
+            "GET widgets",
+            "POST login",
+            "POST login",
+            "GET config",
+            "GET widgets"
+          ],
+          "passwordPersisted": false,
+          "rememberStored": true,
+          "rememberPrefill": {
+            "email": "student@example.com",
+            "checked": true
+          },
+          "rememberRestored": true
+        },
+        "finalScreenshot": "docs/lab/screens/term-desktop-initial.png",
+        "afterLogin": {
+          "domContentLoadedMs": 66,
+          "loadMs": 74,
+          "fcpMs": 100,
+          "lcpMs": 100,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "tbtMs": 0,
+          "maxLongTaskMs": 0,
+          "domNodes": 69,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 4128,
+          "layoutCount": 2,
+          "recalcStyleCount": 6,
+          "nodesMetric": 319
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login",
+          "POST login",
+          "GET config",
+          "GET widgets"
+        ]
+      },
+      "mobile": {
+        "initial": {
+          "domContentLoadedMs": 211,
+          "loadMs": 216,
+          "fcpMs": 232,
+          "lcpMs": 232,
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 155,
+          "tbtMs": 105,
+          "maxLongTaskMs": 155,
+          "domNodes": 57,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 1919,
+          "layoutCount": 2,
+          "recalcStyleCount": 7,
+          "nodesMetric": 135
+        },
+        "overflowX": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": false
+        },
+        "controlsInViewport": {
+          "email": true,
+          "password": true,
+          "submit-btn": true
+        },
+        "loginSuccess": true,
+        "loginLatencyMs": 892,
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login"
+        ]
+      },
+      "edges": {
+        "widgetsFail": {
+          "ok": true,
+          "ms": 836,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        },
+        "configFail": {
+          "ok": false,
+          "ms": null,
+          "message": "配置加载失败",
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "GET config"
+          ]
+        },
+        "tripleSubmit": {
+          "ok": true,
+          "ms": 837,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login",
+            "POST login",
+            "POST login"
+          ]
+        }
+      }
+    },
+    "wild": {
+      "file": "wild.html",
+      "htmlBytes": 14999,
+      "gzipBytes": 6276,
+      "desktop": {
+        "initial": {
+          "domContentLoadedMs": 211,
+          "loadMs": 217,
+          "fcpMs": 228,
+          "lcpMs": 228,
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 151,
+          "tbtMs": 101,
+          "maxLongTaskMs": 151,
+          "domNodes": 69,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 2298,
+          "layoutCount": 2,
+          "recalcStyleCount": 7,
+          "nodesMetric": 157
+        },
+        "flow": {
+          "wrongErrorShown": true,
+          "wrongLatencyMs": 793,
+          "wrongMessage": "邮箱或密码不正确",
+          "loginSuccess": true,
+          "loginLatencyMs": 859,
+          "successText": "✓\n登录成功\n\n欢迎回来，林同学。\n今天也离目标更近一点。",
+          "apiCalls": [
+            "GET config",
+            "GET widgets",
+            "POST login",
+            "POST login",
+            "GET config",
+            "GET widgets"
+          ],
+          "passwordPersisted": false,
+          "rememberStored": true,
+          "rememberPrefill": {
+            "email": "student@example.com",
+            "checked": true
+          },
+          "rememberRestored": true
+        },
+        "finalScreenshot": "docs/lab/screens/wild-desktop-initial.png",
+        "afterLogin": {
+          "domContentLoadedMs": 73,
+          "loadMs": 83,
+          "fcpMs": 112,
+          "lcpMs": 112,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskTotalMs": 0,
+          "tbtMs": 0,
+          "maxLongTaskMs": 0,
+          "domNodes": 69,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 4949,
+          "layoutCount": 2,
+          "recalcStyleCount": 6,
+          "nodesMetric": 338
+        },
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        ],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login",
+          "POST login",
+          "GET config",
+          "GET widgets"
+        ]
+      },
+      "mobile": {
+        "initial": {
+          "domContentLoadedMs": 204,
+          "loadMs": 209,
+          "fcpMs": 220,
+          "lcpMs": 220,
+          "cls": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 149,
+          "tbtMs": 99,
+          "maxLongTaskMs": 149,
+          "domNodes": 55,
+          "scripts": 1,
+          "stylesheets": 1,
+          "iframes": 0,
+          "canvas": 0,
+          "svg": 0,
+          "img": 0,
+          "title": "青禾学习平台 · 登录",
+          "bodyTextLen": 131,
+          "ids": true,
+          "jsHeapKB": 2295,
+          "layoutCount": 2,
+          "recalcStyleCount": 7,
+          "nodesMetric": 143
+        },
+        "overflowX": {
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "overflow": false
+        },
+        "controlsInViewport": {
+          "email": true,
+          "password": true,
+          "submit-btn": true
+        },
+        "loginSuccess": true,
+        "loginLatencyMs": 891,
+        "externalRequests": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "apiCalls": [
+          "GET config",
+          "GET widgets",
+          "POST login"
+        ]
+      },
+      "edges": {
+        "widgetsFail": {
+          "ok": true,
+          "ms": 849,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        },
+        "configFail": {
+          "ok": true,
+          "ms": 841,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        },
+        "tripleSubmit": {
+          "ok": true,
+          "ms": 860,
+          "calls": [
+            "GET config",
+            "GET widgets",
+            "POST login"
+          ]
+        }
+      }
+    }
+  }
+}

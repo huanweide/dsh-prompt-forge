@@ -1,0 +1,19 @@
+{
+  "id": "term",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "elapsedMs": 76974,
+  "finish": "stop",
+  "usage": {
+    "promptTokens": 3541,
+    "completionTokens": 8683,
+    "totalTokens": 12224,
+    "completionTokensDetails": {
+      "reasoning_tokens": 4719
+    }
+  },
+  "htmlChars": 11222,
+  "bytes": 12113,
+  "promptChars": 32,
+  "temperature": 0.3,
+  "maxTokens": 12000
+}
