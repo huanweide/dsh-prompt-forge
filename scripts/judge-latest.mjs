@@ -1,10 +1,19 @@
 import fs from 'node:fs';
 import os from 'node:os';
-const DIR = 'C:/Users/Administrator/Desktop/agent program/dsh-prompt-forge/docs/eval/latest';
-const cred = fs.readFileSync(os.homedir() + '/.dsh/.credentials.yaml', 'utf8');
-let key = (new RegExp('^\\s{2}SILICONFLOW_API_KEY:\\s*(.+?)\\s*$', 'm').exec(cred) || [])[1] || '';
-if ((key.startsWith('"') && key.endsWith('"')) || (key.startsWith("'") && key.endsWith("'"))) key = key.slice(1, -1);
-if (!key) throw new Error('No key');
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIR = path.join(ROOT, 'docs', 'eval', 'latest');
+function readKey() {
+  if (process.env.SILICONFLOW_API_KEY) return process.env.SILICONFLOW_API_KEY;
+  let cred = '';
+  try { cred = fs.readFileSync(path.join(os.homedir(), '.dsh', '.credentials.yaml'), 'utf8'); } catch { /* fall through */ }
+  let k = (new RegExp('^\\s{2}SILICONFLOW_API_KEY:\\s*(.+?)\\s*$', 'm').exec(cred) || [])[1] || '';
+  if ((k.startsWith('"') && k.endsWith('"')) || (k.startsWith("'") && k.endsWith("'"))) k = k.slice(1, -1);
+  if (!k) throw new Error('Set SILICONFLOW_API_KEY');
+  return k;
+}
+const key = readKey();
 const tasks = [
   { raw: '帮我把这个登录页做快点', outputs: [{ id: 'P1', file: 'login-wild.md' }, { id: 'P2', file: 'login-term.md' }] },
   { raw: '帮我写个学生成绩统计脚本，别算错分，也别改坏原始表格', outputs: [{ id: 'P3', file: 'grades-term.md' }, { id: 'P4', file: 'grades-wild.md' }] },

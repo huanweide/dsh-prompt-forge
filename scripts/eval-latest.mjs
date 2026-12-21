@@ -1,14 +1,21 @@
 import fs from 'node:fs';
 import os from 'node:os';
-import { pathToFileURL } from 'node:url';
-const ROOT = 'C:/Users/Administrator/Desktop/agent program/dsh-prompt-forge';
+import path from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = ROOT + '/docs/eval/latest';
 fs.mkdirSync(OUT, { recursive: true });
 const mod = await import(pathToFileURL(ROOT + '/lib/index.js').href + '?t=' + Date.now());
-const cred = fs.readFileSync(os.homedir() + '/.dsh/.credentials.yaml', 'utf8');
-let key = (new RegExp('^\\s{2}SILICONFLOW_API_KEY:\\s*(.+?)\\s*$', 'm').exec(cred) || [])[1] || '';
-if ((key.startsWith('"') && key.endsWith('"')) || (key.startsWith("'") && key.endsWith("'"))) key = key.slice(1, -1);
-if (!key) throw new Error('No SiliconFlow API key in local credentials');
+function readKey() {
+  if (process.env.SILICONFLOW_API_KEY) return process.env.SILICONFLOW_API_KEY;
+  let cred = '';
+  try { cred = fs.readFileSync(path.join(os.homedir(), '.dsh', '.credentials.yaml'), 'utf8'); } catch { /* fall through */ }
+  let k = (new RegExp('^\\s{2}SILICONFLOW_API_KEY:\\s*(.+?)\\s*$', 'm').exec(cred) || [])[1] || '';
+  if ((k.startsWith('"') && k.endsWith('"')) || (k.startsWith("'") && k.endsWith("'"))) k = k.slice(1, -1);
+  if (!k) throw new Error('Set SILICONFLOW_API_KEY');
+  return k;
+}
+const key = readKey();
 const MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash';
 const tasks = [
   { id: 'login', raw: '帮我把这个登录页做快点' },
