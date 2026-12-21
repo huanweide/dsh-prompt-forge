@@ -1,0 +1,23 @@
+{
+  "task": "login",
+  "raw": "帮我把这个登录页做快点",
+  "userMessage": "<raw_prompt>\n帮我把这个登录页做快点\n</raw_prompt>\n\n按系统要求改写上面 raw_prompt 里的需求。只输出改写后的提示词正文。",
+  "profile": "sf-flash-term",
+  "file": "login-term-r2.md",
+  "run": 2,
+  "repeats": 3,
+  "elapsedMs": 2560,
+  "chars": 279,
+  "cjk": 216,
+  "lines": 5,
+  "finish": "stop",
+  "temperature": 0.3,
+  "maxTokens": 3000,
+  "usage": {
+    "promptTokens": 450,
+    "completionTokens": 284,
+    "totalTokens": 734,
+    "reasoning": 135
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+}

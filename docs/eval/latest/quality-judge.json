@@ -30,7 +30,7 @@
         "solution_force": 4,
         "robustness_verification": 4
       },
-      "reason": "量化10倍目标、术语解释、不可作弊红线、验证先行与垂直切片齐全，五维均充分。",
+      "reason": "目标量化且边界清晰，术语有解释，要求结构性改造与不可作弊红线，验证先行且诚实报告。",
       "task": "login",
       "level": "wild",
       "total": 20
@@ -38,30 +38,30 @@
     {
       "id": "P2",
       "scores": {
-        "clarity_actionability": 3,
-        "terminology_scope": 3,
-        "bold_vision": 0,
-        "solution_force": 0,
-        "robustness_verification": 2
-      },
-      "reason": "目标边界交付明确但缺量化狂想与解法升级，验证仅同条件对比。",
-      "task": "login",
-      "level": "term",
-      "total": 8
-    },
-    {
-      "id": "P3",
-      "scores": {
         "clarity_actionability": 4,
         "terminology_scope": 3,
         "bold_vision": 0,
         "solution_force": 0,
         "robustness_verification": 2
       },
-      "reason": "目标边界交付明确，但缺量化狂想、解法升级与边界失败验证。",
-      "task": "grades",
+      "reason": "目标边界交付明确，但无量化狂想目标，仅常规优化列表，验证有限。",
+      "task": "login",
       "level": "term",
       "total": 9
+    },
+    {
+      "id": "P3",
+      "scores": {
+        "clarity_actionability": 4,
+        "terminology_scope": 4,
+        "bold_vision": 0,
+        "solution_force": 0,
+        "robustness_verification": 2
+      },
+      "reason": "目标边界交付清晰，术语准确，但无大胆目标与解法升级要求，仅小样本自检。",
+      "task": "grades",
+      "level": "term",
+      "total": 10
     },
     {
       "id": "P4",
@@ -72,24 +72,24 @@
         "solution_force": 4,
         "robustness_verification": 4
       },
-      "reason": "量化零差异与线性目标、术语解释、红线、变异测试与垂直切片齐全，五维均充分。",
+      "reason": "量化狂想目标与全量可追溯，术语有解释，要求结构性路线与红线，验证全面且诚实。",
       "task": "grades",
       "level": "wild",
       "total": 20
     }
   ],
-  "raw": "{\"items\":[{\"id\":\"P1\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"量化10倍目标、术语解释、不可作弊红线、验证先行与垂直切片齐全，五维均充分。\"},{\"id\":\"P2\",\"scores\":{\"clarity_actionability\":3,\"terminology_scope\":3,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付明确但缺量化狂想与解法升级，验证仅同条件对比。\"},{\"id\":\"P3\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":3,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付明确，但缺量化狂想、解法升级与边界失败验证。\"},{\"id\":\"P4\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"量化零差异与线性目标、术语解释、红线、变异测试与垂直切片齐全，五维均充分。\"}]}",
+  "raw": "{\"items\":[{\"id\":\"P1\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"目标量化且边界清晰，术语有解释，要求结构性改造与不可作弊红线，验证先行且诚实报告。\"},{\"id\":\"P2\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":3,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付明确，但无量化狂想目标，仅常规优化列表，验证有限。\"},{\"id\":\"P3\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付清晰，术语准确，但无大胆目标与解法升级要求，仅小样本自检。\"},{\"id\":\"P4\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"量化狂想目标与全量可追溯，术语有解释，要求结构性路线与红线，验证全面且诚实。\"}]}",
   "usage": {
-    "prompt_tokens": 2695,
-    "completion_tokens": 6080,
-    "total_tokens": 8775,
+    "prompt_tokens": 3118,
+    "completion_tokens": 4667,
+    "total_tokens": 7785,
     "completion_tokens_details": {
-      "reasoning_tokens": 5801
+      "reasoning_tokens": 4381
     },
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
     "prompt_cache_hit_tokens": 0,
-    "prompt_cache_miss_tokens": 2695
+    "prompt_cache_miss_tokens": 3118
   }
 }

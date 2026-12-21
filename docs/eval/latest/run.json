@@ -1,62 +1,203 @@
 {
   "date": "2026-12-21",
   "model": "deepseek-ai/DeepSeek-V4.1-Flash",
-  "temperature": 0.75,
+  "transport": "SiliconFlow OpenAI-compatible direct API; same system/user/temperature/maxTokens as plugin forgeOnce",
+  "temperature": {
+    "term": 0.3,
+    "wild": 0.75
+  },
+  "repeats": 3,
   "results": [
     {
       "task": "login",
       "level": "term",
-      "elapsedMs": 3308,
-      "chars": 285,
-      "cjk": 237,
+      "run": 1,
+      "elapsedMs": 3083,
+      "chars": 303,
+      "cjk": 252,
       "finish": "stop",
+      "temperature": 0.3,
       "usage": {
         "promptTokens": 450,
-        "completionTokens": 355,
-        "totalTokens": 805,
-        "reasoning": 178
+        "completionTokens": 372,
+        "totalTokens": 822,
+        "reasoning": 191
+      }
+    },
+    {
+      "task": "login",
+      "level": "term",
+      "run": 2,
+      "elapsedMs": 2560,
+      "chars": 279,
+      "cjk": 216,
+      "finish": "stop",
+      "temperature": 0.3,
+      "usage": {
+        "promptTokens": 450,
+        "completionTokens": 284,
+        "totalTokens": 734,
+        "reasoning": 135
+      }
+    },
+    {
+      "task": "login",
+      "level": "term",
+      "run": 3,
+      "elapsedMs": 2622,
+      "chars": 194,
+      "cjk": 167,
+      "finish": "stop",
+      "temperature": 0.3,
+      "usage": {
+        "promptTokens": 450,
+        "completionTokens": 347,
+        "totalTokens": 797,
+        "reasoning": 233
       }
     },
     {
       "task": "login",
       "level": "wild",
-      "elapsedMs": 16766,
-      "chars": 1445,
-      "cjk": 940,
+      "run": 1,
+      "elapsedMs": 10823,
+      "chars": 1743,
+      "cjk": 1156,
       "finish": "stop",
+      "temperature": 0.75,
       "usage": {
         "promptTokens": 743,
-        "completionTokens": 2622,
-        "totalTokens": 3365,
-        "reasoning": 1695
+        "completionTokens": 1546,
+        "totalTokens": 2289,
+        "reasoning": 419
+      }
+    },
+    {
+      "task": "login",
+      "level": "wild",
+      "run": 2,
+      "elapsedMs": 14242,
+      "chars": 1793,
+      "cjk": 1192,
+      "finish": "stop",
+      "temperature": 0.75,
+      "usage": {
+        "promptTokens": 743,
+        "completionTokens": 1920,
+        "totalTokens": 2663,
+        "reasoning": 782
+      }
+    },
+    {
+      "task": "login",
+      "level": "wild",
+      "run": 3,
+      "elapsedMs": 15362,
+      "chars": 1435,
+      "cjk": 1060,
+      "finish": "stop",
+      "temperature": 0.75,
+      "usage": {
+        "promptTokens": 743,
+        "completionTokens": 2436,
+        "totalTokens": 3179,
+        "reasoning": 1488
       }
     },
     {
       "task": "grades",
       "level": "term",
-      "elapsedMs": 2841,
-      "chars": 177,
-      "cjk": 143,
+      "run": 1,
+      "elapsedMs": 2309,
+      "chars": 219,
+      "cjk": 184,
       "finish": "stop",
+      "temperature": 0.3,
       "usage": {
         "promptTokens": 461,
-        "completionTokens": 332,
-        "totalTokens": 793,
-        "reasoning": 227
+        "completionTokens": 234,
+        "totalTokens": 695,
+        "reasoning": 86
+      }
+    },
+    {
+      "task": "grades",
+      "level": "term",
+      "run": 2,
+      "elapsedMs": 1964,
+      "chars": 228,
+      "cjk": 190,
+      "finish": "stop",
+      "temperature": 0.3,
+      "usage": {
+        "promptTokens": 461,
+        "completionTokens": 191,
+        "totalTokens": 652,
+        "reasoning": 43
+      }
+    },
+    {
+      "task": "grades",
+      "level": "term",
+      "run": 3,
+      "elapsedMs": 2428,
+      "chars": 234,
+      "cjk": 195,
+      "finish": "stop",
+      "temperature": 0.3,
+      "usage": {
+        "promptTokens": 461,
+        "completionTokens": 320,
+        "totalTokens": 781,
+        "reasoning": 173
       }
     },
     {
       "task": "grades",
       "level": "wild",
-      "elapsedMs": 16789,
-      "chars": 1582,
-      "cjk": 1129,
+      "run": 1,
+      "elapsedMs": 30874,
+      "chars": 1824,
+      "cjk": 1379,
       "finish": "stop",
+      "temperature": 0.75,
       "usage": {
         "promptTokens": 754,
-        "completionTokens": 2828,
-        "totalTokens": 3582,
-        "reasoning": 1817
+        "completionTokens": 4359,
+        "totalTokens": 5113,
+        "reasoning": 3172
+      }
+    },
+    {
+      "task": "grades",
+      "level": "wild",
+      "run": 2,
+      "elapsedMs": 13245,
+      "chars": 1371,
+      "cjk": 1060,
+      "finish": "stop",
+      "temperature": 0.75,
+      "usage": {
+        "promptTokens": 754,
+        "completionTokens": 2075,
+        "totalTokens": 2829,
+        "reasoning": 1164
+      }
+    },
+    {
+      "task": "grades",
+      "level": "wild",
+      "run": 3,
+      "elapsedMs": 15980,
+      "chars": 1575,
+      "cjk": 1229,
+      "finish": "stop",
+      "temperature": 0.75,
+      "usage": {
+        "promptTokens": 754,
+        "completionTokens": 2280,
+        "totalTokens": 3034,
+        "reasoning": 1226
       }
     }
   ]

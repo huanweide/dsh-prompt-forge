@@ -1,0 +1,23 @@
+{
+  "task": "login",
+  "raw": "帮我把这个登录页做快点",
+  "userMessage": "<raw_prompt>\n帮我把这个登录页做快点\n</raw_prompt>\n\n按系统要求改写上面 raw_prompt 里的需求。只输出改写后的提示词正文。",
+  "profile": "sf-flash-wild",
+  "file": "login-wild-r3.md",
+  "run": 3,
+  "repeats": 3,
+  "elapsedMs": 15362,
+  "chars": 1435,
+  "cjk": 1060,
+  "lines": 35,
+  "finish": "stop",
+  "temperature": 0.75,
+  "maxTokens": 6000,
+  "usage": {
+    "promptTokens": 743,
+    "completionTokens": 2436,
+    "totalTokens": 3179,
+    "reasoning": 1488
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+}

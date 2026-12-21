@@ -1,31 +1,23 @@
 {
   "task": "grades",
   "raw": "帮我写个学生成绩统计脚本，别算错分，也别改坏原始表格",
+  "userMessage": "<raw_prompt>\n帮我写个学生成绩统计脚本，别算错分，也别改坏原始表格\n</raw_prompt>\n\n按系统要求改写上面 raw_prompt 里的需求。只输出改写后的提示词正文。",
   "profile": "sf-flash-term",
   "file": "grades-term.md",
-  "elapsedMs": 2841,
-  "chars": 177,
-  "cjk": 143,
+  "run": 1,
+  "repeats": 3,
+  "elapsedMs": 2309,
+  "chars": 219,
+  "cjk": 184,
   "lines": 1,
   "finish": "stop",
+  "temperature": 0.3,
+  "maxTokens": 3000,
   "usage": {
     "promptTokens": 461,
-    "completionTokens": 332,
-    "totalTokens": 793,
-    "reasoning": 227
-  },
-  "rawUsage": {
-    "prompt_tokens": 461,
-    "completion_tokens": 332,
-    "total_tokens": 793,
-    "completion_tokens_details": {
-      "reasoning_tokens": 227
-    },
-    "prompt_tokens_details": {
-      "cached_tokens": 256
-    },
-    "prompt_cache_hit_tokens": 256,
-    "prompt_cache_miss_tokens": 205
+    "completionTokens": 234,
+    "totalTokens": 695,
+    "reasoning": 86
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

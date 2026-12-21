@@ -1,11 +1,18 @@
+/**
+ * 用真实 API 重跑当前版本对比：与 lib/index.js 的 forgeOnce 保持一致——
+ * term temperature 0.3 / wild 0.75，maxTokens 取 OUTPUT_BUDGET，user 只传 frameUserPrompt(一句原话)。
+ * 每个任务每档采样 3 次，全部原始输出与 usage 写入 docs/eval/latest/。
+ * 密钥优先取环境变量 SILICONFLOW_API_KEY，其次本机 ~/.dsh/.credentials.yaml；不写入任何文件。
+ */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = ROOT + '/docs/eval/latest';
+const OUT = path.join(ROOT, 'docs', 'eval', 'latest');
 fs.mkdirSync(OUT, { recursive: true });
-const mod = await import(pathToFileURL(ROOT + '/lib/index.js').href + '?t=' + Date.now());
+const mod = await import(pathToFileURL(path.join(ROOT, 'lib', 'index.js')).href + '?t=' + Date.now());
+const { SYSTEMS, OUTPUT_BUDGET, frameUserPrompt, normalizeOutput } = mod.__test__;
 function readKey() {
   if (process.env.SILICONFLOW_API_KEY) return process.env.SILICONFLOW_API_KEY;
   let cred = '';
@@ -17,6 +24,8 @@ function readKey() {
 }
 const key = readKey();
 const MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash';
+const TEMPERATURE = { term: 0.3, wild: 0.75 };
+const REPEATS = 3;
 const tasks = [
   { id: 'login', raw: '帮我把这个登录页做快点' },
   { id: 'grades', raw: '帮我写个学生成绩统计脚本，别算错分，也别改坏原始表格' },
@@ -25,26 +34,31 @@ const levels = ['term', 'wild'];
 const all = [];
 for (const t of tasks) {
   for (const level of levels) {
-    const system = mod.__test__.SYSTEMS[level];
-    const t0 = Date.now();
-    const res = await fetch('https://api.siliconflow.cn/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model: MODEL, messages: [{ role: 'system', content: system }, { role: 'user', content: mod.__test__.frameUserPrompt(t.raw) }], temperature: 0.75, max_tokens: mod.__test__.OUTPUT_BUDGET[level], stream: false }), signal: AbortSignal.timeout(240000) });
-    const json = await res.json();
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + JSON.stringify(json).slice(0, 500));
-    const content = json.choices?.[0]?.message?.content || '';
-    const text = mod.__test__.normalizeOutput(content);
-    const elapsedMs = Date.now() - t0;
-    const cjk = (text.match(/[\u3400-\u4DBF\u4E00-\u9FFF]/g) || []).length;
-    const meta = {
-      task: t.id, raw: t.raw, profile: 'sf-flash-' + level, file: t.id + '-' + level + '.md', elapsedMs,
-      chars: [...text].length, cjk, lines: text.split('\n').length,
-      finish: json.choices?.[0]?.finish_reason,
-      usage: { promptTokens: json.usage?.prompt_tokens, completionTokens: json.usage?.completion_tokens, totalTokens: json.usage?.total_tokens, reasoning: json.usage?.completion_tokens_details?.reasoning_tokens },
-      rawUsage: json.usage, model: MODEL,
-    };
-    fs.writeFileSync(OUT + '/' + t.id + '-' + level + '.md', text + '\n', 'utf8');
-    fs.writeFileSync(OUT + '/' + t.id + '-' + level + '.meta.json', JSON.stringify(meta, null, 2) + '\n', 'utf8');
-    all.push({ task: t.id, level, elapsedMs, chars: meta.chars, cjk, finish: meta.finish, usage: meta.usage });
-    console.log(JSON.stringify(all.at(-1)));
+    const temperature = TEMPERATURE[level];
+    const maxTokens = OUTPUT_BUDGET[level];
+    for (let run = 1; run <= REPEATS; run++) {
+      const t0 = Date.now();
+      const res = await fetch('https://api.siliconflow.cn/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model: MODEL, messages: [{ role: 'system', content: SYSTEMS[level] }, { role: 'user', content: frameUserPrompt(t.raw) }], temperature, max_tokens: maxTokens, stream: false }), signal: AbortSignal.timeout(240000) });
+      const json = await res.json();
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + JSON.stringify(json).slice(0, 500));
+      const content = json.choices?.[0]?.message?.content || '';
+      const text = normalizeOutput(content);
+      const elapsedMs = Date.now() - t0;
+      const cjk = (text.match(/[\u3400-\u4DBF\u4E00-\u9FFF]/g) || []).length;
+      const suffix = run === 1 ? '' : '-r' + run;
+      const file = `${t.id}-${level}${suffix}.md`;
+      const meta = {
+        task: t.id, raw: t.raw, userMessage: frameUserPrompt(t.raw), profile: 'sf-flash-' + level,
+        file, run, repeats: REPEATS, elapsedMs, chars: [...text].length, cjk, lines: text.split('\n').length,
+        finish: json.choices?.[0]?.finish_reason, temperature, maxTokens,
+        usage: { promptTokens: json.usage?.prompt_tokens, completionTokens: json.usage?.completion_tokens, totalTokens: json.usage?.total_tokens, reasoning: json.usage?.completion_tokens_details?.reasoning_tokens },
+        model: MODEL,
+      };
+      fs.writeFileSync(path.join(OUT, file), text + '\n', 'utf8');
+      fs.writeFileSync(path.join(OUT, `${t.id}-${level}${suffix}.meta.json`), JSON.stringify(meta, null, 2) + '\n', 'utf8');
+      all.push({ task: t.id, level, run, elapsedMs, chars: meta.chars, cjk, finish: meta.finish, temperature, usage: meta.usage });
+      console.log(JSON.stringify({ task: t.id, level, run, ms: elapsedMs, chars: meta.chars, cjk, total: meta.usage.totalTokens, finish: meta.finish }));
+    }
   }
 }
-fs.writeFileSync(OUT + '/run.json', JSON.stringify({ date: '2026-12-21', model: MODEL, temperature: 0.75, results: all }, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(OUT, 'run.json'), JSON.stringify({ date: '2026-12-21', model: MODEL, transport: 'SiliconFlow OpenAI-compatible direct API; same system/user/temperature/maxTokens as plugin forgeOnce', temperature: TEMPERATURE, repeats: REPEATS, results: all }, null, 2) + '\n', 'utf8');
