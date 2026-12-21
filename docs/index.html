@@ -1,169 +1,49 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dsh-prompt-forge v0.3.1 · 术语清楚，狂想把目标推到质变</title>
-<meta name="description" content="提示词锻炉 v0.3.1：术语档直接输出简洁专业的优化稿；狂想档在术语基础上加入 10 倍提速、零错误等大胆构想，并配不可作弊的红线与可验收证据。真实 API 效率与盲评质量差距公开。">
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dsh-prompt-forge v0.4.0 · 把原话说准，只在必要处增强</title>
+<meta name="description" content="DSH 提示词锻炉 v0.4.0：忠于原话的短改写。术语精修与忠实增强，参考土豆姐 poteto 的 reframe skill。">
 <style>
-:root{--ink:#17211c;--mute:#5b6b60;--paper:#f5f1e8;--card:#fffdf8;--line:#ded7c8;--green:#176b4d;--green2:#e3f3ea;--orange:#b54d12;--orange2:#fff0e2;--shadow:0 20px 50px -36px rgba(21,40,29,.5)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}.top{position:sticky;top:0;z-index:5;background:rgba(245,241,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.top .wrap{display:flex;align-items:center;gap:20px;height:58px;overflow:auto}.top b{white-space:nowrap}.top a{color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}.top a:hover{color:var(--green)}
-header.hero{padding:72px 0 42px}.kicker{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--green);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
-h1{font-size:clamp(36px,6vw,68px);line-height:1.15;letter-spacing:-.03em;margin:24px 0 18px}h1 em{color:var(--orange);font-style:normal}.lead{font-size:19px;color:var(--mute);max-width:930px}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 0}.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.fact b{display:block;font-size:30px;line-height:1.2;color:var(--green)}.fact:nth-child(2) b{color:var(--orange)}.fact span{font-size:13px;color:var(--mute)}
-section{padding:30px 0}h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}h2 small,h3 small{font-size:15px;font-weight:400;color:var(--mute);margin-left:12px}h3{font-size:19px;margin:26px 0 12px}.sub{color:var(--mute);margin:0 0 20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.card.term{border-top:4px solid var(--green)}.card.wild{border-top:4px solid var(--orange)}.card h4{margin:0 0 10px;font-size:18px}.card h4 span{font-size:12px;font-weight:500;color:var(--mute);display:block}.card p{margin:0;color:var(--mute);font-size:14px}.card ul{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.step b{display:block;color:var(--orange);margin-bottom:6px}.step p{margin:0;color:var(--mute);font-size:14px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}th{background:#eee8db;color:var(--mute);font-size:12px}tr:last-child td{border-bottom:0}td b{color:var(--ink)}
-.note{border-left:4px solid var(--orange);background:var(--orange2);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0;color:#63300f;font-size:14px}.good{border-left-color:var(--green);background:var(--green2);color:#124a35}
-.duo{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:16px}.duo .card pre,.card pre{white-space:pre-wrap;word-break:break-word;font:14px/1.8 "Noto Sans SC","Microsoft YaHei",sans-serif;margin:0;max-height:520px;overflow:auto}.example{margin:22px 0 36px}.example h3 small{display:inline-block}.termText{color:#15543e}.cards{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 20px;margin-top:12px}details{border-bottom:1px solid var(--line);padding:14px 0}details:last-child{border-bottom:0}summary{cursor:pointer;font-weight:700}.cards pre{white-space:pre-wrap;word-break:break-word;font:14px/1.8 "Noto Sans SC","Microsoft YaHei",sans-serif;margin:12px 0 4px;max-height:620px;overflow:auto}
-code{background:#ece6d9;border-radius:5px;padding:1px 6px;font-size:.9em}pre.cmd{background:#1d2822;color:#e7f2ea;padding:16px;border-radius:12px;overflow:auto;font:13px/1.7 Consolas,monospace}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:14px}.btn.alt{background:var(--card);color:var(--green);border:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:13px}
-@media(max-width:820px){.facts,.steps{grid-template-columns:1fr 1fr}.two,.duo{grid-template-columns:1fr}header.hero{padding-top:42px}}@media(max-width:520px){.facts,.steps{grid-template-columns:1fr}h1{font-size:36px}.wrap{padding:0 16px}}
+:root{--paper:#fbf8f1;--ink:#17211c;--muted:#626a62;--line:#dcd6c8;--green:#167259;--green-soft:#e8f3ee;--orange:#d45a22;--orange-soft:#fff2e8;--card:#fffdf8;--shadow:0 10px 30px rgba(41,45,35,.07)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 "Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden}a{color:var(--green);text-underline-offset:3px}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}header.top{position:sticky;top:0;z-index:10;background:#fbf8f1eb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}header.top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}.brand svg{width:38px;height:32px;color:var(--green)}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-weight:650;font-size:14px}nav a:hover{color:var(--green)}.hero{padding:76px 0 50px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #e9cbb8;color:#a7481c;background:var(--orange-soft);border-radius:99px;padding:6px 13px;font-weight:750;font-size:13px;letter-spacing:.02em}.hero h1{font-size:clamp(40px,6.6vw,78px);line-height:1.12;letter-spacing:-.035em;margin:22px 0 22px;font-weight:900;max-width:950px}.hero h1 em{font-style:normal;color:var(--orange)}.hero p.lead{font-size:clamp(17px,2vw,22px);color:var(--muted);max-width:800px;margin:0 0 28px}.hero .meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}.pill{display:inline-block;padding:4px 12px;background:var(--green-soft);color:var(--green);border:1px solid #bfdecf;border-radius:99px;font-weight:700}.hero .quote{margin-top:38px;background:var(--card);border:1px dashed #d2cbb9;border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:var(--shadow)}.hero .quote b{font-size:20px}.hero .quote small{color:var(--muted);margin-left:auto}.section{padding:44px 0;border-top:1px solid var(--line)}.section h2{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.025em;line-height:1.18;margin:0 0 10px}.section h2 small{font-size:15px;font-weight:650;color:var(--muted);letter-spacing:0;margin-left:12px}.section>.wrap>p.sub{color:var(--muted);max-width:900px;margin:0 0 24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}.card.term{border-top:4px solid var(--green)}.card.wild{border-top:4px solid var(--orange)}.card h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:23px}.card h3 small{font-weight:500;color:var(--muted);font-size:13px;margin-left:auto}.card p{color:#3c4940;margin:8px 0}.card ul{padding-left:20px;margin:12px 0 0}.card li{margin:6px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px}.stat small{display:block;color:var(--muted);font-weight:650}.stat strong{display:block;font-size:37px;line-height:1.15;letter-spacing:-.03em;margin:5px 0;color:var(--green)}.stat.wild strong{color:var(--orange)}.stat span{color:var(--muted);font-size:14px}.note{border-left:4px solid var(--green);background:var(--green-soft);padding:14px 18px;border-radius:0 13px 13px 0;margin-top:20px;color:#25463a}.note.warn{border-color:var(--orange);background:var(--orange-soft);color:#6e381c}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:650px;font-size:14.5px}th{text-align:left;background:#f5f1e7;color:#485047;font-size:13px;letter-spacing:.02em}th,td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}td small{color:var(--muted)}.example{margin:24px 0}.example>h3{font-size:21px;margin:0 0 12px}.example>h3 small{font-weight:500;color:var(--muted);display:block;margin-top:3px;font-size:14px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.out{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.out header{padding:11px 18px;font-weight:800;display:flex;align-items:center;gap:12px}.out header span{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:550}.out.term header{background:var(--green-soft);color:#115943}.out.wild header{background:var(--orange-soft);color:#9e4317}.out p{margin:0;padding:18px;white-space:pre-wrap;line-height:1.85;color:#2c3931;min-height:116px}.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rule{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px}.rule b{display:block;font-size:17px;margin-bottom:5px}.rule p{margin:0;color:var(--muted);font-size:14.5px}.rule .no{color:var(--orange)}.rule .yes{color:var(--green)}footer{padding:38px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}details{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}summary{cursor:pointer;font-weight:750}details pre{white-space:pre-wrap;font-size:13px;color:#445}
+@media(max-width:800px){header.top .wrap{height:auto;min-height:62px;padding:10px 0;flex-wrap:wrap;gap:8px}nav{gap:14px}.hero{padding:46px 0 34px}.two,.duo,.rule-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:21px}.section h2 small{display:block;margin:7px 0 0}.hero .quote small{margin-left:0}.out p{min-height:0}}@media(max-width:480px){.stats{grid-template-columns:1fr}}
 </style></head><body>
-<nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#tiers">两档</a><a href="#philosophy">狂想哲学</a><a href="#efficiency">效率差距</a><a href="#quality">质量差距</a><a href="#examples">实测原文</a><a href="#prompts">当前提示词</a><a href="#install">安装</a></div></nav>
-<header class="hero"><div class="wrap"><span class="kicker">dsh-prompt-forge · v0.3.1 · 2026-12-21 真实 API 实测</span><h1>术语把话说明白，<br><em>狂想把目标推到质变。</em></h1><p class="lead">两档都<strong>直接优化提示词</strong>，既不教用户上课，也不把答案写成建议。术语档停在“说准、说清、能执行”；狂想档以术语为基础，把目标推到迫使方案升级的量级——比如同条件提速 10 倍、关键路径零未处理错误——再用红线、验证与证据把它钉住。</p><div class="facts"><div class="fact"><b>4.26×</b><span>狂想总 tokens 747 → 3,185（均耗）</span></div><div class="fact"><b>6.72×</b><span>耗时 2.5s → 16.8s（均耗）</span></div><div class="fact"><b>9.5 → 20.0</b><span>盲评质量（满分 20；Pro 独立评分）</span></div><div class="fact"><b>111%</b><span>质量提升：用约 4.26× tokens 换更稳的交付</span></div></div><div class="links"><a class="btn" href="#efficiency">看效率与质量差距</a><a class="btn alt" href="https://github.com/huanweide/dsh-prompt-forge" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#"><svg viewBox="0 0 48 40" fill="currentColor" aria-hidden="true"><path d="M4 17C8 6 17 3 25 6c4 2 6 6 9 8l9-5-3 9 4 3-9 2c-1 5-5 10-12 11l-2 5-4-5H9l5-5c-3-3-5-7-4-10-3 1-5 3-6 5v-7Zm10-3 3 1-1 3-3-1 1-3Zm9 1 3-1 1 3-3 1-1-3Zm-8 10c3 4 8 4 11 0l2 2c-4 5-11 5-15 0l2-2Z"/></svg>dsh-prompt-forge <span class="pill">v0.4.0</span></a><nav><a href="#tiers">两档</a><a href="#numbers">实测</a><a href="#examples">原文</a><a href="#rules">边界</a></nav></div></header>
+<main><section class="hero"><div class="wrap"><span class="eyebrow">🐉 提示词锻炉 · 忠于原话的精修与增强</span><h1>把原话说明白，<br><em>只在必要处增强。</em></h1><p class="lead">不是另写一个更大的任务，也不是把话越写越长。术语档只换准词；增强档只补原目标真正缺的约束、交付与验收。两者都参考 xAI 土豆姐（poteto）的 <code>reframe</code> skill。</p><div class="meta"><span class="pill">DeepSeek Harness 插件</span><span>v0.4.0</span><span>·</span><span>短输出 · 快返回 · 不乱加戏</span><span>·</span><a href="https://github.com/huanweide/dsh-prompt-forge">GitHub</a></div><div class="quote"><span>你只打一句：</span><b>「帮我把这个登录页做快点」</b><small>模型 deepseek-ai/DeepSeek-V4.1-Flash · 真实 API 输出</small></div></div></section>
+<section class="section" id="tiers"><div class="wrap"><h2>两档，都很克制<small>同一个 🐉 龙头按钮</small></h2><div class="two"><div class="card term"><h3>术语 <small>把原话说准、说清</small></h3><p>参考 poteto 的 reframe：只在内部找准真正要做的事，换成准确的专业术语与动词，让它更清楚、更具体。</p><ul><li>只输出一条紧凑的优化稿，不要标题、列表、术语表或教程。</li><li>简单需求约 40–110 汉字，硬上限 160 汉字。</li></ul></div><div class="card wild"><h3>增强 <small>补必要约束、交付与验收</small></h3><p>先做同等术语精修，再只补同一需求真正缺的东西。每句先自检：删掉它会让原需求更难被正确完成吗？不会就删。</p><ul><li>简单需求约 80–220 汉字，硬上限 300 汉字。</li><li>不套模板、不写多节长文、不自行把目标拔高。</li></ul></div></div><div class="note">原来的“狂想 / 10 倍 / 零错误 / 五段模板”已下线；界面第二档改叫<strong>增强</strong>，内部 id <code>wild</code> 只为兼容旧接口。</div></div></section>
+<section class="section" id="numbers"><div class="wrap"><h2>实测：又短又快<small>4 个需求 × 2 档 × 每档 3 次 = 24 次真实 API 调用</small></h2><p class="sub">模型 <code>deepseek-ai/DeepSeek-V4.1-Flash</code>，非流式；temperature 术语 0.2 / 增强 0.5，maxTokens 与插件一致；用户消息只有一句原话包在 <code>&lt;raw_prompt&gt;</code>。全部 finish_reason = <code>stop</code>。</p><div class="stats"><div class="stat"><small>术语 · 平均总 tokens</small><strong>623.1</strong><span>平均 1.54s · 45.1 字符 / 40.9 汉字</span></div><div class="stat wild"><small>增强 · 平均总 tokens</small><strong>1,076.0</strong><span>平均 3.94s · 123.1 字符 / 111.8 汉字</span></div><div class="stat"><small>同一句登录页提速 · 增强 3 次</small><strong>108 <span style="font-size:18px">字符</span></strong><span>4.7–5.2 秒级 · 旧版同句 1,435–1,793 字符</span></div></div><p class="sub" style="margin-top:22px">增强总 tokens 是术语的 <b>1.73×</b>、耗时 <b>2.55×</b>、字符 <b>2.73×</b>。只把原话说清楚时，术语档更省。</p><div class="tablewrap"><table><thead><tr><th>任务 · 档位</th><th>平均总 tokens（范围）</th><th>平均耗时（范围）</th><th>平均输出量</th></tr></thead><tbody><tr><td>登录页提速 · <b>术语</b></td><td>617.0<small>（584.0–682.0）</small></td><td>1.57s<small>（1.17–1.86s）</small></td><td>49 字符 / 45 汉字</td></tr><tr><td>登录页提速 · <b>增强</b></td><td>1,219.3<small>（1,134.0–1,286.0）</small></td><td>4.91s<small>（4.69–5.15s）</small></td><td>108 字符 / 98 汉字</td></tr><tr><td>成绩统计脚本 · <b>术语</b></td><td>577.7<small>（522.0–641.0）</small></td><td>1.28s<small>（0.88–1.63s）</small></td><td>46 字符 / 42 汉字</td></tr><tr><td>成绩统计脚本 · <b>增强</b></td><td>1,107.3<small>（997.0–1,202.0）</small></td><td>4.09s<small>（3.38–4.69s）</small></td><td>129 字符 / 118 汉字</td></tr><tr><td>整理乱脚本 · <b>术语</b></td><td>731.0<small>（681.0–827.0）</small></td><td>2.29s<small>（1.97–2.85s）</small></td><td>50 字符 / 45 汉字</td></tr><tr><td>整理乱脚本 · <b>增强</b></td><td>911.7<small>（841.0–978.0）</small></td><td>3.00s<small>（2.63–3.56s）</small></td><td>114 字符 / 103 汉字</td></tr><tr><td>博客夜间模式 · <b>术语</b></td><td>566.7<small>（521.0–653.0）</small></td><td>1.03s<small>（0.60–1.43s）</small></td><td>36 字符 / 32 汉字</td></tr><tr><td>博客夜间模式 · <b>增强</b></td><td>1,065.7<small>（959.0–1,162.0）</small></td><td>3.77s<small>（3.02–4.63s）</small></td><td>142 字符 / 129 汉字</td></tr></tbody></table></div><div class="note warn">口径：这是 SiliconFlow OpenAI 兼容直连接口复刻插件参数的真实调用，不是点击界面按钮的端到端测试；耗时随网络与服务端波动，数据是单日小样本。</div></div></section>
+<section class="section" id="quality"><div class="wrap"><h2>盲评：两档都高<small>独立模型 · 匿名 · 每项 0–4 分</small></h2><p class="sub">另一个模型 <code>deepseek-ai/DeepSeek-V4-Pro</code>（temperature 0）评分，每任务第 1 次输出共 8 条；不知道档位，不因更长或要求更多加分。单次模型评分，不是人工评审或下游任务成功率。</p><div class="tablewrap"><table><thead><tr><th>维度</th><th>术语均分（4 条）</th><th>增强均分（4 条）</th></tr></thead><tbody><tr><td>原意忠实</td><td>4.00</td><td>4.00</td></tr><tr><td>术语精准</td><td>4.00</td><td>4.00</td></tr><tr><td>有效补全</td><td>4.00</td><td>4.00</td></tr><tr><td>精简克制</td><td>4.00</td><td>3.75</td></tr><tr><td>可执行验收</td><td>3.00</td><td>4.00</td></tr><tr><td><b>总分 / 20</b></td><td><b>19.00</b></td><td><b>19.75</b></td></tr></tbody></table></div><details><summary>评委逐条理由</summary><div class="tablewrap" style="box-shadow:none;margin-top:12px"><table><thead><tr><th>编号 · 任务 · 档位</th><th>总分</th><th>理由</th></tr></thead><tbody><tr><td>P1 · 登录页提速 · 增强</td><td><b>20 / 20</b></td><td>将“做快点”具体为加载与交互提速，约束不改样式流程，交付说明和验收明确，无冗余。</td></tr><tr><td>P2 · 登录页提速 · 术语</td><td><b>19 / 20</b></td><td>准确聚焦首屏加载耗时，简洁；但未给出交付或验证方式，可执行性略弱。</td></tr><tr><td>P3 · 成绩统计脚本 · 术语</td><td><b>19 / 20</b></td><td>忠实原话，只读约束和输出明确，简洁；但缺少核对准确性与原表不变的验收。</td></tr><tr><td>P4 · 成绩统计脚本 · 增强</td><td><b>20 / 20</b></td><td>具体化算分错误类型，交付与核对原表不变明确，补全直接服务目标。</td></tr><tr><td>P5 · 整理乱脚本 · 增强</td><td><b>20 / 20</b></td><td>限定只改可读性并保持行为一致，交付与检查明确，无加戏。</td></tr><tr><td>P6 · 整理乱脚本 · 术语</td><td><b>19 / 20</b></td><td>简洁准确，保持功能逻辑不变；但未说明交付和验收，可执行性略弱。</td></tr><tr><td>P7 · 博客夜间模式 · 术语</td><td><b>19 / 20</b></td><td>简洁忠实，深色外观和手机可用明确；但未说明入口与验收，可执行性略弱。</td></tr><tr><td>P8 · 博客夜间模式 · 增强</td><td><b>19 / 20</b></td><td>补全入口、显示、布局与手机验收，直接服务原需求；仅布局约束表述略有重复。</td></tr></tbody></table></div></details><div class="note">术语档已拿 19.00/20；增强只多 0.75 分，却多花约 1.73× tokens。增强的价值是把交付与验收补齐，不是“更像专业长文”。</div></div></section>
+<section class="section" id="examples"><div class="wrap"><h2>同一原话，两档原文<small>没有手改、没有截断</small></h2><p class="sub">每任务展示第 1 次采样；全部 24 份原文、usage 与范围都在 <code>docs/eval/latest/</code>。</p><article class="example"><h3>登录页提速<small>原话：undefined</small></h3><div class="duo"><div class="out term"><header>术语 <span>585 tokens · 1.7s · 48 汉字</span></header><p>请优化这个登录页的加载速度，让它打开和显示更快；默认目标是缩短页面首屏加载耗时，其余功能和外观保持不变。</p></div><div class="out wild"><header>增强 <span>1,286 tokens · 4.9s · 94 汉字</span></header><p>让这个登录页在浏览器里打开和操作时更快，减少加载等待和交互卡顿。界面样式、登录流程和现有功能行为保持不变，不要顺带重构或新增功能，只做与速度相关的改动。改完后说明改了哪里，并确认页面仍能正常打开、完成登录。</p></div></div></article><article class="example"><h3>成绩统计脚本<small>原话：undefined</small></h3><div class="duo"><div class="out term"><header>术语 <span>641 tokens · 1.6s · 57 汉字</span></header><p>写一个学生成绩统计脚本：读取原始成绩表格并输出统计结果，要求统计计算准确无误差，且全程只读取原始表格、不修改或覆盖原始文件。</p></div><div class="out wild"><header>增强 <span>1,123 tokens · 4.2s · 121 汉字</span></header><p>写一个学生成绩统计脚本，读取成绩表格，依据表格里的实际成绩计算统计结果，确保不漏算、不重复计分，也不把非成绩内容当作分数计入。原始表格只读，脚本不得改动原文件，统计结果另行输出或保存。交付可运行的脚本和统计结果；用原表数据核对结果是否一致，并确认原文件内容没有变化。</p></div></div></article><article class="example"><h3>整理乱脚本<small>原话：undefined</small></h3><div class="duo"><div class="out term"><header>术语 <span>685 tokens · 2.1s · 35 汉字</span></header><p>帮我把这个脚本整理一下，让结构和可读性更清晰；整理时保持原有功能和逻辑不变。</p></div><div class="out wild"><header>增强 <span>916 tokens · 2.8s · 95 汉字</span></header><p>把这个脚本整理一下，让它读起来不那么乱。只处理可读性方面的问题，不改动脚本原有的功能、运行结果和对外调用方式，不新增功能，也不删除现有逻辑。交付整理后的完整脚本。检查时，看它是否比原来更易读，并且行为与原来一致。</p></div></div></article><article class="example"><h3>博客夜间模式<small>原话：undefined</small></h3><div class="duo"><div class="out term"><header>术语 <span>526 tokens · 1.1s · 35 汉字</span></header><p>帮我的博客加一个夜间模式，提供深色外观，不改动现有布局，手机端也要能正常使用。</p></div><div class="out wild"><header>增强 <span>1,162 tokens · 4.6s · 178 汉字</span></header><p>给博客加上夜间模式：提供一个能开启和关闭夜间模式的入口，开启后页面以深色背景配浅色文字显示。保留现有布局和浅色模式原有的外观，不改动页面结构、内容排布及其他已有功能，切换后不出现元素错位、内容被遮挡或文字看不清。手机上这个入口要能正常点击，内容也正常显示，页面不出现横向溢出。交付可用的博客代码改动；验收时在桌面和手机宽度下分别切换夜间模式，确认布局与原来一致、文字可读、能反复切换回来。</p></div></div></article></div></section>
+<section class="section" id="rules"><div class="wrap"><h2>它不会替你乱加戏<small>v0.4.0 的硬约束</small></h2><div class="rule-grid"><div class="rule"><b class="yes">术语只求精</b><p>说准对象、动作和完成标准；术语少而准，不堆大词、不输出术语表或教学，不把 40 字的原话写成论文。</p></div><div class="rule"><b>增强只补必要缺口</b><p>只考虑目标动作、关键约束、交付、验收四类；原话已有或无关的就不写，能一句话说清就不列清单。</p></div><div class="rule"><b class="no">不会拔高目标</b><p>“做快点”不会自行变“提速 10 倍”；“别算错”不会自行变“绝对零错误”；整理不会自行变“重构、优化、删代码”。</p></div><div class="rule"><b class="no">不会编细节</b><p>不擅自补场景、数字、指标、期限、设备、技术栈、业务假设；不确定就不写，不假装知道。</p></div><div class="rule"><b class="no">不会脑补产品</b><p>只说“夜间模式”就写深色外观与已有要求，不自动加跟随系统、手动切换入口、记住偏好等交互。</p></div><div class="rule"><b>短预算 + 低随机</b><p>maxTokens 收紧为 1200 / 2400，temperature 降为 0.2 / 0.5；禁标题模板、口号和空泛形容词。硬上限：术语 160、增强 300 汉字。</p></div></div><details><summary>查看两档系统提示词原文</summary><div class="two" style="margin-top:14px"><div class="out term"><header>术语档</header><p>你是一位克制的提示词精修器，参考土豆姐（poteto）的 reframe skill：在内部从用户原话找到真正要做的事，用准确的专业术语与动词把它说清楚，然后直接交付精修后的原提示词。不要把方法教给用户，不要输出分析、术语表、建议或追问。
 
-<section id="tiers"><div class="wrap"><h2>只有两档<small>同一个 🐉 龙头按钮</small></h2><div class="two"><div class="card term"><h4>术语档 <span>短、准、直接能发</span></h4><p>借用土豆姐（poteto）的 <code>reframe</code> 方法在内部工作：选准问题、换成专业术语与动词、补齐关键约束与成功标准。只输出一条简洁清楚的优化后提示词，不输出教学、术语表、链接或建议。</p><ul><li>适合：日常需求、想快速把话说清楚</li><li>实测：平均 747 tokens、2.5s、243 字符</li></ul></div><div class="card wild"><h4>狂想档 <span>大胆构想 + 工程保障</span></h4><p>先完成术语档同等的精准优化，再提出 1–2 个大胆而有意义的量级目标，要求执行者改变解法而不是做微调；同时写清不可作弊的红线、关键不变量、失败保护与可复跑验收。</p><ul><li>适合：值得下功夫的性能、可靠性、架构或重要交付</li><li>实测：平均 3,185 tokens、16.8s、1,624 字符</li></ul></div></div><div class="note good">一句话选档：想省时、说清就发 → <strong>术语</strong>；想冲一个大胆但可信的目标，并提前堵住错误与糊弄空间 → <strong>狂想</strong>。</div></div></section>
+任务：对 &lt;raw_prompt&gt; 做忠于原意的专业改写，只把原需求说准、说清。不是扩写，不是头脑风暴。不要在输出里展示构思过程。
 
-<section id="philosophy"><div class="wrap"><h2>狂想是什么<small>不是堆形容词，也不是许愿</small></h2><p class="sub">大胆构想给出方向，工程约束保证它不是空话。四件事必须同时成立：</p><div class="steps"><div class="step"><b>① 敢立大目标</b><p>把“做快点”推到同条件提速 10 倍，把“别算错”推到交叉核对零差异、关键路径零未处理错误。目标要贴任务、可量化或有硬判据。</p></div><div class="step"><b>② 迫使解法升级</b><p>要求先量基线、拆量级差、找主瓶颈，采用结构、算法或架构改变；如果只靠改口径、删验收、堆资源或隐瞒失败就能“达标”，说明目标写坏了。</p></div><div class="step"><b>③ 把错误钉死</b><p>同时列出关键不变量、边界输入、并发、故障与降级路径；先写会失败的测试再开工，把“保证不出错”落成可验证的工程底线。</p></div><div class="step"><b>④ 诚实验收</b><p>同条件基准、测试或命令、证据形态写清；狂想目标若在约束下不可能，必须报告可达上界与证据，不编造数字。</p></div></div></div></section>
+只允许做三件事：
+- 把含糊的动作换成准确的领域术语与动词；术语少而准，只有不通俗时才用括号白话解释，不堆砌。
+- 补清原话已经指向的目标、对象、动作和完成标准，让表达更专业、更具体。
+- 仅在缺失会妨碍正确执行时，补一句原目标直接必需的约束或交付；原话没提的不能当成用户要求，不凭产品惯例自行加功能或交互。例如原话只说“夜间模式”，就只写深色外观目标，不补跟随系统、手动切换入口、记住偏好等未要求细节。
 
-<section id="efficiency"><div class="wrap"><h2>效率差距<small>同一句原话 · 各档每任务 3 次采样</small></h2><p class="sub">模型 <code>deepseek-ai/DeepSeek-V4.1-Flash</code>，非流式；temperature 术语 0.3 / 狂想 0.75，max_tokens 与插件一致。两个需求 × 两档 × 每档 3 次，共 12 次真实 API 调用；只把一句原话包进 <code>&lt;raw_prompt&gt;</code>，无额外提示。总 tokens 含模型思考；耗时是本地发起请求到返回的端到端时间，随网络与服务端负载波动。每格为均值，括号是最小–最大。</p><div class="tablewrap"><table><thead><tr><th>任务 · 档位</th><th>总 tokens</th><th>平均输出 tokens</th><th>平均思考 tokens</th><th>平均耗时</th><th>平均字符（范围）/ 平均汉字</th><th>结束</th></tr></thead><tbody><tr><td>登录页提速 · <b>术语</b><small>（3 次）</small></td><td>784.3<small>（734.0–822.0）</small></td><td>334.3</td><td>186.3</td><td>2.8s</td><td>258.7<small>（194.0–303.0）</small> / 211.7</td><td>stop</td></tr>
-<tr><td>登录页提速 · <b>狂想</b><small>（3 次）</small></td><td>2,710.3<small>（2,289.0–3,179.0）</small></td><td>1,967.3</td><td>896.3</td><td>13.5s</td><td>1,657.0<small>（1,435.0–1,793.0）</small> / 1,136.0</td><td>stop</td></tr>
-<tr><td>成绩统计脚本 · <b>术语</b><small>（3 次）</small></td><td>709.3<small>（652.0–781.0）</small></td><td>248.3</td><td>100.7</td><td>2.2s</td><td>227.0<small>（219.0–234.0）</small> / 189.7</td><td>stop</td></tr>
-<tr><td>成绩统计脚本 · <b>狂想</b><small>（3 次）</small></td><td>3,658.7<small>（2,829.0–5,113.0）</small></td><td>2,904.7</td><td>1,854.0</td><td>20.0s</td><td>1,590.0<small>（1,371.0–1,824.0）</small> / 1,222.7</td><td>stop</td></tr><tr><td><b>总平均 · 术语</b></td><td><b>746.8</b></td><td>291.3</td><td>143.5</td><td><b>2.5s</b></td><td>242.8 / 200.7</td><td>stop</td></tr><tr><td><b>总平均 · 狂想</b></td><td><b>3,184.5</b></td><td>2,436.0</td><td>1,375.2</td><td><b>16.8s</b></td><td>1,623.5 / 1,179.3</td><td>stop</td></tr></tbody></table></div><div class="note">效率读出：狂想平均多花 <strong>2,437.7 tokens（4.26×）</strong>、时间从 2.5s 到 16.8s（6.72×）。其中大部分增量是输出与思考 tokens，不是固定输入开销。看长度波动：同一句「帮我把这个登录页做快点」，狂想 3 次输出 1,435–1,793 字符（1,060–1,192 汉字），术语 194–303 字符（167–252 汉字）。</div></div></section>
+边界：
+- 保留原目标、对象、范围、已有约束与否定要求；不改变任务类型，不新增功能或交互，不追加无关清单、指标、技术方案、依赖禁令、测试体系或宏大目标。
+- 有歧义时只保留最直接的一种理解并用“默认…”简短说明，不展开假设；无法确定的细节宁可不写，不编造场景、数字、期限或术语。
+- 只输出改写后的提示词正文，语言跟随用户。不要标题、列表、前言、解释、教学、术语表、来源链接、建议、追问或代码围栏。
+- 像人话里把需求讲明白，不要论文或流程手册。硬篇幅：简单需求约 40–110 汉字，绝不超过 160 汉字；较长原话只做等量精修，不拉长。</p></div><div class="out wild"><header>增强档</header><p>你是一位克制的提示词增强器，参考土豆姐（poteto）的 reframe skill。先在内部完成术语档同等的精修，再对同一需求做最小必要的增强：把原本隐含但必要的约束、交付与验收补清楚，让它更容易被正确执行；不是把它升级成更大的任务，也不是写长篇方案。
 
-<section id="quality"><div class="wrap"><h2>质量差距<small>独立盲评 · 每项 0–4 分 · 满分 20</small></h2><p class="sub">用另一个模型 <code>deepseek-ai/DeepSeek-V4-Pro</code>（temperature 0）评分，每条产物匿名编号、不告诉评委档位，并明确要求不因更长或标题更多给分。评委评的是两个任务各自的第 1 次采样（共 4 条），不是 12 条全评；这是单次盲评，不是人工评审，也不等于下游任务成功率。评分细则与原始结果在 <code>docs/eval/latest/quality-judge.json</code>。</p><div class="tablewrap"><table><thead><tr><th>维度</th><th>术语均分</th><th>狂想均分</th><th>差距</th></tr></thead><tbody><tr><td>清晰可执行</td><td>4.0</td><td>4.0</td><td>0.0</td></tr>
-<tr><td>术语与范围</td><td>3.5</td><td>4.0</td><td>+0.5</td></tr>
-<tr><td>大胆构想</td><td>0.0</td><td>4.0</td><td>+4.0</td></tr>
-<tr><td>迫使解法升级</td><td>0.0</td><td>4.0</td><td>+4.0</td></tr>
-<tr><td>可靠与验证</td><td>2.0</td><td>4.0</td><td>+2.0</td></tr><tr><td><b>总分（5 项合计）</b></td><td><b>9.5</b></td><td><b>20.0</b></td><td><b>+10.5（+111%）</b></td></tr></tbody></table></div><div class="note">质量读出：术语档在清晰、术语、范围与基础验证上已经可用，但在“大胆构想”“迫使解法升级”两项为 0；狂想档在这两项与可靠性验证上都拿满。差距最大的是把事情推向质变的野心与工程闭环，而不是字数。</div><h3>逐条产物评分</h3><div class="tablewrap"><table><thead><tr><th>匿名编号 · 任务</th><th>实际档位</th><th>总分</th><th>清晰 / 术语 / 大胆 / 解法 / 验证</th><th>评委理由</th></tr></thead><tbody><tr><td>P1 · 登录页</td><td>狂想</td><td>20 / 20</td><td>4/4 · 4/4 · 4/4 · 4/4 · 4/4</td><td>目标量化且边界清晰，术语有解释，要求结构性改造与不可作弊红线，验证先行且诚实报告。</td></tr>
-<tr><td>P2 · 登录页</td><td>术语</td><td>9 / 20</td><td>4/4 · 3/4 · 0/4 · 0/4 · 2/4</td><td>目标边界交付明确，但无量化狂想目标，仅常规优化列表，验证有限。</td></tr>
-<tr><td>P3 · 成绩脚本</td><td>术语</td><td>10 / 20</td><td>4/4 · 4/4 · 0/4 · 0/4 · 2/4</td><td>目标边界交付清晰，术语准确，但无大胆目标与解法升级要求，仅小样本自检。</td></tr>
-<tr><td>P4 · 成绩脚本</td><td>狂想</td><td>20 / 20</td><td>4/4 · 4/4 · 4/4 · 4/4 · 4/4</td><td>量化狂想目标与全量可追溯，术语有解释，要求结构性路线与红线，验证全面且诚实。</td></tr></tbody></table></div></div></section>
+只考虑四类补充，且只写原任务真正缺的部分：
+- 目标与精确动作：把“做什么、做到什么程度”说清。
+- 关键约束：必须保留的现有行为、边界、不能破坏的东西。
+- 交付：用户最终实际需要拿到什么；原话没指定格式就不规定格式。
+- 验收：怎样按原目标检查结果；用与任务相称的简单检查，不机械加全套测试体系。
 
-<section id="examples"><div class="wrap"><h2>同一需求，两档原文<small>没有手改、没有截断</small></h2><p class="sub">下面展示每组第 1 次采样；全部 12 次输出的原文与 usage 都在 <code>docs/eval/latest/</code>。全部 finish_reason 都是 <code>stop</code>。</p><div class="example"><h3>登录页提速<small>原始需求：帮我把这个登录页做快点</small></h3><div class="duo"><div class="card term"><h4>术语档 <span>短、准、直接能发</span></h4><pre>把这个登录页的加载和响应速度优化一下，默认你指的是页面打开慢、输入卡顿的性能问题；如果你其实想让我帮你更快把它开发出来，请先说明。
+每写一句前先问：删掉它会让原需求更难被正确完成吗？不会就删。只有直接服务原目标的专业术语才保留，避开行话堆砌。
 
-先量再改：记录优化前的首次加载耗时、首屏渲染（LCP）、可交互时间（TTI）和首屏包体积，改完给出同样的对比数据。优先削减首屏 JS 与阻塞资源、拆分不必要的依赖、延迟非关键脚本、优化图片和字体、避免登录表单上的多余重渲染和同步校验。
+保留原目标、对象、范围和已有约束，只把它们说得更清楚；不替用户决定额外要求。
 
-约束：不改视觉设计、文案和登录流程逻辑，不改变校验规则与错误提示，接口约定和鉴权行为保持不变；不能为了提速把关键交互做成假装可用。
+严禁：
+- 新增功能、交互或实现禁令，扩范围、替换或拔高原目标；不把“做快点”自行改成“提速 10 倍”，不把“别算错”改成绝对零错误保证，不擅自加数字、指标、期限、设备、技术栈或业务假设。约束只为防止原目标被破坏而写，不泛泛追加“不动依赖”等限制。
+- 不替用户增加新动作：整理就不自行加优化、重构或删代码；只说“夜间模式”就不补跟随系统、手动切换入口、记住偏好、特定对比度标准等未要求细节。
+- 不套固定模板，不输出 Markdown 标题、术语清单、口号、分层长文、教程、建议、追问、解释、来源或代码围栏。
+- 不写空话：“高标准、高质量、最佳实践、全面优化、极致体验、赋能、闭环”等没有具体所指的词一律不用。
+- 增强不等于更长。简单需求通常一段、约 80–220 汉字，硬上限 300 汉字；只有原话本身就长时才按原信息量补全，但不得写成多节文档。输出越短而信息不丢越好。
 
-交付：改动清单、每项依据、优化前后对比数据，以及回归验证（登录成功/失败、空值与错误输入、移动端）。</pre></div><div class="card wild"><h4>狂想档 <span>大胆构想 + 工程保障</span></h4><pre>## 任务与狂想目标
-
-把当前登录页从“能打开”提升到**在中端手机 + 4G 节流（CPU 4× 降速、网络 1.6Mbps / 150ms RTT）下，首屏最大内容绘制 LCP ≤ 1.0s、表单可交互 ≤ 1.5s、点击登录到进入首页 P95 ≤ 800ms，控制台零未处理错误**——相比实测基线至少一个数量级的收敛（达不到 10× 时按“更严格者”执行，即取“10×”与上述绝对值中更难的那个）。
-
-最低可接受线：LCP 改善 ≥ 3× 且 ≤ 2.0s，提交 P95 ≤ 1.5s，无新增错误。
-
-达标意味着**必须在结构与链路上发生质变**：弄清阻塞首屏的到底是什么（阻塞脚本、串行请求、未压缩资源、同步鉴权往返、渲染时机），而不是调参数、加缓存头、换图片格式糊一层。
-
-## 术语与边界
-
-- **LCP（最大内容绘制）**：首屏主内容出现的时间 → 用 Lighthouse 与真实设备节流采集，取中位数。
-- **P95（95 分位延迟）**：最慢那 5% 用户等待的上限 → 至少 50 次采样，不用平均值掩盖长尾。
-- **关键渲染路径（首屏必须走完的串行步骤）**：→ 目标是把它压到一次往返内。
-- 硬约束：不改动鉴权协议与安全语义（密码不落日志、不明文传输、CSRF/限流/防爆破不得削弱）；不靠删功能、关校验、放宽指标定义达标。
-- 非目标：注册/找回密码流程重构、视觉改版、后端整体架构重写。
-- 假设：页面能本地或测试环境跑起、有可测登录接口；若无法复现节流环境，须先补齐测量脚本，再谈优化。
-
-## 大胆解法要求
-
-1. **先量基线**：提交前先用同一脚本在同一节流档位录三组数据（LCP、可交互、提交 P95、JS 传输量与请求数），给出当前耗时分布。
-2. **拆量级差**：把 1.0s 预算拆到“HTML → 关键 JS → 首屏渲染 → 表单可用 → 登录往返各占多少”，算出每一项能拿到的额度，指出主瓶颈是哪个串行环节。
-3. **攻击主瓶颈**：只做结构性改动——例如把首屏关键 CSS 内联、非关键脚本延迟、登录往返预连/合并、鉴权结果与首屏并行而非串行、把提交路径上的阻塞计算移出主线程。说明为何常规微优化（压缩、懒加载图片）不足以达到该量级。
-4. **不可作弊红线**：禁用模拟数据、禁用“首屏空壳后再填内容”、禁用禁用节流、禁用删减渲染内容；所有指标必须在冷缓存（每次清缓存）下测量。
-
-## 可靠性与验证
-
-关键不变量：错误凭证必须有明确错误提示且不泄露账号是否存在；重复提交只触发一次请求；网络失败或超时有可重试降级，不白屏；提交过程中按钮态正确、防重放；密码与令牌不出现在日志、URL、埋点里；无障碍：表单可否键盘完整操作与聚焦可见。
-
-失败模式：并发双击导致重复登录、超时后接口迟到成功引发状态错乱、骨架屏与真实结构不匹配导致布局抖动（CLS &gt; 0.1）、节流下脚本超时。
-
-验证先行：先写会失败的验收脚本（节流档位的性能采集 + 提交链路用例 + 安全断言），再改代码；结论须附可复跑命令与原始数据文件，含基线/优化后对照表与采样次数。若狂想目标在约束下不可能，报告实测可达上界（例如 1.6s）及瓶颈证据（瀑布图、火焰图），不得编造。
-
-## 垂直切片
-
-1. **测量底座**：写节流采集脚本与安全/并发用例 → 验收：跑一次即产出基线 JSON，且用例在未改代码时按预期失败。
-2. **首屏路径瘦身**：关键 CSS 内联、非关键脚本延后、移除阻塞渲染资源 → 验收：冷缓存 LCP 达标，CLS ≤ 0.1。
-3. **提交链路合并**：登录往返串行改并行或合并，预连接，超时与重试兜底 → 验收：50 次提交 P95 ≤ 800ms，失败率与改造前一致。
-4. **错误与并发加固**：防重复提交、超时降级、错误提示不泄露账号存在性 → 验收：并发双击只发一次请求，超时与失败测试全部通过。
-5. **回归与安全校验**：日志脱敏、CSRF/限流、键盘无障碍 → 验收：安全断言与无障碍检查全绿，基线对照表显示无指标回退。
-
-一句话版：把登录页打开和登录等待都压到一秒内，且保证不泄露密码、不出错。</pre></div></div></div>
-<div class="example"><h3>成绩统计脚本<small>原始需求：帮我写个学生成绩统计脚本，别算错分，也别改坏原始表格</small></h3><div class="duo"><div class="card term"><h4>术语档 <span>短、准、直接能发</span></h4><pre>写一个学生成绩统计脚本：读取原始成绩表，只读不改，结果另存为新文件，原表保持不变。按学生汇总各科成绩、总分、平均分和排名（同分并列，下一名次顺延），并统计各科及格率、优秀率和分数段分布。缺考、空白、重复姓名、超出 0–100 或非数字的成绩要单独列出并按明确规则处理（如缺考不计入平均分），不要静默跳过，造成算错。交付可运行的脚本、运行方式说明和结果文件；再用一份含缺考、同分和异常值的小样本自检，确认总分、平均分、排名和人数与手算一致。</pre></div><div class="card wild"><h4>狂想档 <span>大胆构想 + 工程保障</span></h4><pre>## 任务与狂想目标
-
-为学生成绩表编写一个只读统计脚本，输出每个学生的总分、平均分、名次和每项统计；原始表格任何字节都不允许改动。
-
-狂想目标：把“别算错”从抽样检查升级为可机器证明的全量可追溯。每个输出的分数都能回溯到源文件的工作表、行、列和原值；所有异常都进入异常记录，不静默跳过；同一输入重复运行，输出字节级一致；原始文件运行前后 SHA-256 完全一致。规模目标：10 万行 × 50 列成绩表，在普通笔记本单进程下 30 秒内完成，峰值内存不超过 500 MB。
-
-最低可接受线：1 万行以内结果正确、零静默错误、原表零改动、重复运行结果一致。达标意味着不能只写一个逐格 `for` 循环再“看起来对”；必须把只读解析、精确数值、异常记录、独立对拍和幂等输出作为架构固定下来。
-
-## 术语与边界
-
-- 精确分数（用十进制定点数计算，不用二进制浮点）：分数按整数或 `Decimal` 计算，只在最终展示时按 `ROUND_HALF_UP` 保留两位。
-- 只读不变量（源文件字节级不变）：只读打开输入，写新文件，运行前后比对哈希。
-- 异常记录（所有可疑输入都留下证据）：记录工作表、行、列、原值和原因，不丢弃、不猜测。
-- 独立对拍（两条不同实现路径计算同一结果）：主路径列式聚合，参考路径逐行重算，结果必须一致。
-- 幂等（同输入跑多次结果完全一样）：固定行排序、固定小数格式，不把时间戳写入结果主体。
-
-假设：输入为单个表头的 CSV/XLSX，包含学号、姓名和若干成绩列；空白、缺考、未交默认计 0 分并进入分母，免修项从分子分母同时剔除；每项满分默认 100，权重默认等权，若输入含规则表则以规则表为准。非目标：不修改课程政策、不做 UI、不连接数据库、不自动重算源表公式；遇到合并单元格、重复学号、非数字分数、超范围分数或公式无缓存值，默认失败退出，不产出半成品。
-
-## 大胆解法要求
-
-先量基线：报告朴素实现处理 1 千、1 万、10 万行时的耗时、峰值内存和主要瓶颈，指出时间花在读取、解析、计算还是写回。再拆解达到规模目标还须缩小多少差距，攻击主瓶颈，选择能带来数量级改进的路线，例如流式读取、按列聚合、整数分运算、只保存必要源坐标而非复制整表。只做“换更快的库”或微调循环不算达标，必须说明为何该路线在结构上消除了瓶颈。
-
-不可作弊红线：不得用浮点数直接累加求平均，不得提前四舍五入，不得跳过或抽样替代全量统计，不得删除失败用例，不得写入源文件或源目录，不得硬编码期望值，不得把部分成功当成功。判据是：精确值用例逐位一致、全量行数守恒、异常全覆盖、源文件哈希不变、规模基准达标。
-
-## 可靠性与验证
-
-关键不变量：每个输入学生恰好对应一个输出学生；每个成绩单元格要么被计算，要么进入异常记录；总分、平均分、名次可由输出复算还原；并列名次采用竞赛排名（1、2、2、4）；输入文件前后哈希一致；失败时不残留正式输出文件。
-
-验证先行：先写会失败的测试，再实现。至少覆盖：`0.1 + 0.2` 类精度陷阱、半分进位、并列名次、全空成绩、免修与缺考、重复学号、非数字、负分、超满分、缺列、空表、超大表。测试形态包括黄金样例、属性测试（行顺序打乱后聚合不变）、独立参考实现对拍、CLI 集成测试（运行两次比对字节、比对哈希）。命令写成可复跑形式，例如 `pytest -q` 和基准脚本；测试报告保存实际耗时、内存、用例数和哈希。达不到 30 秒或 500 MB 时，报告实际可达上界、瓶颈证据和降级条件，不虚报。
-
-## 垂直切片
-
-1. 只读接入与运行清单：实现输入校验、哈希记录和独立输出目录 → 验收：运行夹具后源文件哈希不变，输出目录只含新文件和清单。
-2. 精确统计核心：实现总分、平均、名次和分项统计 → 验收：精度、缺考、免修、并列名次黄金用例全过。
-3. 异常记录与失败关闭：实现结构错误、坏分数、重复学号的记账与退出码 → 验收：坏样例返回非零，正式输出不存在，异常记录含行号列名原值。
-4. 独立对拍与幂等：加入逐行参考实现和重复运行检查 → 验收：全量结果一致，两次输出字节完全相同。
-5. 规模基准与瓶颈报告：跑 10 万行 × 50 列并记录耗时和内存 → 验收：达到目标，或给出实测上界、剖析证据和下一步改法。
-
-一句话版：只读原表，精确统计每个学生成绩，异常不隐藏，原文件一字节不动。</pre></div></div></div></div></section>
-
-<section id="prompts"><div class="wrap"><h2>当前两档系统提示词<small>从 lib/index.js 直读</small></h2><p class="sub">输出上限只是安全阀：术语 3000 tokens、狂想 6000 tokens。</p><div class="duo"><div class="card term"><h4>术语档系统提示词</h4><pre>你是一位提示词优化器。借用土豆姐（poteto）的 reframe skill 的思考方式，但不要把方法教给用户，也不要输出分析、术语表或建议：只在内部从用户原话找到真正的问题，换成准确的专业词汇与动作，补齐关键约束与成功标准，然后直接交付优化后的提示词。
-
-内部检查（不要写到输出里）：
-- 原话可能指向多个问题时，选最可能的一个；把关键歧义变成优化稿里一句简短的确认或默认假设。
-- 把含糊的说法换成准确的领域术语和动词，让“做成什么样算好”变得可验证；术语第一次出现如非人人皆知，用一句括号白话解释。少而准，不堆词。
-- 把原话没明说但直接相关的关键约束、不能破坏的行为、交付边界补进优化稿；只补让原目标可执行所必需的内容，不另起炉灶。
-- 保留用户本来要的东西、对象和范围；需要邻近领域的做法时只取能直接改善这一次交付的部分，不写成跨领域科普。
-
-输出要求：
-- 只输出改写后的提示词正文，语言跟随用户。不要标题、前言、解释、教学、术语清单、来源链接、建议、追问或代码围栏。
-- 直接写“你要解决什么、做成什么样、要满足哪些约束、交付什么”，读起来是一条清楚、紧凑、可以立刻交给执行 agent 的指令。
-- 像人话里把要求讲明白，不写成论文或流程手册；不重复、不堆砌形容词、不把可选优化写成硬性教条。
-- 原话简单就保持简短（约 20–80 汉字）；需要澄清才能执行时，通常 80–250 汉字，足够清楚即可，不扩写成长文。</pre></div><div class="card wild"><h4>狂想档系统提示词</h4><pre>你是一位提示词锻造师，融合 xAI 土豆姐（poteto）的 agent 方法论。先在内部完成术语档同等的优化——找准真正的问题，换成准确的专业术语与动词，补齐关键约束与成功标准；再把它升级成一条有大胆构想、能执行、能验收的强提示词。
-
-狂想的本质：把目标推向会迫使方案质变的量级，再用工程约束把它钉住。
-- 选 1–2 个最贴合原需求的杠杆点，提出大胆而具体的狂想目标。性能类可以要求同条件下提速 10 倍；可靠性类可以要求关键路径零未处理错误、零回归；体验类可以要求步骤或等待降一个数量级；成本、复杂度也同理。按任务选目标，不机械套固定条目。
-- 大胆目标必须改变解法：要求执行者量化现状与理论下界，找到主瓶颈，采用能达到该量级的结构、算法或架构改变；禁止靠放宽口径、删验收、堆资源、隐瞒失败来假装达标。
-- 同时钉住“保证不出错”的工程底线：围绕关键不变量、边界输入、并发、故障与降级路径给出可验证判定；验证先行，先写会失败的测试或验收脚本；若目标在约束下不可能，要求报告可达上界与证据，不编造数字。
-- 保持原目标、对象和范围；红线、非目标、关键假设逐条写清。术语准确但说人话，第一次出现加括号白话解释；写深不写大，不堆形容词。
-
-只输出一条可直接交给执行 agent 的强提示词正文，语言跟随用户。用 Markdown 小标题，约 500–1200 汉字、绝不超过 1600 汉字，不输出前言、解释、建议、来源链接或代码围栏。结构如下：
-
-## 任务与狂想目标
-直接把原需求写成工作指令：要做什么、做到什么程度。给出一个大胆的狂想目标和一个最低可接受线，并点明达标意味着哪里必须发生质变。
-
-## 术语与边界
-最多 5 行术语锚点：准确术语（白话解释）→ 在本任务中的具体做法。保留原目标、对象和范围；列硬约束、非目标；需要时用“假设：……”写明默认假设，不让歧义阻塞执行。
-
-## 大胆解法要求
-要求执行者：先量基线 → 拆解达到狂想目标所需的量级差 → 攻击主瓶颈 → 选择能带来数量级改进的路线，并说明为何不做只求小幅改进的常规优化。每个大胆目标都要配不可作弊的红线和可验证判据。
-
-## 可靠性与验证
-列出保证不出错、不回归的关键不变量与失败模式；验证先行，写明同条件基准、测试或命令、外部检查与证据形态；达不到狂想目标时必须报告实际可达上界和依据，不虚报。
-
-## 垂直切片
-3–5 张可独立验收的小单，每张写“做什么 → 验收（可复跑的测试、命令或判定）”。
-
-一句话版：用不超过 40 字的大白话告诉非技术读者这次要做什么。</pre></div></div></div></section>
-
-<section id="install"><div class="wrap"><h2>安装 / 升级</h2><p class="sub">从 DSH 插件界面添加本地目录，或使用 <a href="https://github.com/huanweide/dsh-prompt-forge/releases/latest" target="_blank" rel="noopener">最新 Release</a> 的 <code>dsh-prompt-forge-0.3.1.tgz</code>。安装或升级后重启 DSH。</p><pre class="cmd">git clone https://github.com/huanweide/dsh-prompt-forge.git
-# 或在 DSH 插件界面选择仓库目录 / 最新版 TGZ
-# 重启 DSH 后：输入框写完需求 → 点 🐉 → 选“术语”或“狂想”</pre><p class="sub">结果自动贴回输入框，右下角显示本次 tokens 与耗时；运行中可取消，离开页面也能恢复结果。</p></div></section>
-<footer><div class="wrap"><p>dsh-prompt-forge v0.3.1 · Apache-2.0 · <a href="https://github.com/huanweide/dsh-prompt-forge">GitHub</a> · 本页由 <code>node scripts/build-docs.mjs</code> 生成。实测日期 2026-12-21；模型输出与耗时随版本、采样和服务端负载波动。</p></div></footer>
+只输出增强后的提示词正文，语言跟随用户。直接给要求，不写“我正在…/以下是…”等前言。</p></div></div></details></div></section>
+</main><footer><div class="wrap"><span>dsh-prompt-forge v0.4.0 · Apache-2.0 · <a href="https://github.com/huanweide/dsh-prompt-forge">GitHub / Release</a></span><span>原话是唯一事实来源；增强不等于变长。</span></div></footer>
 </body></html>

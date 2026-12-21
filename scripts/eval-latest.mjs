@@ -1,6 +1,6 @@
 /**
  * 用真实 API 重跑当前版本对比：与 lib/index.js 的 forgeOnce 保持一致——
- * term temperature 0.3 / wild 0.75，maxTokens 取 OUTPUT_BUDGET，user 只传 frameUserPrompt(一句原话)。
+ * term temperature 0.2 / wild 0.5，maxTokens 取 OUTPUT_BUDGET，user 只传 frameUserPrompt(一句原话)。
  * 每个任务每档采样 3 次，全部原始输出与 usage 写入 docs/eval/latest/。
  * 密钥优先取环境变量 SILICONFLOW_API_KEY，其次本机 ~/.dsh/.credentials.yaml；不写入任何文件。
  */
@@ -24,11 +24,13 @@ function readKey() {
 }
 const key = readKey();
 const MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash';
-const TEMPERATURE = { term: 0.3, wild: 0.75 };
+const TEMPERATURE = { term: 0.2, wild: 0.5 };
 const REPEATS = 3;
 const tasks = [
   { id: 'login', raw: '帮我把这个登录页做快点' },
   { id: 'grades', raw: '帮我写个学生成绩统计脚本，别算错分，也别改坏原始表格' },
+  { id: 'script', raw: '帮我把这个脚本整理一下，看着太乱了' },
+  { id: 'dark', raw: '帮我给博客加个夜间模式，别改现有布局，手机也要能用' },
 ];
 const levels = ['term', 'wild'];
 const all = [];

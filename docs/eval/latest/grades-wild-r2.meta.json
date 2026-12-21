@@ -6,18 +6,18 @@
   "file": "grades-wild-r2.md",
   "run": 2,
   "repeats": 3,
-  "elapsedMs": 13245,
-  "chars": 1371,
-  "cjk": 1060,
-  "lines": 24,
+  "elapsedMs": 4691,
+  "chars": 121,
+  "cjk": 110,
+  "lines": 1,
   "finish": "stop",
-  "temperature": 0.75,
-  "maxTokens": 6000,
+  "temperature": 0.5,
+  "maxTokens": 2400,
   "usage": {
-    "promptTokens": 754,
-    "completionTokens": 2075,
-    "totalTokens": 2829,
-    "reasoning": 1164
+    "promptTokens": 593,
+    "completionTokens": 609,
+    "totalTokens": 1202,
+    "reasoning": 535
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

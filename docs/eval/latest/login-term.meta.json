@@ -6,18 +6,18 @@
   "file": "login-term.md",
   "run": 1,
   "repeats": 3,
-  "elapsedMs": 3083,
-  "chars": 303,
-  "cjk": 252,
-  "lines": 7,
+  "elapsedMs": 1696,
+  "chars": 52,
+  "cjk": 48,
+  "lines": 1,
   "finish": "stop",
-  "temperature": 0.3,
-  "maxTokens": 3000,
+  "temperature": 0.2,
+  "maxTokens": 1200,
   "usage": {
-    "promptTokens": 450,
-    "completionTokens": 372,
-    "totalTokens": 822,
-    "reasoning": 191
+    "promptTokens": 491,
+    "completionTokens": 94,
+    "totalTokens": 585,
+    "reasoning": 65
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

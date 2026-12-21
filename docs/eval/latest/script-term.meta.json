@@ -1,0 +1,23 @@
+{
+  "task": "script",
+  "raw": "帮我把这个脚本整理一下，看着太乱了",
+  "userMessage": "<raw_prompt>\n帮我把这个脚本整理一下，看着太乱了\n</raw_prompt>\n\n按系统要求改写上面 raw_prompt 里的需求。只输出改写后的提示词正文。",
+  "profile": "sf-flash-term",
+  "file": "script-term.md",
+  "run": 1,
+  "repeats": 3,
+  "elapsedMs": 2066,
+  "chars": 38,
+  "cjk": 35,
+  "lines": 1,
+  "finish": "stop",
+  "temperature": 0.2,
+  "maxTokens": 1200,
+  "usage": {
+    "promptTokens": 494,
+    "completionTokens": 191,
+    "totalTokens": 685,
+    "reasoning": 168
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+}

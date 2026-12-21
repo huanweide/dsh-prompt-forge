@@ -6,18 +6,18 @@
   "file": "login-wild-r3.md",
   "run": 3,
   "repeats": 3,
-  "elapsedMs": 15362,
-  "chars": 1435,
-  "cjk": 1060,
-  "lines": 35,
+  "elapsedMs": 4692,
+  "chars": 109,
+  "cjk": 102,
+  "lines": 1,
   "finish": "stop",
-  "temperature": 0.75,
-  "maxTokens": 6000,
+  "temperature": 0.5,
+  "maxTokens": 2400,
   "usage": {
-    "promptTokens": 743,
-    "completionTokens": 2436,
-    "totalTokens": 3179,
-    "reasoning": 1488
+    "promptTokens": 582,
+    "completionTokens": 656,
+    "totalTokens": 1238,
+    "reasoning": 591
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

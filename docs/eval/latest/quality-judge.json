@@ -1,7 +1,7 @@
 {
   "judge": "deepseek-ai/DeepSeek-V4-Pro",
   "temperature": 0,
-  "rubric": "你是严格的提示词质量评测员。以下有 4 条匿名提示词，分别对应两个原始需求。只评提示词本身，不评用户原话；不要因为更长、更多术语或更多标题就给分，也不要因为短就扣分。完全按证据打分。\n\n评分维度（每项 0–4 分，整数）：\n- clarity_actionability 清晰可执行：目标、边界、交付和下一步是否明确，执行者能否直接照做。\n- terminology_scope 术语与范围：专业术语是否准确、必要处是否有白话解释，是否保留原目标/对象/范围。\n- bold_vision 大胆构想：是否给出超越常规改进的量化或硬性狂想目标（如 10 倍提速、零未处理错误/零回归等），且贴合任务。\n- solution_force 迫使解法升级：大胆目标是否配套要求质疑旧假设、改造瓶颈/架构/算法，并设不可作弊红线；不是只喊口号。\n- robustness_verification 可靠与验证：是否有关键不变量、边界/失败场景、同条件基线、可复跑测试或验收证据，并诚实处理达不到目标的情况。\n\n只返回严格 JSON（不要 Markdown 代码块），形如 {\"items\":[{\"id\":\"P1\",\"scores\":{\"clarity_actionability\":0,\"terminology_scope\":0,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":0},\"reason\":\"不超过60字\"}]}。必须包含 P1–P4。",
+  "rubric": "你是严格的提示词改写评测员。下面每个原始需求配有几条匿名改写稿。只评改写稿是否更好服务原话，不猜作者、不看长度偏好。不要因为更长、标题更多、术语更密或要求更多就给高分；也不要因为简短就扣分。\n\n五个维度，每项整数 0–4：\n- intent_fidelity 原意忠实：是否只增强原需求，保留目标、对象、范围、已有限制；有没有擅自增加功能、动作、场景、数字、指标或把任务拔高。4=完全忠于原话；0=明显换题或严重加戏。\n- term_precision 术语精准：专业术语、动词是否准确必要且易懂；不是堆大词、黑话或同义反复。\n- useful_enrichment 有效补全：新增的约束、交付、验收是否直接服务原目标、必要且有用。注意：术语档只负责精修、增强档负责适度补全，按各自定位评；不要求术语档加清单，也不奖励增强档堆内容。\n- concision 精简克制：是否无空话、套话、重复、模板化长文，篇幅与原话相称。短而清楚得高分；为显得专业而扩写扣分。\n- executability 可执行验收：动作、交付、检查是否足够明确，执行者能照做；同时不过度规定原话未要求的实现细节。\n\n只返回严格 JSON（不要 Markdown 代码块），形如 {\"items\":[{\"id\":\"P1\",\"scores\":{\"intent_fidelity\":0,\"term_precision\":0,\"useful_enrichment\":0,\"concision\":0,\"executability\":0},\"reason\":\"不超过70字\"}]}。必须包含 P1、P2、P3、P4、P5、P6、P7、P8。",
   "mapping": {
     "P1": [
       "login",
@@ -18,19 +18,36 @@
     "P4": [
       "grades",
       "wild"
+    ],
+    "P5": [
+      "script",
+      "wild"
+    ],
+    "P6": [
+      "script",
+      "term"
+    ],
+    "P7": [
+      "dark",
+      "term"
+    ],
+    "P8": [
+      "dark",
+      "wild"
     ]
   },
+  "scope": "每个任务的第一轮输出，共8条；效率含全部采样",
   "items": [
     {
       "id": "P1",
       "scores": {
-        "clarity_actionability": 4,
-        "terminology_scope": 4,
-        "bold_vision": 4,
-        "solution_force": 4,
-        "robustness_verification": 4
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 4,
+        "executability": 4
       },
-      "reason": "目标量化且边界清晰，术语有解释，要求结构性改造与不可作弊红线，验证先行且诚实报告。",
+      "reason": "将“做快点”具体为加载与交互提速，约束不改样式流程，交付说明和验收明确，无冗余。",
       "task": "login",
       "level": "wild",
       "total": 20
@@ -38,58 +55,114 @@
     {
       "id": "P2",
       "scores": {
-        "clarity_actionability": 4,
-        "terminology_scope": 3,
-        "bold_vision": 0,
-        "solution_force": 0,
-        "robustness_verification": 2
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 4,
+        "executability": 3
       },
-      "reason": "目标边界交付明确，但无量化狂想目标，仅常规优化列表，验证有限。",
+      "reason": "准确聚焦首屏加载耗时，简洁；但未给出交付或验证方式，可执行性略弱。",
       "task": "login",
       "level": "term",
-      "total": 9
+      "total": 19
     },
     {
       "id": "P3",
       "scores": {
-        "clarity_actionability": 4,
-        "terminology_scope": 4,
-        "bold_vision": 0,
-        "solution_force": 0,
-        "robustness_verification": 2
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 4,
+        "executability": 3
       },
-      "reason": "目标边界交付清晰，术语准确，但无大胆目标与解法升级要求，仅小样本自检。",
+      "reason": "忠实原话，只读约束和输出明确，简洁；但缺少核对准确性与原表不变的验收。",
       "task": "grades",
       "level": "term",
-      "total": 10
+      "total": 19
     },
     {
       "id": "P4",
       "scores": {
-        "clarity_actionability": 4,
-        "terminology_scope": 4,
-        "bold_vision": 4,
-        "solution_force": 4,
-        "robustness_verification": 4
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 4,
+        "executability": 4
       },
-      "reason": "量化狂想目标与全量可追溯，术语有解释，要求结构性路线与红线，验证全面且诚实。",
+      "reason": "具体化算分错误类型，交付与核对原表不变明确，补全直接服务目标。",
       "task": "grades",
       "level": "wild",
       "total": 20
+    },
+    {
+      "id": "P5",
+      "scores": {
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 4,
+        "executability": 4
+      },
+      "reason": "限定只改可读性并保持行为一致，交付与检查明确，无加戏。",
+      "task": "script",
+      "level": "wild",
+      "total": 20
+    },
+    {
+      "id": "P6",
+      "scores": {
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 4,
+        "executability": 3
+      },
+      "reason": "简洁准确，保持功能逻辑不变；但未说明交付和验收，可执行性略弱。",
+      "task": "script",
+      "level": "term",
+      "total": 19
+    },
+    {
+      "id": "P7",
+      "scores": {
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 4,
+        "executability": 3
+      },
+      "reason": "简洁忠实，深色外观和手机可用明确；但未说明入口与验收，可执行性略弱。",
+      "task": "dark",
+      "level": "term",
+      "total": 19
+    },
+    {
+      "id": "P8",
+      "scores": {
+        "intent_fidelity": 4,
+        "term_precision": 4,
+        "useful_enrichment": 4,
+        "concision": 3,
+        "executability": 4
+      },
+      "reason": "补全入口、显示、布局与手机验收，直接服务原需求；仅布局约束表述略有重复。",
+      "task": "dark",
+      "level": "wild",
+      "total": 19
     }
   ],
-  "raw": "{\"items\":[{\"id\":\"P1\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"目标量化且边界清晰，术语有解释，要求结构性改造与不可作弊红线，验证先行且诚实报告。\"},{\"id\":\"P2\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":3,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付明确，但无量化狂想目标，仅常规优化列表，验证有限。\"},{\"id\":\"P3\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付清晰，术语准确，但无大胆目标与解法升级要求，仅小样本自检。\"},{\"id\":\"P4\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"量化狂想目标与全量可追溯，术语有解释，要求结构性路线与红线，验证全面且诚实。\"}]}",
+  "raw": "{\"items\":[{\"id\":\"P1\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"将“做快点”具体为加载与交互提速，约束不改样式流程，交付说明和验收明确，无冗余。\"},{\"id\":\"P2\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"准确聚焦首屏加载耗时，简洁；但未给出交付或验证方式，可执行性略弱。\"},{\"id\":\"P3\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"忠实原话，只读约束和输出明确，简洁；但缺少核对准确性与原表不变的验收。\"},{\"id\":\"P4\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"具体化算分错误类型，交付与核对原表不变明确，补全直接服务目标。\"},{\"id\":\"P5\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"限定只改可读性并保持行为一致，交付与检查明确，无加戏。\"},{\"id\":\"P6\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"简洁准确，保持功能逻辑不变；但未说明交付和验收，可执行性略弱。\"},{\"id\":\"P7\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"简洁忠实，深色外观和手机可用明确；但未说明入口与验收，可执行性略弱。\"},{\"id\":\"P8\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":3,\"executability\":4},\"reason\":\"补全入口、显示、布局与手机验收，直接服务原需求；仅布局约束表述略有重复。\"}]}",
   "usage": {
-    "prompt_tokens": 3118,
-    "completion_tokens": 4667,
-    "total_tokens": 7785,
+    "prompt_tokens": 1040,
+    "completion_tokens": 6640,
+    "total_tokens": 7680,
     "completion_tokens_details": {
-      "reasoning_tokens": 4381
+      "reasoning_tokens": 6101
     },
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
     "prompt_cache_hit_tokens": 0,
-    "prompt_cache_miss_tokens": 3118
+    "prompt_cache_miss_tokens": 1040
   }
 }

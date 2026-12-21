@@ -1,0 +1,23 @@
+{
+  "task": "dark",
+  "raw": "帮我给博客加个夜间模式，别改现有布局，手机也要能用",
+  "userMessage": "<raw_prompt>\n帮我给博客加个夜间模式，别改现有布局，手机也要能用\n</raw_prompt>\n\n按系统要求改写上面 raw_prompt 里的需求。只输出改写后的提示词正文。",
+  "profile": "sf-flash-term",
+  "file": "dark-term-r2.md",
+  "run": 2,
+  "repeats": 3,
+  "elapsedMs": 599,
+  "chars": 32,
+  "cjk": 29,
+  "lines": 1,
+  "finish": "stop",
+  "temperature": 0.2,
+  "maxTokens": 1200,
+  "usage": {
+    "promptTokens": 500,
+    "completionTokens": 21,
+    "totalTokens": 521,
+    "reasoning": 21
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+}

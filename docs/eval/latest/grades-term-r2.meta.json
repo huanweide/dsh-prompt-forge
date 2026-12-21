@@ -6,18 +6,18 @@
   "file": "grades-term-r2.md",
   "run": 2,
   "repeats": 3,
-  "elapsedMs": 1964,
-  "chars": 228,
-  "cjk": 190,
-  "lines": 5,
+  "elapsedMs": 1322,
+  "chars": 33,
+  "cjk": 30,
+  "lines": 1,
   "finish": "stop",
-  "temperature": 0.3,
-  "maxTokens": 3000,
+  "temperature": 0.2,
+  "maxTokens": 1200,
   "usage": {
-    "promptTokens": 461,
-    "completionTokens": 191,
-    "totalTokens": 652,
-    "reasoning": 43
+    "promptTokens": 502,
+    "completionTokens": 20,
+    "totalTokens": 522,
+    "reasoning": 20
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

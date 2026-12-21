@@ -1,7 +1,7 @@
 {
   "name": "dsh-prompt-forge",
-  "version": "0.3.1",
-  "description": "提示词锻炉：两档都直接优化提示词。术语档用土豆姐（poteto）的 reframe 方法直接输出简洁、专业、可执行的优化稿；狂想档在术语基础上追求同条件提速 10 倍、零未处理错误等大胆构想，以不可作弊的红线、不变量、验证与证据把构想钉成可执行强提示词。",
+  "version": "0.4.0",
+  "description": "提示词锻炉：忠于原话的短改写，参考 xAI 土豆姐（poteto）的 reframe skill。术语档只把原话说准说清；增强档只补原目标直接必需的约束、交付与验收，不新增功能、不编指标、不写长文。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -44,7 +44,8 @@
     "reframe",
     "agent-skills",
     "prompt-optimization",
-    "bold-vision"
+    "faithful-rewrite",
+    "concise"
   ],
   "license": "Apache-2.0",
   "author": {
