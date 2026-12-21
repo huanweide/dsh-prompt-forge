@@ -1,0 +1,17 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+* { box-sizing: border-box; }
+body { padding: 6px; font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif; }
+.orb-btn {
+  position: relative; display: block; width: 64px; height: 64px; padding: 0; margin: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; touch-action: none;
+  filter: drop-shadow(0 6px 9px rgba(196, 74, 12, .36)); transition: transform .16s ease, filter .16s ease;
+}
+.orb-btn:hover { transform: translateY(-2px) scale(1.035); filter: drop-shadow(0 9px 13px rgba(196, 74, 12, .46)); }
+.orb-btn:active, .orb-btn.dragging { cursor: grabbing; transform: scale(.97); }
+.orb-btn:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e75d12; }
+.orb-btn img { position: relative; z-index: 2; display: block; width: 64px; height: 64px; border-radius: 50%; pointer-events: none; -webkit-user-drag: none; }
+.orb-btn::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(255, 146, 71, .62); animation: orb-breathe 2.6s ease-out infinite; pointer-events: none; }
+.orb-glow { position: absolute; inset: 1px; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 30% 24%, #ffd6ae, #f06a1d 55%, #c9430a); box-shadow: inset 0 0 0 2px rgba(255,255,255,.34); }
+.orb-dot { position: absolute; z-index: 3; right: 4px; bottom: 5px; width: 12px; height: 12px; border-radius: 50%; background: #22a473; border: 2px solid #fff8ef; box-shadow: 0 1px 3px rgba(40, 24, 10, .25); }
+@keyframes orb-breathe { 0% { transform: scale(.98); opacity: .78; } 70% { transform: scale(1.14); opacity: 0; } 100% { transform: scale(1.14); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .orb-btn::before { animation: none; } .orb-btn { transition: none; } }

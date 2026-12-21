@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.cache/
+.e2e-runs/
+*.bak
+*.log

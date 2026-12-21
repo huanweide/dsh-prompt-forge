@@ -1,0 +1,132 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { SessionState } from '../session.mjs'
+
+const clock = () => { let t = 1000; return () => (t += 10) }
+const done = (s, id, text, level = 'term') => s.completeGeneration(id, { text, elapsedMs: 123, model: 'mock-model', usage: { totalTokens: 50 }, level })
+
+test('原输入永不被结果覆盖：撤销回到逐字相同的草稿（含空白与 emoji）', () => {
+  const s = new SessionState({ now: clock() })
+  const original = '  帮我把这个登录页\n做快点 🚀  '
+  s.setDraft(original)
+  s.beginGeneration({ level: 'term', requestId: 'r1' })
+  done(s, 'r1', '术语输出')
+  assert.equal(s.draft, original)
+  assert.equal(s.resultText, '术语输出')
+  assert.equal(s.activeVersion.label, 'v1')
+  const out = s.undo()
+  assert.equal(out.changed, true)
+  assert.equal(out.text, original)
+  assert.equal(s.resultText, original)
+  assert.equal(s.draft, original)
+  assert.equal(s.originalInput, original)
+  assert.equal(s.cursor, -1)
+  assert.equal(s.versions.length, 1)
+  assert.equal(out.target.kind, 'original')
+  assert.equal(s.snapshot().canRedo, true)
+  assert.equal(s.snapshot().canUndo, false)
+})
+
+test('撤销到上一版结果，再撤销到原输入，重做按同一时间线恢复', () => {
+  const s = new SessionState({ now: clock() })
+  s.setDraft('原始需求')
+  s.beginGeneration({ level: 'term', requestId: 'r1' }); done(s, 'r1', '术语版', 'term')
+  s.beginGeneration({ level: 'wild', requestId: 'r2' }); done(s, 'r2', '增强版', 'wild')
+  assert.equal(s.versions.length, 2)
+  assert.equal(s.cursor, 1)
+  assert.equal(s.undo().text, '术语版')
+  assert.equal(s.cursor, 0)
+  assert.equal(s.undo().text, '原始需求')
+  assert.equal(s.cursor, -1)
+  assert.equal(s.undo().changed, false)
+  assert.equal(s.redo().text, '术语版')
+  assert.equal(s.redo().text, '增强版')
+  assert.equal(s.redo().changed, false)
+  assert.equal(s.draft, '原始需求')
+  assert.equal(s.versions.length, 2)
+})
+
+test('从旧版本重新生成会分叉：保留到当前版本并丢掉失效的重做分支', () => {
+  const s = new SessionState({ now: clock() })
+  s.setDraft('A')
+  s.beginGeneration({ level: 'term', requestId: 'r1' }); done(s, 'r1', 'T1')
+  s.beginGeneration({ level: 'wild', requestId: 'r2' }); done(s, 'r2', 'W1', 'wild')
+  s.undo()
+  s.beginGeneration({ level: 'term', requestId: 'r3' }); done(s, 'r3', 'T2')
+  assert.deepEqual(s.versions.map((v) => v.text), ['T1', 'T2'])
+  assert.equal(s.cursor, 1)
+  assert.equal(s.redo().changed, false)
+  assert.equal(s.draft, 'A')
+})
+
+test('已有输入时唤醒不覆盖原稿；空稿时才从剪贴板带入', () => {
+  const s = new SessionState({ now: clock() })
+  assert.equal(s.bootstrapFromClipboard('剪贴板原话'), true)
+  assert.equal(s.draft, '剪贴板原话')
+  s.setDraft('我手打的内容')
+  assert.equal(s.bootstrapFromClipboard('剪贴板换成了别的东西'), false)
+  assert.equal(s.draft, '我手打的内容')
+  assert.equal(s.originalInput, null)
+  assert.equal(s.resultText, null)
+  assert.equal(s.beginGeneration({ level: 'term', requestId: 'r1' }).baseText, '我手打的内容')
+  assert.equal(s.draft, '我手打的内容')
+  assert.equal(new SessionState().bootstrapFromClipboard('   \n\t'), false)
+})
+
+test('失败、过期请求、取消都只清忙碌，不追加版本也不改原稿', () => {
+  const s = new SessionState({ now: clock() })
+  s.setDraft('别丢我')
+  s.beginGeneration({ level: 'wild', requestId: 'r1' })
+  assert.equal(s.failGeneration('r1', { code: 'network_error', message: '断网' }), true)
+  assert.equal(s.busy, false)
+  assert.equal(s.versions.length, 0)
+  assert.equal(s.lastError.code, 'network_error')
+  assert.equal(s.draft, '别丢我')
+  assert.equal(s.completeGeneration('r1', { text: '迟到' }), null)
+  s.beginGeneration({ level: 'term', requestId: 'r2' })
+  assert.equal(s.completeGeneration('r1', { text: '过期的' }), null)
+  assert.equal(s.completeGeneration('r2', { text: '有效的' }).text, '有效的')
+  assert.equal(s.draft, '别丢我')
+  assert.equal(s.originalInput, '别丢我')
+})
+
+test('忙碌时拒绝改原话、改档生成和撤销重做；空闲后旧错误被新生成清除', () => {
+  const s = new SessionState({ now: clock() })
+  s.setDraft('原文')
+  s.beginGeneration({ level: 'term', requestId: 'r1' })
+  assert.throws(() => s.setDraft('换掉'), (e) => e.code === 'busy' && e.status === 409)
+  assert.throws(() => s.beginGeneration({ level: 'wild', requestId: 'r2' }), (e) => e.code === 'busy' && e.status === 409)
+  assert.throws(() => s.undo(), (e) => e.code === 'busy')
+  s.failGeneration('r1', { code: 'x', message: 'bad' })
+  assert.equal(s.lastError.code, 'x')
+  s.beginGeneration({ level: 'wild', requestId: 'r3' })
+  assert.equal(s.busy, true)
+  assert.equal(s.lastError, null)
+  assert.equal(s.draft, '原文')
+})
+
+test('手动修改草稿开始全新撤销线；粘贴操作显式替换并清空旧版本', () => {
+  const s = new SessionState({ now: clock() })
+  s.setDraft('旧的')
+  s.beginGeneration({ level: 'term', requestId: 'r1' }); done(s, 'r1', '旧结果')
+  s.pasteFromClipboard('全新的原话')
+  assert.equal(s.draft, '全新的原话')
+  assert.equal(s.versions.length, 0)
+  assert.equal(s.cursor, -1)
+  assert.equal(s.originalInput, null)
+  assert.equal(s.resultText, null)
+  assert.throws(() => s.pasteFromClipboard(''), (e) => e.code === 'clipboard_empty')
+})
+
+test('版本上限保留最近 N 版，快照是拷贝，改快照不会污染会话', () => {
+  const s = new SessionState({ now: clock(), maxVersions: 3 })
+  s.setDraft('源头')
+  for (let i = 1; i <= 5; i += 1) { s.beginGeneration({ level: 'term', requestId: `r${i}` }); done(s, `r${i}`, `结果${i}`) }
+  assert.deepEqual(s.versions.map((v) => v.text), ['结果3', '结果4', '结果5'])
+  assert.equal(s.cursor, 2)
+  const snap = s.snapshot()
+  snap.activeVersion.text = '篡改'
+  snap.versions[0].text = '篡改'
+  assert.equal(s.resultText, '结果5')
+  assert.equal(s.versions[0].text, '结果3')
+})

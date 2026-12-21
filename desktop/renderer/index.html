@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>提示词锻炉 · Prompt Forge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="titlebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8b4c"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#g)"/><path d="M21 8.5c.6 4.4-2.4 6.2-3.7 9.1-1 2.2-.1 4.1 2 4.8-.3-2.4 1-3.7 2.5-4.8 3.4-2.4 5.2-4.6 4.5-8.3 4 2.9 6.7 7.1 6.7 12 0 5.8-4.6 10.2-10.6 10.2-6.2 0-11-4.2-11-10.3 0-4.2 2.3-7.4 5.5-10.2.2-1.1 1.2-2.6 4.1-2.5Z" fill="#fff" opacity=".96"/></svg>
+        </div>
+        <div>
+          <div class="brand-line"><h1>提示词锻炉</h1><span class="version">DESKTOP <b id="versionLabel">0.5.0</b></span></div>
+          <p>同一句原话，锻成更准确的版本</p>
+        </div>
+      </div>
+      <div class="title-actions">
+        <span id="hotkeyPill" class="hotkey-pill" title="全局热键，应用不在前台也会唤起">Alt + Shift + F</span>
+        <button id="settingsBtn" class="icon-btn" type="button" title="设置（模型、热键、本地接口）" aria-label="打开设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09c0-.7-.4-1.3-1.03-1.56a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09c.7 0 1.3-.4 1.56-1.03a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.88.34h.01A1.7 1.7 0 0 0 10.06 3V3a2 2 0 1 1 4 0v.09c0 .7.4 1.3 1.03 1.56a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88v.01c.26.62.86 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.7 0-1.3.4-1.56 1.03Z"/></svg>
+        </button>
+        <button id="hideBtn" class="icon-btn" type="button" title="隐藏到托盘（Esc）" aria-label="隐藏悬浮窗">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel source-panel" aria-labelledby="sourceLabel">
+        <div class="panel-head">
+          <div class="label-row"><span class="step">01</span><h2 id="sourceLabel">原话输入</h2><span class="keep-lock" title="生成、唤起、撤销都不会改写这里的原话"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> 始终保留</span></div>
+          <span id="charCount" class="char-count">0 / 12,000</span>
+        </div>
+        <textarea id="sourceInput" rows="5" maxlength="12000" spellcheck="false" placeholder="直接输入，或点「读剪贴板」/ Ctrl+V 粘贴原话…" aria-label="原话输入"></textarea>
+        <div class="source-foot">
+          <button id="pasteBtn" class="ghost-btn" type="button" title="读取当前剪贴板文本到输入框；会替换原话框内容"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>读剪贴板</button>
+          <span class="tip">唤起时剪贴板有字且此处为空，会自动带入；已有原话不会被覆盖。</span>
+        </div>
+      </section>
+
+      <section class="panel choose-panel" aria-labelledby="chooseLabel">
+        <div class="panel-head compact">
+          <div class="label-row"><span class="step">02</span><h2 id="chooseLabel">选择锻造档位</h2></div>
+          <span class="auto-hint"><i class="pulse-dot"></i>点选即生成 · 自动写回剪贴板</span>
+        </div>
+        <div class="levels" role="group" aria-label="锻造档位">
+          <button id="termBtn" class="level-btn term" type="button" data-level="term" aria-pressed="false">
+            <span class="level-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h6"/></svg></span>
+            <span class="level-copy"><strong>术语 <small>REFINE</small></strong><span>只把原话说准、说专业，不扩任务</span></span>
+            <span class="level-key">A</span>
+          </button>
+          <button id="wildBtn" class="level-btn wild" type="button" data-level="wild" aria-pressed="false">
+            <span class="level-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span>
+            <span class="level-copy"><strong>增强 <small>ENHANCE</small></strong><span>补必要约束、交付与验收，克制不膨胀</span></span>
+            <span class="level-key">W</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="errorBanner" class="error-banner" role="alert" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>
+        <div><strong id="errorTitle">这次没锻成</strong><p id="errorText"></p></div>
+        <button id="errorClose" class="error-close" type="button" aria-label="关闭提示">×</button>
+      </div>
+
+      <section class="panel result-panel" aria-labelledby="resultLabel">
+        <div class="panel-head">
+          <div class="label-row"><span class="step">03</span><h2 id="resultLabel">当前输出</h2><span id="resultKind" class="kind-badge" hidden></span></div>
+          <span id="clipboardChip" class="clip-chip idle"><i></i><span id="clipboardText">尚未写入</span></span>
+        </div>
+        <div id="resultBox" class="result-box">
+          <div id="idleState" class="idle-state">
+            <div class="idle-orb" aria-hidden="true">✦</div>
+            <strong>选一档，原话马上被精修</strong>
+            <span>结果自动进剪贴板；按 Ctrl+V 就能贴到任意应用。</span>
+          </div>
+          <div id="busyState" class="busy-state" hidden>
+            <div class="forge-loader" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div><strong id="busyTitle">正在精修原话…</strong><span>模型在后台工作，原输入和剪贴板先保持原样。</span></div>
+            <button id="cancelBtn" class="cancel-btn" type="button">取消</button>
+          </div>
+          <div id="resultText" class="result-text" tabindex="0" aria-live="polite" hidden></div>
+        </div>
+        <div id="resultMeta" class="result-meta" hidden>
+          <span id="metaVersion"></span><span class="meta-dot">·</span><span id="metaModel"></span><span class="meta-dot">·</span><span id="metaTiming"></span>
+        </div>
+        <div class="result-actions">
+          <button id="undoBtn" class="action-btn" type="button" disabled title="回退到上一版结果，并把那一版重新写回剪贴板（Alt+Backspace）">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>回退上一版
+          </button>
+          <button id="redoBtn" class="action-btn weak" type="button" disabled title="恢复下一版（Ctrl+Shift+Z）">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>重做
+          </button>
+          <span class="spacer"></span>
+          <button id="copyBtn" class="action-btn copy" type="button" disabled title="把当前显示的这一版再写一次剪贴板">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>再复制
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <div class="history-dots" id="historyDots" aria-label="版本时间线"></div>
+      <div class="status-right">
+        <button id="apiStatus" class="api-status" type="button" title="本地调用接口状态，点击查看接入方式"><i></i><span id="apiStatusText">本地接口启动中…</span></button>
+        <span class="status-sep"></span>
+        <span class="status-hint">Ctrl+Enter 生成</span>
+      </div>
+    </footer>
+
+    <div id="settingsView" class="settings-view" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-head">
+        <div><span class="eyebrow">PREFERENCES</span><h2 id="settingsTitle">锻炉设置</h2></div>
+        <button id="settingsClose" class="icon-btn" type="button" aria-label="关闭设置">✕</button>
+      </div>
+      <div class="settings-scroll">
+        <div class="settings-section">
+          <h3><span>模型服务</span><small>任意 OpenAI-compatible /chat/completions</small></h3>
+          <label class="field"><span>服务地址 Base URL</span><input id="setBaseUrl" type="url" spellcheck="false" autocomplete="off" placeholder="https://api.siliconflow.cn/v1"></label>
+          <div class="field-row">
+            <label class="field grow"><span>模型名</span><input id="setModel" type="text" spellcheck="false" autocomplete="off"></label>
+            <label class="field narrow"><span>思考档</span><select id="setEffort"><option value="none">none · 轻量</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option><option value="">不发送参数</option></select></label>
+          </div>
+          <label class="field"><span>API Key <small id="keyHint"></small></span><input id="setApiKey" type="password" spellcheck="false" autocomplete="new-password" placeholder="sk-…"></label>
+          <label id="clearKeyRow" class="check-row" hidden><input id="clearKey" type="checkbox"><span>保存时清除已加密保存的 Key</span></label>
+          <p class="field-note">Key 经系统安全存储加密后保存在本机；不会写进日志、接口响应或页面。</p>
+        </div>
+        <div class="settings-section">
+          <h3><span>唤起与界面</span><small>应用在后台也生效</small></h3>
+          <div class="field-row align-end">
+            <label class="field grow"><span>全局热键</span><input id="setHotkey" type="text" readonly aria-readonly="true"></label>
+            <button id="recordHotkey" class="outline-btn" type="button">录制热键</button>
+          </div>
+          <p id="hotkeyHelp" class="field-note">点「录制热键」后直接按组合键，例如 Alt+Shift+F 或 Ctrl+Alt+Space。至少需要一个普通按键。</p>
+          <div class="field-row">
+            <label class="field narrowish"><span>本地接口端口</span><input id="setPort" type="number" min="1024" max="65535" step="1"></label>
+            <div class="endpoint-box grow"><span>接入地址</span><code id="endpointText">http://127.0.0.1:17862</code></div>
+          </div>
+        </div>
+        <div class="settings-section integration">
+          <h3><span>给其他 LLM / 程序调用</span><small>仅回环 · HTTP + MCP + CLI</small></h3>
+          <div class="code-line"><b>POST</b><code>/v1/rewrite</code><span>{ "text": "原话", "level": "term" | "wild" }</span></div>
+          <div class="code-line"><b>MCP</b><code>PromptForge.exe --mcp-stdio</code><span>工具名 prompt_forge</span></div>
+          <div class="code-line"><b>CLI</b><code>node cli.mjs --level wild --text "原话"</code><span>或从 stdin 读入</span></div>
+          <p class="field-note">接口调用独立于桌面窗，不会改你的原稿、版本或剪贴板。OpenAPI 位于 <code>/openapi.json</code>，工具声明位于 <code>/v1/tool-schema</code>。</p>
+        </div>
+        <div id="settingsError" class="settings-error" role="alert" hidden></div>
+      </div>
+      <div class="settings-foot">
+        <button id="settingsCancel" class="ghost-btn" type="button">取消</button>
+        <span class="spacer"></span>
+        <button id="settingsSave" class="primary-btn" type="button">保存设置</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="draggingShield" class="drag-shield" hidden></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

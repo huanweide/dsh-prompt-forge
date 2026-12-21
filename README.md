@@ -8,6 +8,16 @@
 
 ---
 
+## v0.5.0 · 独立桌面应用（Windows）
+
+不用打开 DSH 也能用：启动后是常驻置顶的橙色小圆球，点球或按全局热键 **Alt+Shift+F**（可在设置里录制修改，应用不在前台也生效），面板从圆球当前位置 420ms 徐徐展开；收起时 280ms 沿同一锚点折回，圆球原位出现、不随手乱挪。直接输入或从剪贴板带入原话，选 **术语 / 增强**，结果自动写回系统剪贴板；点「回退上一版」或按 **Alt+Backspace** 逐版回退，最终回到原输入。唤起、生成、撤销都不会覆盖原话框里的原稿。
+
+成品：`desktop/dist/PromptForge-win32-x64/PromptForge.exe`（Windows x64 免安装，文件夹一起分发）。源码、重新打包和测试命令见 [desktop/README.md](desktop/README.md)。
+
+其他 LLM / 程序可直接调用本地接口（默认 `http://127.0.0.1:17862`）：`POST /v1/rewrite`（`{"text":"原话","level":"term"|"wild"}`）、MCP stdio（`desktop/mcp-stdio.mjs`）、CLI（`desktop/cli.mjs`）。这些入口只返回改写文本，不读也不改桌面剪贴板、不覆盖当前会话；可选 token 与接口详情见桌面文档。
+
+---
+
 ## 两档：都必须真正术语化
 
 | 档位 | 做什么 | 不做什么 |
