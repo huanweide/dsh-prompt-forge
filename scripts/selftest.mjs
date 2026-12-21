@@ -5,7 +5,7 @@
 import { __test__, createJobStore } from '../lib/index.js'
 import { createRequire } from 'node:module'
 
-const { SYSTEMS, LEVELS, OUTPUT_BUDGET, normalizeOutput, frameUserPrompt, routeOf, pickRoute, countCodePoints, summarizeUsage, normalizeLevel } = __test__
+const { SYSTEMS, LEVELS, OUTPUT_BUDGET, normalizeOutput, frameUserPrompt, routeOf, pickRoute, pickLightEffort, pickReasoningEffort, countCodePoints, summarizeUsage, normalizeLevel } = __test__
 
 let pass = 0
 let fail = 0
@@ -23,18 +23,25 @@ check('未知档位归一为 wild', normalizeLevel('forge') === 'wild' && normal
 const TERM_MUST = [
   ['参考土豆姐 poteto 的 reframe skill', /土豆姐（poteto）的 reframe skill/],
   ['定位为克制的提示词精修器', /克制的提示词精修器/],
-  ['术语在内部完成', /在内部从用户原话/],
-  ['忠于原意不是扩写', /忠于原意的专业改写[\s\S]*不是扩写/],
-  ['准确术语与动词少而准', /准确的领域术语与动词[\s\S]*少而准/],
-  ['只在缺失妨碍执行时补必需内容', /仅在缺失会妨碍正确执行时[\s\S]*直接必需/],
+  ['术语必须真的出现在改写稿里', /术语必须真的出现在改写稿里/],
+  ['忠于原意不是扩写', /忠于原意不是扩写/],
+  ['必须有 3–5 个贴题有信息量的术语', /3–5 个贴题、准确、有信息量的术语/],
+  ['每个术语首次出现给括号白话解释', /每个术语第一次出现紧跟一句括号大白话解释/],
+  ['给出真正的专业词汇而非通用词', /LCP（最大内容绘制）、关键渲染路径、主线程长任务/],
+  ['通用词不算术语', /通用词“优化、处理、整理、提升、性能、可读性”本身不算术语/],
+  ['删掉术语只剩大白话就是失败', /若删掉术语只剩更书面的口语，说明术语化失败，必须重写/],
+  ['术语不是新增要求', /术语不是新增要求/],
+  ['术语不主动指定实现技术API或交互机制', /不主动指定实现技术、API 或交互机制/],
+  ['不编造缩写或指标', /不编造缩写或指标/],
   ['保留原目标对象范围和否定要求', /保留原目标、对象、范围、已有约束与否定要求/],
   ['不新增功能或交互', /不新增功能或交互/],
-  ['不编造场景数字期限术语', /不编造场景、数字、期限或术语/],
-  ['不按产品惯例脑补', /跟随系统、手动切换入口、记住偏好/],
+  ['不编造场景数字期限', /不编造场景、数字、期限或术语/],
+  ['不按产品惯例脑补', /不凭产品惯例自行加功能或交互/],
+  ['整理不借术语新增重构拆分删代码或优化', /不能新增重构、拆分函数、删代码或性能优化/],
   ['只输出优化后的提示词正文', /只输出改写后的提示词正文/],
   ['禁止标题/列表/教学/术语表/链接/追问/围栏', /不要标题、列表、前言、解释、教学、术语表、来源链接、建议、追问或代码围栏/],
-  ['硬篇幅简单40–110汉字绝不超过160', /约 40–110 汉字[\s\S]*绝不超过 160 汉字/],
-  ['长原话只等量精修', /较长原话只做等量精修，不拉长/],
+  ['硬篇幅简单70–150汉字绝不超过190', /约 70–150 汉字[\s\S]*绝不超过 190 汉字/],
+  ['长原话只等量精修', /较长原话保持信息量、只做等量精修，不拉长/],
 ]
 for (const [label, re] of TERM_MUST) check('term 含「' + label + '」', re.test(SYSTEMS.term), '缺少该要求')
 check('term 输出预算短而够用', OUTPUT_BUDGET.term >= 800 && OUTPUT_BUDGET.term <= 1400, 'term 预算不合适：' + OUTPUT_BUDGET.term)
@@ -44,7 +51,15 @@ check('term 档不出现狂想口号', !/狂想|提速 10 倍|零错误保证|�
 const MUST = [
   ['定位为克制的增强器', /克制的提示词增强器/],
   ['参考土豆姐 poteto 的 reframe skill', /参考土豆姐（poteto）的 reframe skill/],
-  ['内部先做术语同等精修', /先在内部完成术语档同等的精修/],
+  ['内部快速做术语同等精修', /先在内部快速完成术语档同等的精修/],
+  ['术语不是可选项', /术语不是可选项/],
+  ['必须有 3–5 个贴题有信息量的专家术语', /3–5 个贴题、准确、有信息量的专家术语/],
+  ['每个术语首次出现给括号白话解释', /每个首次出现紧跟括号白话解释/],
+  ['通用词不算术语', /不要拿“性能、可读性、优化、处理”这类通用词冒充术语/],
+  ['术语不是新增要求', /术语不是新增要求/],
+  ['夜间模式不借术语加惯例阈值或存储', /不能加跟随系统、切换控件、存储机制或某个 WCAG 数值|不写必须跟随系统，也不写必须做手动开关|不补跟随系统、手动切换入口、偏好保存/],
+  ['不借术语外溢触发方式数值或新问题', /不加 WCAG 数值、CLS、FOUC 等原话没问的新问题/],
+  ['增强不主动设计未要求的入口或偏好保存', /增强只写原目标真正需要的约束、交付和验收，不主动设计原话没问的入口、偏好保存或触发机制/],
   ['定位为最小必要增强', /同一需求做最小必要的增强/],
   ['不是更大的任务也不是长篇方案', /不是把它升级成更大的任务，也不是写长篇方案/],
   ['目标与精确动作', /目标与精确动作/],
@@ -52,16 +67,16 @@ const MUST = [
   ['交付', /交付：/],
   ['验收', /验收：/],
   ['删掉是否影响原任务的自检', /删掉它会让原需求更难被正确完成吗？不会就删/],
-  ['只有直接的术语才保留', /只有直接服务原目标的专业术语才保留/],
+  ['快速决定不反复推演', /不要反复比较方案或冗长推演/],
   ['不扩范围替换或拔高原目标', /新增功能、交互或实现禁令，扩范围、替换或拔高原目标/],
   ['不把做快点改成提速10倍', /不把“做快点”自行改成“提速 10 倍”/],
   ['不擅自加数字指标期限技术栈', /不擅自加数字、指标、期限、设备、技术栈或业务假设/],
   ['不替用户增加新动作', /不替用户增加新动作/],
-  ['不按夜间模式惯例脑补', /跟随系统、手动切换入口、记住偏好/],
+  ['不替用户追加未要求的实现或质量细节', /不补跟随系统、手动切换入口、偏好保存、特定对比度标准[\s\S]*不追加原话没要求的实现方式、功能细节、数值标准或质量目标/],
   ['不套固定模板不输出标题', /不套固定模板，不输出 Markdown 标题/],
   ['不写没有所指的空话', /高标准、高质量、最佳实践、全面优化、极致体验、赋能、闭环/],
   ['增强不等于更长', /增强不等于更长/],
-  ['简单需求80–220汉字硬上限300', /约 80–220 汉字，硬上限 300 汉字/],
+  ['简单需求90–200汉字硬上限280', /约 90–200 汉字，硬上限 280 汉字/],
   ['长原话不得写成多节文档', /不得写成多节文档/],
   ['只输出增强后的提示词正文', /只输出增强后的提示词正文/],
 ]
@@ -69,8 +84,19 @@ for (const [label, re] of MUST) check('wild 含「' + label + '」', re.test(SYS
 const source = createRequire(import.meta.url)('node:fs').readFileSync(new URL('../lib/index.js', import.meta.url), 'utf8')
 check('wild=增强档，提示词里没有要求输出狂想模板', !/## 任务与狂想目标|## 大胆解法要求|## 垂直切片|约 500–1200 汉字/.test(SYSTEMS.wild), '旧狂想模板仍留在 wild 档')
 check('两档输出预算都收紧', OUTPUT_BUDGET.wild === 2400 && OUTPUT_BUDGET.wild < 3000, 'wild 预算仍过大')
-check('两档采样温度更低更稳', /temperature: level === 'term' \? 0\.2 : 0\.5/.test(source), 'temperature 未收紧')
+check('两档采样温度更低更稳', /temperature: level === 'term' \? 0\.2 : 0\.3/.test(source), 'temperature 未收紧')
 check('DOCTRINE 不被误当作模型输入', !/DOCTRINE/.test(SYSTEMS.term + SYSTEMS.wild), '系统提示词误插值')
+
+// ---------------------------------------------------------------- 轻量思考档：只选模型明确支持的最轻一档，失败降级
+check('思考档：优先 none', pickLightEffort({ reasoning: { efforts: [{ id: 'high' }, { id: 'none' }, { id: 'low' }] } }) === 'none')
+check('思考档：无 none 退 minimal、再退 low', pickLightEffort({ reasoning: { efforts: [{ id: 'low' }, { id: 'minimal' }] } }) === 'minimal' && pickLightEffort({ reasoning: { efforts: [{ id: 'high' }, { id: 'low' }] } }) === 'low')
+check('思考档：未声明能力时不猜', pickLightEffort(undefined) === undefined && pickLightEffort({ reasoning: { efforts: [] } }) === undefined && pickLightEffort({ reasoning: {} }) === undefined)
+let asked = ''
+const picked = await pickReasoningEffort({ resolveModelInfo: async (provider, model) => { asked = provider + '/' + model; return { reasoning: { efforts: [{ id: 'none' }] } } } }, { provider: 'p', model: 'm' })
+check('思考档：查询当前路由的真实能力', picked === 'none' && asked === 'p/m', 'picked=' + picked + ' asked=' + asked)
+const failedEffort = await pickReasoningEffort({ resolveModelInfo: async () => { throw new Error('offline') } }, { provider: 'p', model: 'm' })
+check('思考档：查询失败不阻断、省略参数走默认', failedEffort === undefined)
+check('思考档：仅已定义时传入 llm.stream', /reasoningEffort !== undefined \? \{ reasoningEffort \} : \{\}/.test(source))
 
 // ---------------------------------------------------------------- 归一化
 const cases = [

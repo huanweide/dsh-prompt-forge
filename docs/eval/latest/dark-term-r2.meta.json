@@ -6,18 +6,19 @@
   "file": "dark-term-r2.md",
   "run": 2,
   "repeats": 3,
-  "elapsedMs": 599,
-  "chars": 32,
-  "cjk": 29,
+  "elapsedMs": 1196,
+  "chars": 70,
+  "cjk": 60,
   "lines": 1,
   "finish": "stop",
   "temperature": 0.2,
   "maxTokens": 1200,
+  "reasoningEffort": "none",
   "usage": {
-    "promptTokens": 500,
-    "completionTokens": 21,
-    "totalTokens": 521,
-    "reasoning": 21
+    "promptTokens": 774,
+    "completionTokens": 49,
+    "totalTokens": 823,
+    "reasoning": 0
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

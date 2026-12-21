@@ -6,18 +6,19 @@
   "file": "script-term-r2.md",
   "run": 2,
   "repeats": 3,
-  "elapsedMs": 2848,
-  "chars": 49,
-  "cjk": 44,
+  "elapsedMs": 1072,
+  "chars": 87,
+  "cjk": 75,
   "lines": 1,
   "finish": "stop",
   "temperature": 0.2,
   "maxTokens": 1200,
+  "reasoningEffort": "none",
   "usage": {
-    "promptTokens": 494,
-    "completionTokens": 333,
-    "totalTokens": 827,
-    "reasoning": 303
+    "promptTokens": 768,
+    "completionTokens": 52,
+    "totalTokens": 820,
+    "reasoning": 0
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

@@ -6,18 +6,19 @@
   "file": "script-wild.md",
   "run": 1,
   "repeats": 3,
-  "elapsedMs": 2797,
-  "chars": 106,
-  "cjk": 95,
+  "elapsedMs": 3405,
+  "chars": 175,
+  "cjk": 152,
   "lines": 1,
   "finish": "stop",
-  "temperature": 0.5,
+  "temperature": 0.3,
   "maxTokens": 2400,
+  "reasoningEffort": "none",
   "usage": {
-    "promptTokens": 585,
-    "completionTokens": 331,
-    "totalTokens": 916,
-    "reasoning": 266
+    "promptTokens": 962,
+    "completionTokens": 109,
+    "totalTokens": 1071,
+    "reasoning": 0
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

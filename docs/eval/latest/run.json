@@ -1,395 +1,420 @@
 {
   "date": "2026-12-21",
   "model": "deepseek-ai/DeepSeek-V4.1-Flash",
-  "transport": "SiliconFlow OpenAI-compatible direct API; same system/user/temperature/maxTokens as plugin forgeOnce",
+  "transport": "SiliconFlow OpenAI-compatible direct API; same system/user/temperature/maxTokens as plugin forgeOnce; reasoning_effort=none matches the lightest effort the plugin selects when the route advertises it",
   "temperature": {
     "term": 0.2,
-    "wild": 0.5
+    "wild": 0.3
   },
+  "reasoningEffort": "none",
   "repeats": 3,
   "results": [
     {
       "task": "login",
       "level": "term",
       "run": 1,
-      "elapsedMs": 1696,
-      "chars": 52,
-      "cjk": 48,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 491,
-        "completionTokens": 94,
-        "totalTokens": 585,
-        "reasoning": 65
-      }
-    },
-    {
-      "task": "login",
-      "level": "term",
-      "run": 2,
-      "elapsedMs": 1165,
-      "chars": 37,
-      "cjk": 33,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 491,
-        "completionTokens": 93,
-        "totalTokens": 584,
-        "reasoning": 71
-      }
-    },
-    {
-      "task": "login",
-      "level": "term",
-      "run": 3,
-      "elapsedMs": 1861,
-      "chars": 59,
-      "cjk": 54,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 491,
-        "completionTokens": 191,
-        "totalTokens": 682,
-        "reasoning": 156
-      }
-    },
-    {
-      "task": "login",
-      "level": "wild",
-      "run": 1,
-      "elapsedMs": 4878,
-      "chars": 103,
-      "cjk": 94,
-      "finish": "stop",
-      "temperature": 0.5,
-      "usage": {
-        "promptTokens": 582,
-        "completionTokens": 704,
-        "totalTokens": 1286,
-        "reasoning": 640
-      }
-    },
-    {
-      "task": "login",
-      "level": "wild",
-      "run": 2,
-      "elapsedMs": 5152,
-      "chars": 112,
-      "cjk": 98,
-      "finish": "stop",
-      "temperature": 0.5,
-      "usage": {
-        "promptTokens": 582,
-        "completionTokens": 552,
-        "totalTokens": 1134,
-        "reasoning": 480
-      }
-    },
-    {
-      "task": "login",
-      "level": "wild",
-      "run": 3,
-      "elapsedMs": 4692,
-      "chars": 109,
-      "cjk": 102,
-      "finish": "stop",
-      "temperature": 0.5,
-      "usage": {
-        "promptTokens": 582,
-        "completionTokens": 656,
-        "totalTokens": 1238,
-        "reasoning": 591
-      }
-    },
-    {
-      "task": "grades",
-      "level": "term",
-      "run": 1,
-      "elapsedMs": 1627,
-      "chars": 62,
-      "cjk": 57,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 502,
-        "completionTokens": 139,
-        "totalTokens": 641,
-        "reasoning": 102
-      }
-    },
-    {
-      "task": "grades",
-      "level": "term",
-      "run": 2,
-      "elapsedMs": 1322,
-      "chars": 33,
-      "cjk": 30,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 502,
-        "completionTokens": 20,
-        "totalTokens": 522,
-        "reasoning": 20
-      }
-    },
-    {
-      "task": "grades",
-      "level": "term",
-      "run": 3,
-      "elapsedMs": 878,
-      "chars": 42,
-      "cjk": 38,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 502,
-        "completionTokens": 68,
-        "totalTokens": 570,
-        "reasoning": 43
-      }
-    },
-    {
-      "task": "grades",
-      "level": "wild",
-      "run": 1,
-      "elapsedMs": 4184,
-      "chars": 133,
-      "cjk": 121,
-      "finish": "stop",
-      "temperature": 0.5,
-      "usage": {
-        "promptTokens": 593,
-        "completionTokens": 530,
-        "totalTokens": 1123,
-        "reasoning": 449
-      }
-    },
-    {
-      "task": "grades",
-      "level": "wild",
-      "run": 2,
-      "elapsedMs": 4691,
-      "chars": 121,
-      "cjk": 110,
-      "finish": "stop",
-      "temperature": 0.5,
-      "usage": {
-        "promptTokens": 593,
-        "completionTokens": 609,
-        "totalTokens": 1202,
-        "reasoning": 535
-      }
-    },
-    {
-      "task": "grades",
-      "level": "wild",
-      "run": 3,
-      "elapsedMs": 3380,
-      "chars": 132,
-      "cjk": 122,
-      "finish": "stop",
-      "temperature": 0.5,
-      "usage": {
-        "promptTokens": 593,
-        "completionTokens": 404,
-        "totalTokens": 997,
-        "reasoning": 327
-      }
-    },
-    {
-      "task": "script",
-      "level": "term",
-      "run": 1,
-      "elapsedMs": 2066,
-      "chars": 38,
-      "cjk": 35,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 494,
-        "completionTokens": 191,
-        "totalTokens": 685,
-        "reasoning": 168
-      }
-    },
-    {
-      "task": "script",
-      "level": "term",
-      "run": 2,
-      "elapsedMs": 2848,
-      "chars": 49,
-      "cjk": 44,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 494,
-        "completionTokens": 333,
-        "totalTokens": 827,
-        "reasoning": 303
-      }
-    },
-    {
-      "task": "script",
-      "level": "term",
-      "run": 3,
-      "elapsedMs": 1968,
-      "chars": 62,
-      "cjk": 56,
-      "finish": "stop",
-      "temperature": 0.2,
-      "usage": {
-        "promptTokens": 494,
-        "completionTokens": 187,
-        "totalTokens": 681,
-        "reasoning": 153
-      }
-    },
-    {
-      "task": "script",
-      "level": "wild",
-      "run": 1,
-      "elapsedMs": 2797,
-      "chars": 106,
-      "cjk": 95,
-      "finish": "stop",
-      "temperature": 0.5,
-      "usage": {
-        "promptTokens": 585,
-        "completionTokens": 331,
-        "totalTokens": 916,
-        "reasoning": 266
-      }
-    },
-    {
-      "task": "script",
-      "level": "wild",
-      "run": 2,
-      "elapsedMs": 2628,
+      "elapsedMs": 3823,
       "chars": 95,
-      "cjk": 87,
+      "cjk": 85,
       "finish": "stop",
-      "temperature": 0.5,
+      "temperature": 0.2,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 585,
-        "completionTokens": 256,
-        "totalTokens": 841,
-        "reasoning": 200
+        "promptTokens": 765,
+        "completionTokens": 58,
+        "totalTokens": 823,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "login",
+      "level": "term",
+      "run": 2,
+      "elapsedMs": 1793,
+      "chars": 60,
+      "cjk": 55,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 765,
+        "completionTokens": 38,
+        "totalTokens": 803,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "login",
+      "level": "term",
+      "run": 3,
+      "elapsedMs": 1613,
+      "chars": 56,
+      "cjk": 52,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 765,
+        "completionTokens": 35,
+        "totalTokens": 800,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "login",
+      "level": "wild",
+      "run": 1,
+      "elapsedMs": 1996,
+      "chars": 157,
+      "cjk": 139,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 959,
+        "completionTokens": 96,
+        "totalTokens": 1055,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "login",
+      "level": "wild",
+      "run": 2,
+      "elapsedMs": 1928,
+      "chars": 162,
+      "cjk": 137,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 959,
+        "completionTokens": 101,
+        "totalTokens": 1060,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "login",
+      "level": "wild",
+      "run": 3,
+      "elapsedMs": 2200,
+      "chars": 150,
+      "cjk": 134,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 959,
+        "completionTokens": 91,
+        "totalTokens": 1050,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "grades",
+      "level": "term",
+      "run": 1,
+      "elapsedMs": 2171,
+      "chars": 73,
+      "cjk": 63,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 776,
+        "completionTokens": 47,
+        "totalTokens": 823,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "grades",
+      "level": "term",
+      "run": 2,
+      "elapsedMs": 1356,
+      "chars": 81,
+      "cjk": 71,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 776,
+        "completionTokens": 56,
+        "totalTokens": 832,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "grades",
+      "level": "term",
+      "run": 3,
+      "elapsedMs": 1525,
+      "chars": 94,
+      "cjk": 83,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 776,
+        "completionTokens": 58,
+        "totalTokens": 834,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "grades",
+      "level": "wild",
+      "run": 1,
+      "elapsedMs": 2370,
+      "chars": 197,
+      "cjk": 176,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 970,
+        "completionTokens": 126,
+        "totalTokens": 1096,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "grades",
+      "level": "wild",
+      "run": 2,
+      "elapsedMs": 1674,
+      "chars": 160,
+      "cjk": 146,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 970,
+        "completionTokens": 100,
+        "totalTokens": 1070,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "grades",
+      "level": "wild",
+      "run": 3,
+      "elapsedMs": 1568,
+      "chars": 182,
+      "cjk": 167,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 970,
+        "completionTokens": 113,
+        "totalTokens": 1083,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "script",
+      "level": "term",
+      "run": 1,
+      "elapsedMs": 2170,
+      "chars": 84,
+      "cjk": 73,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 768,
+        "completionTokens": 51,
+        "totalTokens": 819,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "script",
+      "level": "term",
+      "run": 2,
+      "elapsedMs": 1072,
+      "chars": 87,
+      "cjk": 75,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 768,
+        "completionTokens": 52,
+        "totalTokens": 820,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "script",
+      "level": "term",
+      "run": 3,
+      "elapsedMs": 1679,
+      "chars": 46,
+      "cjk": 41,
+      "finish": "stop",
+      "temperature": 0.2,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 768,
+        "completionTokens": 30,
+        "totalTokens": 798,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "script",
+      "level": "wild",
+      "run": 1,
+      "elapsedMs": 3405,
+      "chars": 175,
+      "cjk": 152,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 962,
+        "completionTokens": 109,
+        "totalTokens": 1071,
+        "reasoning": 0
+      }
+    },
+    {
+      "task": "script",
+      "level": "wild",
+      "run": 2,
+      "elapsedMs": 1494,
+      "chars": 142,
+      "cjk": 123,
+      "finish": "stop",
+      "temperature": 0.3,
+      "reasoningEffort": "none",
+      "usage": {
+        "promptTokens": 962,
+        "completionTokens": 86,
+        "totalTokens": 1048,
+        "reasoning": 0
       }
     },
     {
       "task": "script",
       "level": "wild",
       "run": 3,
-      "elapsedMs": 3564,
-      "chars": 140,
-      "cjk": 126,
+      "elapsedMs": 1579,
+      "chars": 152,
+      "cjk": 132,
       "finish": "stop",
-      "temperature": 0.5,
+      "temperature": 0.3,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 585,
-        "completionTokens": 393,
-        "totalTokens": 978,
-        "reasoning": 309
+        "promptTokens": 962,
+        "completionTokens": 92,
+        "totalTokens": 1054,
+        "reasoning": 0
       }
     },
     {
       "task": "dark",
       "level": "term",
       "run": 1,
-      "elapsedMs": 1065,
-      "chars": 39,
-      "cjk": 35,
+      "elapsedMs": 2235,
+      "chars": 59,
+      "cjk": 52,
       "finish": "stop",
       "temperature": 0.2,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 500,
-        "completionTokens": 26,
-        "totalTokens": 526,
-        "reasoning": 26
+        "promptTokens": 774,
+        "completionTokens": 40,
+        "totalTokens": 814,
+        "reasoning": 0
       }
     },
     {
       "task": "dark",
       "level": "term",
       "run": 2,
-      "elapsedMs": 599,
-      "chars": 32,
-      "cjk": 29,
+      "elapsedMs": 1196,
+      "chars": 70,
+      "cjk": 60,
       "finish": "stop",
       "temperature": 0.2,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 500,
-        "completionTokens": 21,
-        "totalTokens": 521,
-        "reasoning": 21
+        "promptTokens": 774,
+        "completionTokens": 49,
+        "totalTokens": 823,
+        "reasoning": 0
       }
     },
     {
       "task": "dark",
       "level": "term",
       "run": 3,
-      "elapsedMs": 1425,
-      "chars": 36,
-      "cjk": 32,
+      "elapsedMs": 1168,
+      "chars": 70,
+      "cjk": 60,
       "finish": "stop",
       "temperature": 0.2,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 500,
-        "completionTokens": 153,
-        "totalTokens": 653,
-        "reasoning": 130
+        "promptTokens": 774,
+        "completionTokens": 48,
+        "totalTokens": 822,
+        "reasoning": 0
       }
     },
     {
       "task": "dark",
       "level": "wild",
       "run": 1,
-      "elapsedMs": 4625,
-      "chars": 194,
-      "cjk": 178,
+      "elapsedMs": 1661,
+      "chars": 147,
+      "cjk": 132,
       "finish": "stop",
-      "temperature": 0.5,
+      "temperature": 0.3,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 591,
-        "completionTokens": 571,
-        "totalTokens": 1162,
-        "reasoning": 452
+        "promptTokens": 968,
+        "completionTokens": 93,
+        "totalTokens": 1061,
+        "reasoning": 0
       }
     },
     {
       "task": "dark",
       "level": "wild",
       "run": 2,
-      "elapsedMs": 3021,
-      "chars": 118,
-      "cjk": 109,
+      "elapsedMs": 1584,
+      "chars": 179,
+      "cjk": 161,
       "finish": "stop",
-      "temperature": 0.5,
+      "temperature": 0.3,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 591,
-        "completionTokens": 368,
-        "totalTokens": 959,
-        "reasoning": 297
+        "promptTokens": 968,
+        "completionTokens": 119,
+        "totalTokens": 1087,
+        "reasoning": 0
       }
     },
     {
       "task": "dark",
       "level": "wild",
       "run": 3,
-      "elapsedMs": 3664,
-      "chars": 114,
-      "cjk": 100,
+      "elapsedMs": 2224,
+      "chars": 172,
+      "cjk": 149,
       "finish": "stop",
-      "temperature": 0.5,
+      "temperature": 0.3,
+      "reasoningEffort": "none",
       "usage": {
-        "promptTokens": 591,
-        "completionTokens": 485,
-        "totalTokens": 1076,
-        "reasoning": 410
+        "promptTokens": 968,
+        "completionTokens": 115,
+        "totalTokens": 1083,
+        "reasoning": 0
       }
     }
   ]

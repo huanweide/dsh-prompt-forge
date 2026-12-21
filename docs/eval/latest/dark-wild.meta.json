@@ -6,18 +6,19 @@
   "file": "dark-wild.md",
   "run": 1,
   "repeats": 3,
-  "elapsedMs": 4625,
-  "chars": 194,
-  "cjk": 178,
+  "elapsedMs": 1661,
+  "chars": 147,
+  "cjk": 132,
   "lines": 1,
   "finish": "stop",
-  "temperature": 0.5,
+  "temperature": 0.3,
   "maxTokens": 2400,
+  "reasoningEffort": "none",
   "usage": {
-    "promptTokens": 591,
-    "completionTokens": 571,
-    "totalTokens": 1162,
-    "reasoning": 452
+    "promptTokens": 968,
+    "completionTokens": 93,
+    "totalTokens": 1061,
+    "reasoning": 0
   },
   "model": "deepseek-ai/DeepSeek-V4.1-Flash"
 }

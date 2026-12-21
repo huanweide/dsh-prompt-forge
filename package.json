@@ -1,7 +1,7 @@
 {
   "name": "dsh-prompt-forge",
-  "version": "0.4.0",
-  "description": "提示词锻炉：忠于原话的短改写，参考 xAI 土豆姐（poteto）的 reframe skill。术语档只把原话说准说清；增强档只补原目标直接必需的约束、交付与验收，不新增功能、不编指标、不写长文。",
+  "version": "0.4.1",
+  "description": "提示词锻炉 v0.4.1：忠于原话，真正术语化。术语与增强两档都参考 xAI 土豆姐（poteto）的 reframe skill，正文必须用准专家术语、附白话解释；增强再多补必要约束、交付与验收，不擅自新增功能或扩成新工程。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

@@ -1,6 +1,7 @@
 /**
  * 用真实 API 重跑当前版本对比：与 lib/index.js 的 forgeOnce 保持一致——
- * term temperature 0.2 / wild 0.5，maxTokens 取 OUTPUT_BUDGET，user 只传 frameUserPrompt(一句原话)。
+ * term temperature 0.2 / wild 0.3，maxTokens 取 OUTPUT_BUDGET，reasoning_effort=none（模型的轻量思考档），
+ * user 只传 frameUserPrompt(一句原话)。
  * 每个任务每档采样 3 次，全部原始输出与 usage 写入 docs/eval/latest/。
  * 密钥优先取环境变量 SILICONFLOW_API_KEY，其次本机 ~/.dsh/.credentials.yaml；不写入任何文件。
  */
@@ -24,7 +25,8 @@ function readKey() {
 }
 const key = readKey();
 const MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash';
-const TEMPERATURE = { term: 0.2, wild: 0.5 };
+const TEMPERATURE = { term: 0.2, wild: 0.3 };
+const REASONING_EFFORT = 'none';
 const REPEATS = 3;
 const tasks = [
   { id: 'login', raw: '帮我把这个登录页做快点' },
@@ -34,33 +36,46 @@ const tasks = [
 ];
 const levels = ['term', 'wild'];
 const all = [];
+const pending = [];
+async function requestOnce(body, attempt) {
+  const t0 = Date.now();
+  try {
+    const res = await fetch('https://api.siliconflow.cn/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body), signal: AbortSignal.timeout(90000) });
+    const json = await res.json();
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + JSON.stringify(json).slice(0, 300));
+    return { json, elapsedMs: Date.now() - t0 };
+  } catch (error) {
+    if (attempt < 3) {
+      console.error(`retry ${attempt}: ${error.message}`);
+      await new Promise((resolve) => setTimeout(resolve, 1500 * attempt));
+      return requestOnce(body, attempt + 1);
+    }
+    throw error;
+  }
+}
 for (const t of tasks) {
   for (const level of levels) {
     const temperature = TEMPERATURE[level];
     const maxTokens = OUTPUT_BUDGET[level];
     for (let run = 1; run <= REPEATS; run++) {
-      const t0 = Date.now();
-      const res = await fetch('https://api.siliconflow.cn/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model: MODEL, messages: [{ role: 'system', content: SYSTEMS[level] }, { role: 'user', content: frameUserPrompt(t.raw) }], temperature, max_tokens: maxTokens, stream: false }), signal: AbortSignal.timeout(240000) });
-      const json = await res.json();
-      if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + JSON.stringify(json).slice(0, 500));
+      const { json, elapsedMs } = await requestOnce({ model: MODEL, messages: [{ role: 'system', content: SYSTEMS[level] }, { role: 'user', content: frameUserPrompt(t.raw) }], temperature, max_tokens: maxTokens, reasoning_effort: REASONING_EFFORT, stream: false }, 1);
       const content = json.choices?.[0]?.message?.content || '';
       const text = normalizeOutput(content);
-      const elapsedMs = Date.now() - t0;
       const cjk = (text.match(/[\u3400-\u4DBF\u4E00-\u9FFF]/g) || []).length;
       const suffix = run === 1 ? '' : '-r' + run;
       const file = `${t.id}-${level}${suffix}.md`;
       const meta = {
         task: t.id, raw: t.raw, userMessage: frameUserPrompt(t.raw), profile: 'sf-flash-' + level,
         file, run, repeats: REPEATS, elapsedMs, chars: [...text].length, cjk, lines: text.split('\n').length,
-        finish: json.choices?.[0]?.finish_reason, temperature, maxTokens,
+        finish: json.choices?.[0]?.finish_reason, temperature, maxTokens, reasoningEffort: REASONING_EFFORT,
         usage: { promptTokens: json.usage?.prompt_tokens, completionTokens: json.usage?.completion_tokens, totalTokens: json.usage?.total_tokens, reasoning: json.usage?.completion_tokens_details?.reasoning_tokens },
         model: MODEL,
       };
-      fs.writeFileSync(path.join(OUT, file), text + '\n', 'utf8');
-      fs.writeFileSync(path.join(OUT, `${t.id}-${level}${suffix}.meta.json`), JSON.stringify(meta, null, 2) + '\n', 'utf8');
-      all.push({ task: t.id, level, run, elapsedMs, chars: meta.chars, cjk, finish: meta.finish, temperature, usage: meta.usage });
+      pending.push([file, text + '\n'], [`${t.id}-${level}${suffix}.meta.json`, JSON.stringify(meta, null, 2) + '\n']);
+      all.push({ task: t.id, level, run, elapsedMs, chars: meta.chars, cjk, finish: meta.finish, temperature, reasoningEffort: REASONING_EFFORT, usage: meta.usage });
       console.log(JSON.stringify({ task: t.id, level, run, ms: elapsedMs, chars: meta.chars, cjk, total: meta.usage.totalTokens, finish: meta.finish }));
     }
   }
 }
-fs.writeFileSync(path.join(OUT, 'run.json'), JSON.stringify({ date: '2026-12-21', model: MODEL, transport: 'SiliconFlow OpenAI-compatible direct API; same system/user/temperature/maxTokens as plugin forgeOnce', temperature: TEMPERATURE, repeats: REPEATS, results: all }, null, 2) + '\n', 'utf8');
+for (const [file, body] of pending) fs.writeFileSync(path.join(OUT, file), body, 'utf8');
+fs.writeFileSync(path.join(OUT, 'run.json'), JSON.stringify({ date: '2026-12-21', model: MODEL, transport: 'SiliconFlow OpenAI-compatible direct API; same system/user/temperature/maxTokens as plugin forgeOnce; reasoning_effort=none matches the lightest effort the plugin selects when the route advertises it', temperature: TEMPERATURE, reasoningEffort: REASONING_EFFORT, repeats: REPEATS, results: all }, null, 2) + '\n', 'utf8');
