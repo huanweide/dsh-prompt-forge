@@ -1,0 +1,29 @@
+{
+  "profile": "sf-flash-reframe",
+  "file": "term.md",
+  "input": "帮我把这个登录页做快点",
+  "elapsedMs": 2607,
+  "chars": 228,
+  "cjk": 186,
+  "lines": 1,
+  "finish": "stop",
+  "usage": {
+    "promptTokens": 450,
+    "completionTokens": 308,
+    "totalTokens": 758,
+    "reasoning": 176
+  },
+  "rawUsage": {
+    "prompt_tokens": 450,
+    "completion_tokens": 308,
+    "total_tokens": 758,
+    "completion_tokens_details": {
+      "reasoning_tokens": 176
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 450
+  }
+}

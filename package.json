@@ -1,7 +1,7 @@
 {
   "name": "dsh-prompt-forge",
-  "version": "0.2.1",
-  "description": "提示词锻炉：把一句口语需求重写成强提示词。两档都参考土豆姐（poteto）的 skills——术语档按 reframe 教 8–12 个专家术语、邻近领域、盲点并重写需求，狂想档融入她的 agent 方法论与四条可验证的狂想线。完成自动贴入输入框，并显示真实 token 用量与耗时。",
+  "version": "0.2.2",
+  "description": "提示词锻炉：两档都直接优化提示词。术语档参考土豆姐（poteto）的 reframe 方法，内部换准专业术语、补清目标与约束，只输出一条简洁可执行的优化稿；狂想档用她的 agent 方法论产出可执行、可验收的强提示词。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
