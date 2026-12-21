@@ -169,7 +169,7 @@ try {
   originalClipboard = await app.evaluate(({ clipboard }) => clipboard.readText())
 
   const runtime = (await page.evaluate(() => window.forge.getRuntime())).runtime
-  assert.equal(runtime.version, '0.5.0')
+  assert.equal(runtime.version, '0.5.1')
   assert.equal(runtime.hotkey, HOTKEY)
   assert.equal(runtime.hotkeyOk, true, '全局热键必须注册成功')
   assert.equal(runtime.api.ok, true)
@@ -181,6 +181,7 @@ try {
   log('启动：橙色小圆球常驻置顶，主面板隐藏等待唤起')
   await orbPage.screenshot({ path: path.join(SHOTS, '00-orb.png') })
   const orbHome = (await getMain()).orbBounds
+  assert.ok(orbHome.width >= 36 && orbHome.width <= 42 && orbHome.height >= 36 && orbHome.height <= 42, `悬浮球应缩到约 38×38：${JSON.stringify(orbHome)}`)
 
   // ①-A 直接单击悬浮球即可展开。
   await orbPage.click('#orb')
@@ -192,6 +193,7 @@ try {
   })
   assert.ok(unfold.animations.some((a) => a.name === 'forge-unfold' && a.duration === 420), `应从悬浮球锚点徐徐展开：${JSON.stringify(unfold)}`)
   const openedFromOrb = await getMain()
+  assert.ok(openedFromOrb.bounds.width >= 318 && openedFromOrb.bounds.width <= 324 && openedFromOrb.bounds.height >= 393 && openedFromOrb.bounds.height <= 399, `面板应缩到约 320×395：${JSON.stringify(openedFromOrb.bounds)}`)
   const orbCenterX = orbHome.x + orbHome.width / 2
   const orbCenterY = orbHome.y + orbHome.height / 2
   assert.ok(openedFromOrb.bounds.x <= orbCenterX && orbCenterX <= openedFromOrb.bounds.x + openedFromOrb.bounds.width, '面板横向应锚在悬浮球位置')

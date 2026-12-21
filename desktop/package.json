@@ -1,7 +1,7 @@
 {
   "name": "prompt-forge-desktop",
   "productName": "Prompt Forge",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "提示词锻炉独立桌面应用：全局热键唤起置顶悬浮窗，剪贴板增强与撤销，本地 HTTP / MCP / CLI 调用接口",
   "main": "main.mjs",
   "private": true,

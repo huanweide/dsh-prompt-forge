@@ -5,7 +5,7 @@
 import { __test__, normalizeLevel, outputBudgetFor, lengthAnchor } from './vendor/lib/index.js'
 
 export const APP_NAME = 'Prompt Forge'
-export const APP_VERSION = '0.5.0'
+export const APP_VERSION = '0.5.1'
 export const MAX_INPUT_CHARS = 12_000
 export const DEFAULT_BASE_URL = 'https://api.siliconflow.cn/v1'
 export const DEFAULT_MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash'

@@ -32,9 +32,11 @@ app.setPath('userData', dataDir)
 const settingsPath = path.join(dataDir, 'settings.json')
 const runtimePath = path.join(dataDir, 'runtime.json')
 const orbPositionPath = path.join(dataDir, 'orb-position.json')
-const ORB_SIZE = 76
-const PANEL_WIDTH = 640
-const PANEL_HEIGHT = 790
+// 整窗同比缩到一半：原生窗口减半，渲染层同步 0.5 缩放，保持原设计的排版、圆角与留白比例。
+const DESKTOP_UI_SCALE = 0.5
+const ORB_SIZE = 38
+const PANEL_WIDTH = 320
+const PANEL_HEIGHT = 395
 const ORB_ANCHOR_RADIUS = ORB_SIZE / 2
 const UNFOLD_MS = 420
 const FOLD_MS = 280
@@ -299,7 +301,7 @@ async function createOrb() {
     width: ORB_SIZE, height: ORB_SIZE, show: false, frame: false, transparent: true, hasShadow: false,
     backgroundColor: '#00000000', resizable: false, maximizable: false, minimizable: false, fullscreenable: false,
     alwaysOnTop: true, skipTaskbar: true, title: '提示词锻炉 · 悬浮球', icon: path.join(__dirname, 'assets', 'icon.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, zoomFactor: DESKTOP_UI_SCALE },
   })
   orbWin.setAlwaysOnTop(true, 'floating')
   try { orbWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true }) } catch { /* Windows 不适用时忽略 */ }
@@ -310,7 +312,7 @@ async function createOrb() {
   orbWin.setPosition(position.x, position.y, false)
   const createdOrb = orbWin
   orbWin.on('closed', () => { if (orbWin === createdOrb) orbWin = null })
-  try { orbWin.webContents.setZoomFactor(1) } catch { /* ignore */ }
+  try { orbWin.webContents.setZoomFactor(DESKTOP_UI_SCALE) } catch { /* ignore */ }
 }
 
 function registerHotkey(accelerator) {
@@ -554,7 +556,7 @@ async function createWindow() {
     backgroundColor: '#00000000', alwaysOnTop: true, resizable: false, maximizable: false, minimizable: false,
     fullscreenable: false, skipTaskbar: true,
     title: APP_NAME, icon: path.join(__dirname, 'assets', 'icon.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false },
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, zoomFactor: DESKTOP_UI_SCALE },
   })
   win = created
   created.setAlwaysOnTop(true, 'floating')
@@ -563,6 +565,7 @@ async function createWindow() {
   created.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   created.webContents.on('will-navigate', (event) => event.preventDefault())
   await created.loadFile(path.join(__dirname, 'renderer', 'index.html'))
+  try { created.webContents.setZoomFactor(DESKTOP_UI_SCALE) } catch { /* webPreferences.zoomFactor 已生效 */ }
   if (process.env.PROMPT_FORGE_DEVTOOLS === '1') created.webContents.openDevTools({ mode: 'detach' })
 }
 

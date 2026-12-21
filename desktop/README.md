@@ -2,6 +2,8 @@
 
 独立的 Windows 桌面应用（Electron），不需要 DSH 运行。它把提示词锻炉的两档改写和回退留在系统剪贴板旁边，同时把同一个改写能力开放给其他 LLM 和程序调用。
 
+紧凑半尺寸界面：面板原生窗口约 320×395 DIP、悬浮球约 38×38 DIP，内部排版按 0.5 等比缩放，保留原来的圆角、留白与字体比例。
+
 ## 直接使用成品
 
 运行 `dist/PromptForge-win32-x64/PromptForge.exe`。分发时请保留整个 `PromptForge-win32-x64` 文件夹；免安装，首次启动的应用数据保存在 `%APPDATA%/PromptForge`。
