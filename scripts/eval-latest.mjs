@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs', 'eval', 'latest');
 fs.mkdirSync(OUT, { recursive: true });
 const mod = await import(pathToFileURL(path.join(ROOT, 'lib', 'index.js')).href + '?t=' + Date.now());
-const { SYSTEMS, OUTPUT_BUDGET, frameUserPrompt, normalizeOutput } = mod.__test__;
+const { SYSTEMS, outputBudgetFor, lengthAnchor, frameUserPrompt, normalizeOutput } = mod.__test__;
 function readKey() {
   if (process.env.SILICONFLOW_API_KEY) return process.env.SILICONFLOW_API_KEY;
   let cred = '';
@@ -56,9 +56,9 @@ async function requestOnce(body, attempt) {
 for (const t of tasks) {
   for (const level of levels) {
     const temperature = TEMPERATURE[level];
-    const maxTokens = OUTPUT_BUDGET[level];
+    const maxTokens = outputBudgetFor(level, t.raw);
     for (let run = 1; run <= REPEATS; run++) {
-      const { json, elapsedMs } = await requestOnce({ model: MODEL, messages: [{ role: 'system', content: SYSTEMS[level] }, { role: 'user', content: frameUserPrompt(t.raw) }], temperature, max_tokens: maxTokens, reasoning_effort: REASONING_EFFORT, stream: false }, 1);
+      const { json, elapsedMs } = await requestOnce({ model: MODEL, messages: [{ role: 'system', content: `${SYSTEMS[level]}\n\n${lengthAnchor(level, t.raw)}` }, { role: 'user', content: frameUserPrompt(t.raw) }], temperature, max_tokens: maxTokens, reasoning_effort: REASONING_EFFORT, stream: false }, 1);
       const content = json.choices?.[0]?.message?.content || '';
       const text = normalizeOutput(content);
       const cjk = (text.match(/[\u3400-\u4DBF\u4E00-\u9FFF]/g) || []).length;
@@ -78,4 +78,4 @@ for (const t of tasks) {
   }
 }
 for (const [file, body] of pending) fs.writeFileSync(path.join(OUT, file), body, 'utf8');
-fs.writeFileSync(path.join(OUT, 'run.json'), JSON.stringify({ date: '2026-12-21', model: MODEL, transport: 'SiliconFlow OpenAI-compatible direct API; same system/user/temperature/maxTokens as plugin forgeOnce; reasoning_effort=none matches the lightest effort the plugin selects when the route advertises it', temperature: TEMPERATURE, reasoningEffort: REASONING_EFFORT, repeats: REPEATS, results: all }, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(OUT, 'run.json'), JSON.stringify({ date: '2026-12-21', model: MODEL, transport: 'SiliconFlow OpenAI-compatible direct API; same dynamic system+length anchor/user/temperature/maxTokens as plugin forgeOnce; reasoning_effort=none matches the lightest effort the plugin selects when the route advertises it', temperature: TEMPERATURE, reasoningEffort: REASONING_EFFORT, repeats: REPEATS, results: all }, null, 2) + '\n', 'utf8');

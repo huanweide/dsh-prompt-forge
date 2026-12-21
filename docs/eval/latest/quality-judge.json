@@ -47,7 +47,7 @@
         "concision": 4,
         "executability": 4
       },
-      "reason": "忠于“做快点”，用LCP、长任务等精准术语补全加载与交互优化，保留原流程并给出实测对比，可执行且无废话。",
+      "reason": "忠于原话，术语准确，补全交付验收直接服务目标，无冗余。",
       "task": "login",
       "level": "wild",
       "total": 20
@@ -57,11 +57,11 @@
       "scores": {
         "intent_fidelity": 4,
         "term_precision": 4,
-        "useful_enrichment": 4,
+        "useful_enrichment": 3,
         "concision": 4,
-        "executability": 3
+        "executability": 4
       },
-      "reason": "将“做快点”聚焦加载速度，术语准确，方向明确；但未给交付与验收，可执行性稍弱。",
+      "reason": "聚焦加载速度，术语准确，但未补全交付验收，执行仍明确。",
       "task": "login",
       "level": "term",
       "total": 19
@@ -73,26 +73,26 @@
         "term_precision": 4,
         "useful_enrichment": 4,
         "concision": 4,
-        "executability": 3
+        "executability": 4
       },
-      "reason": "精准对应“别算错分、别改坏表”，用数值精度和缺失值处理增强，只读约束明确；未给交付验收。",
+      "reason": "完全忠于原话，术语解释精准，简洁可执行。",
       "task": "grades",
       "level": "term",
-      "total": 19
+      "total": 20
     },
     {
       "id": "P4",
       "scores": {
-        "intent_fidelity": 4,
+        "intent_fidelity": 3,
         "term_precision": 4,
         "useful_enrichment": 4,
-        "concision": 4,
+        "concision": 3,
         "executability": 4
       },
-      "reason": "忠于原意并补全统计口径、空值校验和只读约束，交付与验收明确，信息密度高。",
+      "reason": "增加统计指标与异常处理，略超原话范围；篇幅较长但信息有用。",
       "task": "grades",
       "level": "wild",
-      "total": 20
+      "total": 18
     },
     {
       "id": "P5",
@@ -103,7 +103,7 @@
         "concision": 4,
         "executability": 4
       },
-      "reason": "忠于“整理太乱”，结构优化方向具体，保持行为不变并给验收，可执行且无冗余。",
+      "reason": "忠于原话，补全交付验收，术语准确，简洁可执行。",
       "task": "script",
       "level": "wild",
       "total": 20
@@ -113,11 +113,11 @@
       "scores": {
         "intent_fidelity": 4,
         "term_precision": 4,
-        "useful_enrichment": 4,
+        "useful_enrichment": 3,
         "concision": 4,
-        "executability": 3
+        "executability": 4
       },
-      "reason": "忠于原意，整理方向清晰术语准确；但未要求行为不变和验收，可执行性稍弱。",
+      "reason": "忠于原话，术语准确，但未补全交付验收，执行仍明确。",
       "task": "script",
       "level": "term",
       "total": 19
@@ -129,12 +129,12 @@
         "term_precision": 4,
         "useful_enrichment": 4,
         "concision": 4,
-        "executability": 3
+        "executability": 4
       },
-      "reason": "忠于原意，深色主题、移动端视口和对比度补全准确；未给交付验收，可执行性稍弱。",
+      "reason": "忠于原话，术语准确，补全对比度与响应式，简洁可执行。",
       "task": "dark",
       "level": "term",
-      "total": 19
+      "total": 20
     },
     {
       "id": "P8",
@@ -145,24 +145,24 @@
         "concision": 4,
         "executability": 4
       },
-      "reason": "忠于原意，补全对比度、窄屏不溢出和双端验收，交付明确，无冗余。",
+      "reason": "忠于原话，补全可切换与验收，术语准确，信息密度高。",
       "task": "dark",
       "level": "wild",
       "total": 20
     }
   ],
-  "raw": "{\"items\":[{\"id\":\"P1\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于“做快点”，用LCP、长任务等精准术语补全加载与交互优化，保留原流程并给出实测对比，可执行且无废话。\"},{\"id\":\"P2\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"将“做快点”聚焦加载速度，术语准确，方向明确；但未给交付与验收，可执行性稍弱。\"},{\"id\":\"P3\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"精准对应“别算错分、别改坏表”，用数值精度和缺失值处理增强，只读约束明确；未给交付验收。\"},{\"id\":\"P4\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于原意并补全统计口径、空值校验和只读约束，交付与验收明确，信息密度高。\"},{\"id\":\"P5\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于“整理太乱”，结构优化方向具体，保持行为不变并给验收，可执行且无冗余。\"},{\"id\":\"P6\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"忠于原意，整理方向清晰术语准确；但未要求行为不变和验收，可执行性稍弱。\"},{\"id\":\"P7\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":3},\"reason\":\"忠于原意，深色主题、移动端视口和对比度补全准确；未给交付验收，可执行性稍弱。\"},{\"id\":\"P8\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于原意，补全对比度、窄屏不溢出和双端验收，交付明确，无冗余。\"}]}",
+  "raw": "{\"items\":[{\"id\":\"P1\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于原话，术语准确，补全交付验收直接服务目标，无冗余。\"},{\"id\":\"P2\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":3,\"concision\":4,\"executability\":4},\"reason\":\"聚焦加载速度，术语准确，但未补全交付验收，执行仍明确。\"},{\"id\":\"P3\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"完全忠于原话，术语解释精准，简洁可执行。\"},{\"id\":\"P4\",\"scores\":{\"intent_fidelity\":3,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":3,\"executability\":4},\"reason\":\"增加统计指标与异常处理，略超原话范围；篇幅较长但信息有用。\"},{\"id\":\"P5\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于原话，补全交付验收，术语准确，简洁可执行。\"},{\"id\":\"P6\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":3,\"concision\":4,\"executability\":4},\"reason\":\"忠于原话，术语准确，但未补全交付验收，执行仍明确。\"},{\"id\":\"P7\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于原话，术语准确，补全对比度与响应式，简洁可执行。\"},{\"id\":\"P8\",\"scores\":{\"intent_fidelity\":4,\"term_precision\":4,\"useful_enrichment\":4,\"concision\":4,\"executability\":4},\"reason\":\"忠于原话，补全可切换与验收，术语准确，信息密度高。\"}]}",
   "usage": {
-    "prompt_tokens": 1217,
-    "completion_tokens": 4809,
-    "total_tokens": 6026,
+    "prompt_tokens": 1133,
+    "completion_tokens": 7367,
+    "total_tokens": 8500,
     "completion_tokens_details": {
-      "reasoning_tokens": 4228
+      "reasoning_tokens": 6870
     },
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
     "prompt_cache_hit_tokens": 0,
-    "prompt_cache_miss_tokens": 1217
+    "prompt_cache_miss_tokens": 1133
   }
 }
