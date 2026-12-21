@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-21",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "temperature": 0.75,
+  "results": [
+    {
+      "task": "login",
+      "level": "term",
+      "elapsedMs": 3308,
+      "chars": 285,
+      "cjk": 237,
+      "finish": "stop",
+      "usage": {
+        "promptTokens": 450,
+        "completionTokens": 355,
+        "totalTokens": 805,
+        "reasoning": 178
+      }
+    },
+    {
+      "task": "login",
+      "level": "wild",
+      "elapsedMs": 16766,
+      "chars": 1445,
+      "cjk": 940,
+      "finish": "stop",
+      "usage": {
+        "promptTokens": 743,
+        "completionTokens": 2622,
+        "totalTokens": 3365,
+        "reasoning": 1695
+      }
+    },
+    {
+      "task": "grades",
+      "level": "term",
+      "elapsedMs": 2841,
+      "chars": 177,
+      "cjk": 143,
+      "finish": "stop",
+      "usage": {
+        "promptTokens": 461,
+        "completionTokens": 332,
+        "totalTokens": 793,
+        "reasoning": 227
+      }
+    },
+    {
+      "task": "grades",
+      "level": "wild",
+      "elapsedMs": 16789,
+      "chars": 1582,
+      "cjk": 1129,
+      "finish": "stop",
+      "usage": {
+        "promptTokens": 754,
+        "completionTokens": 2828,
+        "totalTokens": 3582,
+        "reasoning": 1817
+      }
+    }
+  ]
+}

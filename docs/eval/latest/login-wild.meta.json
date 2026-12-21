@@ -1,0 +1,31 @@
+{
+  "task": "login",
+  "raw": "帮我把这个登录页做快点",
+  "profile": "sf-flash-wild",
+  "file": "login-wild.md",
+  "elapsedMs": 16766,
+  "chars": 1445,
+  "cjk": 940,
+  "lines": 32,
+  "finish": "stop",
+  "usage": {
+    "promptTokens": 743,
+    "completionTokens": 2622,
+    "totalTokens": 3365,
+    "reasoning": 1695
+  },
+  "rawUsage": {
+    "prompt_tokens": 743,
+    "completion_tokens": 2622,
+    "total_tokens": 3365,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1695
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 743
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+}

@@ -1,0 +1,31 @@
+{
+  "task": "grades",
+  "raw": "帮我写个学生成绩统计脚本，别算错分，也别改坏原始表格",
+  "profile": "sf-flash-term",
+  "file": "grades-term.md",
+  "elapsedMs": 2841,
+  "chars": 177,
+  "cjk": 143,
+  "lines": 1,
+  "finish": "stop",
+  "usage": {
+    "promptTokens": 461,
+    "completionTokens": 332,
+    "totalTokens": 793,
+    "reasoning": 227
+  },
+  "rawUsage": {
+    "prompt_tokens": 461,
+    "completion_tokens": 332,
+    "total_tokens": 793,
+    "completion_tokens_details": {
+      "reasoning_tokens": 227
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 205
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+}

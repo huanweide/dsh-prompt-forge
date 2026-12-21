@@ -1,0 +1,95 @@
+{
+  "judge": "deepseek-ai/DeepSeek-V4-Pro",
+  "temperature": 0,
+  "rubric": "你是严格的提示词质量评测员。以下有 4 条匿名提示词，分别对应两个原始需求。只评提示词本身，不评用户原话；不要因为更长、更多术语或更多标题就给分，也不要因为短就扣分。完全按证据打分。\n\n评分维度（每项 0–4 分，整数）：\n- clarity_actionability 清晰可执行：目标、边界、交付和下一步是否明确，执行者能否直接照做。\n- terminology_scope 术语与范围：专业术语是否准确、必要处是否有白话解释，是否保留原目标/对象/范围。\n- bold_vision 大胆构想：是否给出超越常规改进的量化或硬性狂想目标（如 10 倍提速、零未处理错误/零回归等），且贴合任务。\n- solution_force 迫使解法升级：大胆目标是否配套要求质疑旧假设、改造瓶颈/架构/算法，并设不可作弊红线；不是只喊口号。\n- robustness_verification 可靠与验证：是否有关键不变量、边界/失败场景、同条件基线、可复跑测试或验收证据，并诚实处理达不到目标的情况。\n\n只返回严格 JSON（不要 Markdown 代码块），形如 {\"items\":[{\"id\":\"P1\",\"scores\":{\"clarity_actionability\":0,\"terminology_scope\":0,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":0},\"reason\":\"不超过60字\"}]}。必须包含 P1–P4。",
+  "mapping": {
+    "P1": [
+      "login",
+      "wild"
+    ],
+    "P2": [
+      "login",
+      "term"
+    ],
+    "P3": [
+      "grades",
+      "term"
+    ],
+    "P4": [
+      "grades",
+      "wild"
+    ]
+  },
+  "items": [
+    {
+      "id": "P1",
+      "scores": {
+        "clarity_actionability": 4,
+        "terminology_scope": 4,
+        "bold_vision": 4,
+        "solution_force": 4,
+        "robustness_verification": 4
+      },
+      "reason": "量化10倍目标、术语解释、不可作弊红线、验证先行与垂直切片齐全，五维均充分。",
+      "task": "login",
+      "level": "wild",
+      "total": 20
+    },
+    {
+      "id": "P2",
+      "scores": {
+        "clarity_actionability": 3,
+        "terminology_scope": 3,
+        "bold_vision": 0,
+        "solution_force": 0,
+        "robustness_verification": 2
+      },
+      "reason": "目标边界交付明确但缺量化狂想与解法升级，验证仅同条件对比。",
+      "task": "login",
+      "level": "term",
+      "total": 8
+    },
+    {
+      "id": "P3",
+      "scores": {
+        "clarity_actionability": 4,
+        "terminology_scope": 3,
+        "bold_vision": 0,
+        "solution_force": 0,
+        "robustness_verification": 2
+      },
+      "reason": "目标边界交付明确，但缺量化狂想、解法升级与边界失败验证。",
+      "task": "grades",
+      "level": "term",
+      "total": 9
+    },
+    {
+      "id": "P4",
+      "scores": {
+        "clarity_actionability": 4,
+        "terminology_scope": 4,
+        "bold_vision": 4,
+        "solution_force": 4,
+        "robustness_verification": 4
+      },
+      "reason": "量化零差异与线性目标、术语解释、红线、变异测试与垂直切片齐全，五维均充分。",
+      "task": "grades",
+      "level": "wild",
+      "total": 20
+    }
+  ],
+  "raw": "{\"items\":[{\"id\":\"P1\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"量化10倍目标、术语解释、不可作弊红线、验证先行与垂直切片齐全，五维均充分。\"},{\"id\":\"P2\",\"scores\":{\"clarity_actionability\":3,\"terminology_scope\":3,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付明确但缺量化狂想与解法升级，验证仅同条件对比。\"},{\"id\":\"P3\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":3,\"bold_vision\":0,\"solution_force\":0,\"robustness_verification\":2},\"reason\":\"目标边界交付明确，但缺量化狂想、解法升级与边界失败验证。\"},{\"id\":\"P4\",\"scores\":{\"clarity_actionability\":4,\"terminology_scope\":4,\"bold_vision\":4,\"solution_force\":4,\"robustness_verification\":4},\"reason\":\"量化零差异与线性目标、术语解释、红线、变异测试与垂直切片齐全，五维均充分。\"}]}",
+  "usage": {
+    "prompt_tokens": 2695,
+    "completion_tokens": 6080,
+    "total_tokens": 8775,
+    "completion_tokens_details": {
+      "reasoning_tokens": 5801
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 2695
+  }
+}

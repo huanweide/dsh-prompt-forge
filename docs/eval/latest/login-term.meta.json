@@ -1,0 +1,31 @@
+{
+  "task": "login",
+  "raw": "帮我把这个登录页做快点",
+  "profile": "sf-flash-term",
+  "file": "login-term.md",
+  "elapsedMs": 3308,
+  "chars": 285,
+  "cjk": 237,
+  "lines": 7,
+  "finish": "stop",
+  "usage": {
+    "promptTokens": 450,
+    "completionTokens": 355,
+    "totalTokens": 805,
+    "reasoning": 178
+  },
+  "rawUsage": {
+    "prompt_tokens": 450,
+    "completion_tokens": 355,
+    "total_tokens": 805,
+    "completion_tokens_details": {
+      "reasoning_tokens": 178
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 450
+  },
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash"
+}
