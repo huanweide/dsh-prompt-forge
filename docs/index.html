@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>提示词锻炉 dsh-prompt-forge · 原提示词 / 术语 / 狂想 三档对比实测</title>
-<meta name="description" content="提示词锻炉 v0.2.0 实测公开页：同一句原提示词分别走术语档、狂想档的真实效果对比图表、token 用量、耗时和输出原文全部公开；狂想融入 xAI 土豆姐方法论。">
+<meta name="description" content="提示词锻炉 v0.2.0 实测存档页；当前 v0.2.1：术语档参考土豆姐（poteto）的 reframe skill，狂想档参考她的 agent 方法论。本页公开旧版真实 token、耗时与输出原文。">
 <style>
 :root{--bg:#fbf7f1;--card:#fffdf9;--ink:#2b241d;--mute:#7a6e62;--line:#eadfd0;--accent:#e56a1f;--accent-soft:#fff0e2;--green:#1f8a5b;--red:#b23a22;--code:#2e2a26}
 *{box-sizing:border-box}
@@ -138,6 +138,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
 <nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#try">三档对比</a><a href="#charts">实测图表</a><a href="#data">token 明细</a><a href="#quality">质量清单</a><a href="#method">土豆姐方法论</a><a href="#judge">自我评判</a><a href="#prompts">提示词公开</a><a href="#students">学生怎么用</a><a href="#install">安装</a><a href="#code">代码数</a></div></nav>
 
 <header class="hero"><div class="wrap">
+  <p class="note" style="border:1px solid #e5c98f;background:#fff8e8;border-radius:12px;padding:12px 16px;margin:0 0 18px"><strong>当前 v0.2.1 · 两档都参考土豆姐（poteto）的 skills：</strong>术语档已改为 <code class="inline">reframe</code>——先分辨歧义，教 8–12 个专家术语（白话、原话对应、真实来源链接、能向 agent 提什么）、2–3 个邻近领域、你没提但该在意的事，再用新术语重写需求；狂想档继续参考她的 agent 方法论。本页以下图表、token 与输出是 <strong>v0.2.0 旧术语档的历史存档</strong>，不代表 v0.2.1 的新术语档。</p>
   <span class="kicker">dsh-prompt-forge · v0.2.0 · 2026-12-20 真实 API 实测公开</span>
   <h1>原提示词 <em>→</em> 术语 <em>→</em> 狂想：三档摊开对比。</h1>
   <p class="lead">同一句原话「帮我把这个登录页做快点」，放进真实模型 <code class="inline">deepseek-ai/DeepSeek-V4.1-Flash</code> 分别走术语档与狂想档，旁边放回原提示词作基线，再拿旧狂想 v0.1.3 作对照。新狂想融入了 <strong>xAI 土豆姐（poteto）的 agent 方法论</strong>：先复述、把不确定变成选择题、术语化、写深不写大、垂直切片、验证先行、说人话。结果：<strong>质量清单 9/12 → 12/12，比旧狂想总 tokens −39%，耗时 2.11× 快</strong>。输出原文、真实 token、耗时、系统提示词全文和代码行数全部摊开。</p>
@@ -146,8 +147,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
     <div class="fact"><b>3 档对照</b><span>原提示词基线 / 术语档 / 狂想档（插件里仍是 2 档可选）</span></div>
     <div class="fact"><b>−39%</b><span>登录任务总 tokens：4,436 → 2,686</span></div>
     <div class="fact"><b>2.11× 快</b><span>同一任务耗时：25.4s → 12.0s</span></div>
-    <div class="fact"><b>1757</b><span>全部代码非空行数（含本页生成器）</span></div>
-    <div class="fact"><b>55/55 · 38/38</b><span>自测通过 · 覆盖率种子通过</span></div>
+    <div class="fact"><b>2065</b><span>全部代码非空行数（含本页生成器）</span></div>
+    <div class="fact"><b>68/68 · 54/54</b><span>v0.2.1 自测通过 · 覆盖率种子通过</span></div>
   </div>
 </div></header>
 
@@ -475,7 +476,7 @@ Q3 是否附AI使用声明？ A. 附，写明用途与人工复核范围（默�
   <h3>提示词里的字数预算 vs 插件的输出上限</h3>
   <ul class="plain">
     <li><strong>狂想系统提示词</strong>：全文不超过 1800 汉字；超了先删形容词和重复句，不删判定与验收。实测新狂想：登录任务 1,217 汉字、论文任务 1,542 汉字，都在预算内；旧狂想登录 2,542 汉字、论文 2,143 汉字。</li>
-    <li><strong>输出上限（安全阀）</strong>：术语 400 tokens，狂想 6,000 tokens。上限不是目标，正常输出远低于它；它只防失控与超时。狂想上限给到 6,000，是因为 Pro 这类会思考的模型单次思考就可能花 4000+ tokens（实测 5,705），给低了会被截断。</li>
+    <li><strong>输出上限（安全阀）</strong>：术语 8,000 tokens，狂想 6,000 tokens。上限不是目标，正常输出远低于它；它只防失控与超时。狂想上限给到 6,000，是因为 Pro 这类会思考的模型单次思考就可能花 4000+ tokens（实测 5,705），给低了会被截断。</li>
     <li><strong>实测单次输出</strong>：Flash 上新狂想 登录 1,890 / 论文 1,959 输出 tokens；术语档登录 269 输出 tokens（共 464 tokens，2.6s）。</li>
     <li><strong>效率来自哪里</strong>：旧版基线在 Flash 上登录任务思考 1,453 tokens，新版 313；论文任务思考 2,205 → 540。结构更清楚后，模型少绕弯，正文也更短。</li>
   </ul>
@@ -511,14 +512,30 @@ Q3 是否附AI使用声明？ A. 附，写明用途与人工复核范围（默�
 <section id="prompts"><div class="wrap">
   <h2>提示词公开<small>全文 · 一字不藏</small></h2>
   <p class="sub">下面就是插件运行时发给模型的系统提示词（取自 <code class="inline">lib/index.js</code> 的 <code class="inline">SYSTEMS</code>，由脚本直接读取，不是手抄）。旧锻造档已从代码和界面移除；API 收到旧客户端发来的 forge 会按 wild 处理。</p>
-  <details class="prompt"><summary>🅰 术语 系统提示词 · 213 字符</summary><pre class="sys">你是一位术语翻译器。
+  <details class="prompt"><summary>🅰 术语 系统提示词 · 868 字符</summary><pre class="sys">你是一位术语教练，按土豆姐（poteto）的 reframe skill 工作：教用户说出他所做事情的专家词汇，并附上一份可执行的重写。
 
-把口语化的说法逐条映射成所在领域的准确术语，并选出准确的动词（度量 / 削薄 / 内联 / 分片 / 形式化 / 消融 / 收敛 …）。术语要贴着原意，不能借机扩大范围；每个术语第一次出现时紧跟一句括号白话解释。
+按土豆姐（poteto）的 reframe skill 做术语重述：从用户自己的描述与给定材料出发，不凭一句摘要想当然。先判断原话是否同时指向多个问题；再教这项工作真正会用到的专家词汇与准确动词（如度量 / 削薄 / 内联 / 分片 / 形式化 / 消融 / 收敛），每个术语第一次出现时紧跟一句括号白话解释。不是把口语机械换成大词，而是让用户拿走词以后能向 agent 提出更准确的要求；最后用新词重写原需求。教学部分可以指出盲点，但重写必须保留原目标与约束，不偷偷扩大任务。
 
-规则：
-- 保持原意的范围不变：不新增用户没提的要求，不删用户提的约束。
-- 输出一条重写后的提示词，术语密集但可读。
-- 只输出提示词正文，不要前言、不要解释、不要标题、不要代码围栏。</pre></details>
+输出用 Markdown，语言跟随用户；只输出正文，不要前言、不要解释、不要代码围栏。按下面顺序交付：
+
+## 可能的问题
+只有原话明确指向一个问题时，写“原话只指向一个问题：……”，随后围绕它展开。若可能指向多个问题：先列 2–3 个候选，每个给一个最准确的术语和“怎么区分它”的信号；再说明你选最可能那个的理由。
+
+## 术语表（8–12 个，按改变实现的程度从高到低）
+每条必须齐五项：
+1. **术语** —— 一句大白话解释。
+2. 对应原话中的哪一段/哪个词。
+3. 一个真实使用该术语的公开项目、论文或系统，附链接；只写你能确认确实这样用该词的来源，无法确认就写“未核实”，不要编造 URL、论文名或引用。
+4. 学会这个词后，能让用户向 agent 提出什么更准确的要求。
+
+## 邻近领域（2–3 个）
+别的领域怎么用另一套名字解决同形问题；每个说清：什么能迁移、类比在哪里失效、会带回哪些术语。
+
+## 你没提但该在意的事
+点名用户原话没提、但做这件事该提前考虑的事项；每条说明为什么、该向 agent 补问什么。只提真正相关的，不凑数。
+
+## 用新术语重写
+把用户原话改写成一段可以直接交给执行 agent 的工作说明：术语准确，同时保留原目标与约束，不把教学清单里所有建议都变成强制需求。</pre></details>
 <details class="prompt" open><summary>🐉 狂想 系统提示词 · 1128 字符</summary><pre class="sys">你是一位提示词锻造师，融合 xAI 土豆姐（poteto）的 agent 方法论。把一句口语需求锻成一条可直接执行、可验收、有狂想量级的强提示词。
 
 先想清楚四件事，再把结果写出来：
@@ -559,7 +576,7 @@ Q1 ……？ A. ……（默认，理由）／B. ……
 一句话版：（不超过 40 字大白话，告诉非技术读者这次要做什么）
 
 只输出这条提示词正文，不要前言、不要解释。</pre></details>
-  <p class="note">用户消息包装：草稿放进 <code class="inline">&lt;raw_prompt&gt;…&lt;/raw_prompt&gt;</code>，伪造的同名闭合标签会被转义；输出经过去代码围栏、去前言归一化。插件运行时选路：会话请求头路由 → harness 默认模型。实测基准脚本使用 temperature 0.75、max_tokens 4096；插件运行时按档位设 maxTokens（术语 400、狂想 6,000），温度为术语 0.3 / 狂想 0.75。</p>
+  <p class="note">用户消息包装：草稿放进 <code class="inline">&lt;raw_prompt&gt;…&lt;/raw_prompt&gt;</code>，伪造的同名闭合标签会被转义；输出经过去代码围栏、去前言归一化。插件运行时选路：会话请求头路由 → harness 默认模型。实测基准脚本使用 temperature 0.75、max_tokens 4096；插件运行时按档位设 maxTokens（术语 8,000、狂想 6,000），温度为术语 0.3 / 狂想 0.75。</p>
 </div></section>
 
 <section id="students"><div class="wrap">
@@ -589,12 +606,12 @@ Q1 ……？ A. ……（默认，理由）／B. ……
 <section id="code"><div class="wrap">
   <h2>代码数<small>全部摊开</small></h2>
   <p class="sub">按非空行统计（不含纯空行，含注释与文档字符串）。可复核：<code class="inline">node scripts/build-docs.mjs</code> 重跑本页得到同样的数。</p>
-  <div class="tablewrap"><table><thead><tr><th>文件</th><th>非空行数</th><th>大小</th></tr></thead><tbody><tr><td><code>lib/index.js</code></td><td>483</td><td>22.1 KB</td></tr><tr><td><code>lib/client.js</code></td><td>421</td><td>21.2 KB</td></tr><tr><td><code>scripts/selftest.mjs</code></td><td>140</td><td>9.2 KB</td></tr><tr><td><code>scripts/coverage.mjs</code></td><td>74</td><td>4.1 KB</td></tr><tr><td><code>scripts/build-docs.mjs</code></td><td>467</td><td>45.8 KB</td></tr><tr><td><code>scripts/make-poster.mjs</code></td><td>172</td><td>15.5 KB</td></tr><tr><td><b>合计</b></td><td><b>1757</b></td><td><small>其中插件本体 lib/ = 904 行</small></td></tr></tbody></table></div>
-  <p class="note">自测：<code class="inline">node scripts/selftest.mjs</code> → 55/55 通过（stub 模型与假时钟：两档选路、归一化、错误路径、用量白名单、后台任务完成/失败/取消/超时、前端脚本结构）；<code class="inline">node scripts/coverage.mjs</code> → 种子覆盖 38/38（术语档 + 狂想档）。依赖：仅宿主提供的 DSH 接口，无第三方运行时依赖。图标 dragon-head 来自 game-icons.net（Lorc，CC BY 3.0）。</p>
+  <div class="tablewrap"><table><thead><tr><th>文件</th><th>非空行数</th><th>大小</th></tr></thead><tbody><tr><td><code>lib/index.js</code></td><td>494</td><td>24.4 KB</td></tr><tr><td><code>lib/client.js</code></td><td>421</td><td>21.2 KB</td></tr><tr><td><code>scripts/selftest.mjs</code></td><td>156</td><td>10.5 KB</td></tr><tr><td><code>scripts/coverage.mjs</code></td><td>82</td><td>5.0 KB</td></tr><tr><td><code>scripts/build-docs.mjs</code></td><td>470</td><td>46.8 KB</td></tr><tr><td><code>scripts/make-poster.mjs</code></td><td>172</td><td>15.5 KB</td></tr><tr><td><code>scripts/eval-downstream.mjs</code></td><td>217</td><td>16.3 KB</td></tr><tr><td><code>scripts/build-lab.mjs</code></td><td>53</td><td>11.9 KB</td></tr><tr><td><b>合计</b></td><td><b>2065</b></td><td><small>其中插件本体 lib/ = 915 行</small></td></tr></tbody></table></div>
+  <p class="note">自测：<code class="inline">node scripts/selftest.mjs</code> → 68/68 通过（含术语档 reframe 全部交付项；stub 模型与假时钟验两档选路、归一化、错误路径、用量白名单、后台任务完成/失败/取消/超时、前端脚本结构）；<code class="inline">node scripts/coverage.mjs</code> → 种子覆盖 54/54（术语档 reframe + 狂想档）。依赖：仅宿主提供的 DSH 接口，无第三方运行时依赖。图标 dragon-head 来自 game-icons.net（Lorc，CC BY 3.0）。</p>
 </div></section>
 
 <footer><div class="wrap">
-  <p>本页由 <code class="inline">scripts/build-docs.mjs</code> 于 2026-12-20 生成 · 版本 v0.2.0 · 仓库 <a href="https://github.com/huanweide/dsh-prompt-forge" target="_blank" rel="noopener">huanweide/dsh-prompt-forge</a> · Apache-2.0</p>
+  <p>本页由 <code class="inline">scripts/build-docs.mjs</code> 于 2026-12-20 生成 · 实测存档版本 v0.2.0 · 当前发布版本 v0.2.1 · 仓库 <a href="https://github.com/huanweide/dsh-prompt-forge" target="_blank" rel="noopener">huanweide/dsh-prompt-forge</a> · Apache-2.0</p>
   <p>说明：这是给普通人看的实测公开页，不是官方文档。模型输出会随模型、版本、采样波动；看数据，也看原文。</p>
 </div></footer>
 <script>

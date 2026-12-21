@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-docs.mjs —— 生成 docs/index.html（普通人能读的实测公开页，v0.2.0 两档版）
+ * build-docs.mjs —— 生成 docs/index.html（v0.2.0 旧术语档的实测存档页；当前版本说明打在页首）
  *
  * 数字全部从真实文件算出来：
  *   docs/eval/v0.2.0/*.md        真实模型 API 返回的原文（未删改）
@@ -15,7 +15,9 @@ import { fileURLToPath } from 'node:url';
 import { __test__ } from '../lib/index.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+const PKG_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+/** 本页数据与提示词截图是 v0.2.0 存档；不随包版本号改写历史样本。 */
+const VERSION = '0.2.0';
 const REPO = 'https://github.com/huanweide/dsh-prompt-forge';
 const PAGES = 'https://huanweide.github.io/dsh-prompt-forge/';
 const EVAL_DIR = 'docs/eval/v0.2.0';
@@ -84,7 +86,7 @@ const rubricHits = (text) => RUBRIC.map(([, re]) => re.test(text));
 const hitCount = (text) => rubricHits(text).filter(Boolean).length;
 const tick = (ok) => ok ? '<span class="yes">✓</span>' : '<span class="no">—</span>';
 
-const codeFiles = ['lib/index.js', 'lib/client.js', 'scripts/selftest.mjs', 'scripts/coverage.mjs', 'scripts/build-docs.mjs', 'scripts/make-poster.mjs'];
+const codeFiles = ['lib/index.js', 'lib/client.js', 'scripts/selftest.mjs', 'scripts/coverage.mjs', 'scripts/build-docs.mjs', 'scripts/make-poster.mjs', 'scripts/eval-downstream.mjs', 'scripts/build-lab.mjs'];
 const code = codeFiles.map((f) => {
   const s = read(f);
   const lines = s.split(/\r?\n/).filter((l) => l.trim() !== '').length;
@@ -226,7 +228,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>提示词锻炉 dsh-prompt-forge · 原提示词 / 术语 / 狂想 三档对比实测</title>
-<meta name="description" content="提示词锻炉 v0.2.0 实测公开页：同一句原提示词分别走术语档、狂想档的真实效果对比图表、token 用量、耗时和输出原文全部公开；狂想融入 xAI 土豆姐方法论。">
+<meta name="description" content="提示词锻炉 v0.2.0 实测存档页；当前 v${PKG_VERSION}：术语档参考土豆姐（poteto）的 reframe skill，狂想档参考她的 agent 方法论。本页公开旧版真实 token、耗时与输出原文。">
 <style>
 :root{--bg:#fbf7f1;--card:#fffdf9;--ink:#2b241d;--mute:#7a6e62;--line:#eadfd0;--accent:#e56a1f;--accent-soft:#fff0e2;--green:#1f8a5b;--red:#b23a22;--code:#2e2a26}
 *{box-sizing:border-box}
@@ -360,6 +362,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
 <nav class="top"><div class="wrap"><b>🐉 提示词锻炉</b><a href="#try">三档对比</a><a href="#charts">实测图表</a><a href="#data">token 明细</a><a href="#quality">质量清单</a><a href="#method">土豆姐方法论</a><a href="#judge">自我评判</a><a href="#prompts">提示词公开</a><a href="#students">学生怎么用</a><a href="#install">安装</a><a href="#code">代码数</a></div></nav>
 
 <header class="hero"><div class="wrap">
+  <p class="note" style="border:1px solid #e5c98f;background:#fff8e8;border-radius:12px;padding:12px 16px;margin:0 0 18px"><strong>当前 v${PKG_VERSION} · 两档都参考土豆姐（poteto）的 skills：</strong>术语档已改为 <code class="inline">reframe</code>——先分辨歧义，教 8–12 个专家术语（白话、原话对应、真实来源链接、能向 agent 提什么）、2–3 个邻近领域、你没提但该在意的事，再用新术语重写需求；狂想档继续参考她的 agent 方法论。本页以下图表、token 与输出是 <strong>v0.2.0 旧术语档的历史存档</strong>，不代表 v${PKG_VERSION} 的新术语档。</p>
   <span class="kicker">dsh-prompt-forge · v${VERSION} · 2026-12-20 真实 API 实测公开</span>
   <h1>原提示词 <em>→</em> 术语 <em>→</em> 狂想：三档摊开对比。</h1>
   <p class="lead">同一句原话「${INPUT}」，放进真实模型 <code class="inline">${esc(MODEL_FLASH)}</code> 分别走术语档与狂想档，旁边放回原提示词作基线，再拿旧狂想 v0.1.3 作对照。新狂想融入了 <strong>xAI 土豆姐（poteto）的 agent 方法论</strong>：先复述、把不确定变成选择题、术语化、写深不写大、垂直切片、验证先行、说人话。结果：<strong>质量清单 ${oldScore}/12 → ${newScore}/12，比旧狂想总 tokens −${loginTotalDrop}%，耗时 ${ratio(baseWild.meta.elapsedMs, wild.meta.elapsedMs)}× 快</strong>。输出原文、真实 token、耗时、系统提示词全文和代码行数全部摊开。</p>
@@ -369,7 +372,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
     <div class="fact"><b>−${loginTotalDrop}%</b><span>登录任务总 tokens：${fmt(baseWild.meta.usage.totalTokens)} → ${fmt(wild.meta.usage.totalTokens)}</span></div>
     <div class="fact"><b>${loginSpeed}× 快</b><span>同一任务耗时：${secs(baseWild.meta.elapsedMs)} → ${secs(wild.meta.elapsedMs)}</span></div>
     <div class="fact"><b>${totalLines}</b><span>全部代码非空行数（含本页生成器）</span></div>
-    <div class="fact"><b>55/55 · 38/38</b><span>自测通过 · 覆盖率种子通过</span></div>
+    <div class="fact"><b>68/68 · 54/54</b><span>v${PKG_VERSION} 自测通过 · 覆盖率种子通过</span></div>
   </div>
 </div></header>
 
@@ -472,11 +475,11 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
   <h2>代码数<small>全部摊开</small></h2>
   <p class="sub">按非空行统计（不含纯空行，含注释与文档字符串）。可复核：<code class="inline">node scripts/build-docs.mjs</code> 重跑本页得到同样的数。</p>
   <div class="tablewrap"><table><thead><tr><th>文件</th><th>非空行数</th><th>大小</th></tr></thead><tbody>${codeRows}<tr><td><b>合计</b></td><td><b>${totalLines}</b></td><td><small>其中插件本体 lib/ = ${libLines} 行</small></td></tr></tbody></table></div>
-  <p class="note">自测：<code class="inline">node scripts/selftest.mjs</code> → 55/55 通过（stub 模型与假时钟：两档选路、归一化、错误路径、用量白名单、后台任务完成/失败/取消/超时、前端脚本结构）；<code class="inline">node scripts/coverage.mjs</code> → 种子覆盖 38/38（术语档 + 狂想档）。依赖：仅宿主提供的 DSH 接口，无第三方运行时依赖。图标 dragon-head 来自 game-icons.net（Lorc，CC BY 3.0）。</p>
+  <p class="note">自测：<code class="inline">node scripts/selftest.mjs</code> → 68/68 通过（含术语档 reframe 全部交付项；stub 模型与假时钟验两档选路、归一化、错误路径、用量白名单、后台任务完成/失败/取消/超时、前端脚本结构）；<code class="inline">node scripts/coverage.mjs</code> → 种子覆盖 54/54（术语档 reframe + 狂想档）。依赖：仅宿主提供的 DSH 接口，无第三方运行时依赖。图标 dragon-head 来自 game-icons.net（Lorc，CC BY 3.0）。</p>
 </div></section>
 
 <footer><div class="wrap">
-  <p>本页由 <code class="inline">scripts/build-docs.mjs</code> 于 2026-12-20 生成 · 版本 v${VERSION} · 仓库 <a href="${REPO}" target="_blank" rel="noopener">huanweide/dsh-prompt-forge</a> · Apache-2.0</p>
+  <p>本页由 <code class="inline">scripts/build-docs.mjs</code> 于 2026-12-20 生成 · 实测存档版本 v${VERSION} · 当前发布版本 v${PKG_VERSION} · 仓库 <a href="${REPO}" target="_blank" rel="noopener">huanweide/dsh-prompt-forge</a> · Apache-2.0</p>
   <p>说明：这是给普通人看的实测公开页，不是官方文档。模型输出会随模型、版本、采样波动；看数据，也看原文。</p>
 </div></footer>
 <script>

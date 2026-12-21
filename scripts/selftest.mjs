@@ -5,7 +5,7 @@
 import { __test__, createJobStore } from '../lib/index.js'
 import { createRequire } from 'node:module'
 
-const { SYSTEMS, LEVELS, normalizeOutput, frameUserPrompt, routeOf, pickRoute, countCodePoints, summarizeUsage, normalizeLevel } = __test__
+const { SYSTEMS, LEVELS, OUTPUT_BUDGET, normalizeOutput, frameUserPrompt, routeOf, pickRoute, countCodePoints, summarizeUsage, normalizeLevel } = __test__
 
 let pass = 0
 let fail = 0
@@ -20,7 +20,23 @@ check('两档提示词都存在且完整', LEVELS.every((lv) => typeof SYSTEMS[l
 check('旧 forge 档已下线', SYSTEMS.forge === undefined, 'SYSTEMS 里还有 forge')
 check('未知档位归一为 wild', normalizeLevel('forge') === 'wild' && normalizeLevel(undefined) === 'wild' && normalizeLevel('term') === 'term')
 
-check('term 档禁止扩大范围', /保持原意|范围不变/.test(SYSTEMS.term), '缺范围约束')
+const TERM_MUST = [
+  ['参考土豆姐 poteto 的 reframe skill', /土豆姐（poteto）的 reframe skill/],
+  ['原话有歧义时先列候选问题', /可能指向多个问题[\s\S]*2–3 个候选[\s\S]*怎么区分/],
+  ['选最可能的问题并说明理由', /选最可能那个的理由/],
+  ['8–12 个术语按改变实现的程度排序', /8–12 个[\s\S]*按改变实现的程度从高到低/],
+  ['每个术语一句白话解释', /一句大白话解释/],
+  ['术语对应原话哪一段', /对应原话中的哪一段/],
+  ['真实项目/论文/系统带链接', /真实使用该术语的公开项目、论文或系统，附链接/],
+  ['换词后能向 agent 要什么', /向 agent 提出什么更准确的要求/],
+  ['2–3 个邻近领域及迁移/失效/回流', /邻近领域（2–3 个）[\s\S]*什么能迁移[\s\S]*类比在哪里失效[\s\S]*带回哪些术语/],
+  ['点名没提但该在意的事', /你没提但该在意的事/],
+  ['用新术语重写需求', /用新术语重写[\s\S]*工作说明/],
+  ['重写不偷偷扩大任务', /不偷偷扩大任务/],
+  ['不编造无法确认的引用', /不要编造 URL、论文名或引用/],
+]
+for (const [label, re] of TERM_MUST) check('term 含「' + label + '」', re.test(SYSTEMS.term), '缺少该要求')
+check('term 输出预算够 reframe 长文', OUTPUT_BUDGET.term >= 4000, 'term 预算过低：' + OUTPUT_BUDGET.term)
 check('term 档不出现狂想', !/狂想|快 100 倍|属性测试|隐式不变量/.test(SYSTEMS.term), '术语档混进了狂想')
 
 // ---------------------------------------------------------------- 狂想档 = 术语 + 土豆姐方法论 + 狂想四线
